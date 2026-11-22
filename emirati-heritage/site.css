@@ -284,8 +284,11 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .request{background:var(--sand);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px}
 .request h2{font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.025em}
 .request>p{margin:-6px 0 0;color:var(--ink-2);font-size:15px}
-.request .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:519px){.request .two{grid-template-columns:1fr}}
+/* Pairs sit side by side only when each field gets at least 220 px; otherwise they stack full
+   width, so no choice or date is ever cut off (the form column is narrow on laptops). */
+.request .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;align-items:end}
+/* Delivery to and Date needed: always one under the other, full width, at every screen size */
+.request .stack{display:flex;flex-direction:column;gap:18px}
 .req-acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:6px}
 .req-acts .btn.light{box-shadow:inset 0 0 0 1.5px var(--coal)}
 .request .hint{font-size:13px;color:var(--ink-2)}
@@ -442,6 +445,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
   .ps-table td img{width:16mm;height:16mm;object-fit:cover}
   .ps-table .r{text-align:right}
   .ps-table .o{font-size:8.5pt;color:#64625C}
+  .ps-table .o.warn{color:#8A3412;font-weight:700}
   .ps-total{display:flex;justify-content:space-between;margin-top:4mm;padding-top:3mm;border-top:.5mm solid #242424;font-size:11pt}
   .ps-note{font-size:8.5pt;color:#64625C;margin:3mm 0 0}
   .ps-foot{margin-top:8mm;font-size:8.5pt;display:flex;justify-content:space-between;gap:8mm}

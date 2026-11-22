@@ -426,7 +426,7 @@ function renderSelection(){
           <label class="field"><span>Phone</span><input class="input" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${v("phone")}"></label>
         </div>
         <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required value="${v("email")}"></label>
-        <div class="two">
+        <div class="stack">
           <label class="field"><span>Delivery to</span><select class="select" name="emirate"><option value="">Choose an emirate</option>
             ${emirates.concat([ABROAD]).map(e => `<option${formMem.emirate === e ? " selected" : ""}>${e}</option>`).join("")}</select></label>
           <label class="field"><span>Date needed (optional)</span><input class="input" name="date" type="date" value="${v("date")}"></label>
@@ -473,20 +473,23 @@ async function copyText(t){
 }
 function forget(){ formMem = {}; const f = $("#request"); if (f) f.reset(); }
 function reqDone(html){ const d = $("#req-done"); if (d) d.innerHTML = `<div class="req-done">${html}</div>`; }
-/* The same checks before every way of sending (email app, Gmail, copy): the form's required fields
-   and each piece's minimum quantity. Returns the form data, or null with the problem shown. */
+/* Every piece at or above its minimum? If not, says which one and puts the cursor on its quantity.
+   Used before every way of sending (email app, Gmail, copy) and before printing a summary. */
+function minimumsMet(){
+  const low = [...sel].filter(([id, it]) => it.q < minOf(byId(id)));
+  if (!low.length) return true;
+  const p = byId(low[0][0]);
+  toast(`Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
+  $(`[data-qty-for="${p.id}"]`)?.focus();
+  return false;
+}
+/* The same checks before every way of sending: the form's required fields and each piece's minimum.
+   Returns the form data, or null with the problem shown. */
 function readyRequest(){
   const form = $("#request");
   if (!sel.size || !form) return null;
   if (!form.reportValidity()) return null;
-  const low = [...sel].filter(([id, it]) => it.q < minOf(byId(id)));
-  if (low.length){
-    const p = byId(low[0][0]);
-    toast(`Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
-    $(`[data-qty-for="${p.id}"]`)?.focus();
-    return null;
-  }
-  return formData();
+  return minimumsMet() ? formData() : null;
 }
 const subjectOf = (f, ref) => `Quotation request ${ref}: ${f.company}`;
 const refHTML = ref => `<p>Your request reference</p><p class="req-ref">${ref}</p>`;
@@ -533,8 +536,10 @@ async function copyRequest(){
 /* One-page print summary of the selection */
 function buildPrintSummary(){
   const f = formData();
-  const rows = [...sel].map(([id, it]) => { const p = byId(id), u = unitFor(p, it.q);
-    return `<tr><td><img src="${img(p.id)}" alt=""></td><td>${no(p)}</td><td>${esc(p.name)}<div class="o">${cap(optText(it))}</div></td><td class="r">${fmt(it.q)}</td><td class="r">${u != null ? aed(u) : "On request"}</td><td class="r">${u != null ? aed(u * it.q) : ""}</td></tr>`; }).join("");
+  // Printing with the browser's own command (Ctrl+P) cannot be stopped, so a piece below its
+  // minimum is marked on the summary itself.
+  const rows = [...sel].map(([id, it]) => { const p = byId(id), u = unitFor(p, it.q), low = it.q < minOf(p);
+    return `<tr><td><img src="${img(p.id)}" alt=""></td><td>${no(p)}</td><td>${esc(p.name)}<div class="o">${cap(optText(it))}</div>${low ? `<div class="o warn">Below the minimum of ${fmt(minOf(p))}</div>` : ""}</td><td class="r">${fmt(it.q)}</td><td class="r">${u != null ? aed(u) : "On request"}</td><td class="r">${u != null ? aed(u * it.q) : ""}</td></tr>`; }).join("");
   $("#print-summary").innerHTML = `
     <div class="ps-head"><div><img src="assets/wordmark-coal.svg" alt="CADO"><h1>Selection summary</h1></div>
       <p>Reference ${reqRef}${f.company ? "<br>" + esc(f.company) : ""}${f.name ? "<br>" + esc(f.name) : ""}</p></div>
@@ -600,7 +605,7 @@ document.addEventListener("click", async e => {
     toast(ok ? "Link copied. Anyone with it sees this selection." : "Copy the link below to share this selection.");
     return;
   }
-  if (e.target.closest("#print")){ window.print(); return; }
+  if (e.target.closest("#print")){ if (minimumsMet()) window.print(); return; }
   if (e.target.closest("#clear")){ if (confirm("Clear every piece from your selection?")){ sel.clear(); saveSel(); reqRef = newRef(); renderSelection(); } return; }
   if (e.target.closest("[data-copy-last]")){
     const ok = await copyText(lastRequest);
