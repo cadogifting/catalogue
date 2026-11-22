@@ -223,6 +223,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .spec{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px 20px;margin:40px 0 0;font-size:15px}
 .spec dt{color:var(--ink-2)}
 .spec dd{margin:0}
+.spec dd small{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
 .about{margin-top:40px;font-size:15px;color:var(--ink-2)}
 .about h2{font-size:22px;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
 .about p{margin:0 0 12px}
@@ -285,7 +286,10 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .request>p{margin:-6px 0 0;color:var(--ink-2);font-size:15px}
 .request .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:519px){.request .two{grid-template-columns:1fr}}
-.req-acts{display:flex;flex-direction:column;gap:14px;align-items:flex-start;margin-top:6px}
+.req-acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:6px}
+.req-acts .btn.light{box-shadow:inset 0 0 0 1.5px var(--coal)}
+.request .hint{font-size:13px;color:var(--ink-2)}
+.request input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
 .req-small{margin:0;font-size:13px;color:var(--ink-2)}
 .req-done{background:var(--coal);color:var(--creme);padding:20px 22px;font-size:15px}
 .req-done p{margin:0 0 8px}
@@ -346,27 +350,41 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 
 /* Shop bar: sticky under the header */
 .shop{position:sticky;top:var(--bar);z-index:15;background:var(--creme);box-shadow:0 1px 0 rgba(36,36,36,.08)}
-.tools{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:12px;align-items:center;margin:0;padding:12px 0}
+/* Each field is labelled and at least as wide as its longest choice, so a chosen value is never cut
+   off; the fields share out what is left of the row, and the row wraps when they do not fit. */
+.tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin:0;padding:10px 0 12px}
+.tools .field{gap:4px}
+.tools .field>span{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .tools .input,.tools .select{min-height:46px;font-size:15px}
+.tools .search{flex:1 1 230px}
 .tools .search .input{padding-left:42px}
 .sheet{display:contents}
-.sheet .field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sheet .field{flex:0 0 auto}
+.sheet .people{flex:0 0 125px}
+.sheet .select{width:100%}
 .sheet-head,.sheet-show,.filters-btn{display:none}
-@media (max-width:1099px) and (min-width:720px){
-  .tools{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* Narrower screens: search on its own row, then the filters in equal columns wide enough for their values */
+@media (max-width:1179px) and (min-width:720px){
+  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .tools .search{grid-column:1/-1}
 }
+@media (max-width:899px) and (min-width:720px){
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .people{grid-column:1/-1}
+}
 @media (max-width:719px){
-  .tools{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0}
-  .tools .search{grid-column:auto}
-  .filters-btn{display:inline-flex;align-items:center;gap:4px;height:46px;padding:0 16px;border:0;background:var(--coal);color:var(--creme);font-weight:700;font-size:14px;cursor:pointer}
+  .tools{flex-wrap:nowrap;gap:8px;padding:10px 0}
+  .tools .search{flex:1 1 auto}
+  .tools .search>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .filters-btn{display:inline-flex;flex:none;align-items:center;gap:4px;height:46px;padding:0 16px;border:0;background:var(--coal);color:var(--creme);font-weight:700;font-size:14px;cursor:pointer}
   .sheet{display:none}
-  body.sheet-open .sheet{display:flex;flex-direction:column;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--creme);padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:85vh;overflow:auto}
+  body.sheet-open .sheet{display:flex;flex-direction:column;gap:16px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--creme);padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:85vh;overflow:auto}
   body.sheet-open::after{content:"";position:fixed;inset:0;background:rgba(36,36,36,.45);z-index:39}
   body.sheet-open .shop{z-index:41}
-  .sheet .field>span{position:static;width:auto;height:auto;clip:auto}
+  .sheet .field,.sheet .people{flex:none;width:100%}
+  .sheet .field>span{font-size:13px;color:var(--ink)}
   .sheet-head{display:flex;justify-content:space-between;align-items:center;font-size:18px}
-  .sheet-show{display:inline-flex}
+  .sheet-show{display:inline-flex;margin-top:4px}
 }
 .facts-line{margin:14px 0 0;font-size:13px;color:var(--on-dark)}
 .cover.light .facts-line{color:var(--ink-2)}
@@ -389,6 +407,10 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .grid .card.wide .ph{aspect-ratio:8/3}
 .card-body{padding-top:10px}
 .card-name{font-size:17px}
+/* Minimum on the left, price on the right */
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.card-min{white-space:nowrap}
+.card-price{margin-left:auto;white-space:nowrap;text-align:right}
 .add-dot{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(253,252,246,.92);color:var(--coal);font-size:22px;line-height:1;font-weight:400;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
 .add-dot:hover{background:var(--creme)}
 .add-dot.is-in{background:var(--coal);color:var(--creme);font-size:17px}

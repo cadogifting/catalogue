@@ -40,10 +40,13 @@ const topPrice = p => hasPrice(p) ? Math.max(...p.tiers.map(t => t.price)) : nul
 const minOf = p => Math.max(p.min || 1, 1);
 const span = t => t.max ? `${fmt(t.min)} to ${fmt(t.max)} pieces` : `${fmt(t.min)} pieces or more`;
 const pcs = n => `${fmt(n)} ${n === 1 ? "piece" : "pieces"}`;
-const no = p => `No. ${p.ref}`;
+/* Product number: shown on the product page, in the selection and in requests; never on cards. */
+const no = p => `Prod. # ${p.ref}`;
+/* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
+const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
 const img = id => `${DATA}images/${id}.jpg`;
 const occLabel = o => o.replace(/\bGifting\b/, "gifting");
-/* Display order within a collection: by tier, then by price, then by catalogue number. */
+/* Display order within a collection: by tier, then by price, then by product number. */
 const byPrice = (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9) || a.ref.localeCompare(b.ref);
 const ordered = c => c.tiers.flatMap(t => c.products.filter(p => p.tier === t.key).sort(byPrice))
   .concat(c.products.filter(p => !c.tiers.some(t => t.key === p.tier)));
@@ -142,7 +145,7 @@ function importCode(code){
   return m;
 }
 const selTotal = () => [...sel].reduce((s, [id, it]) => s + (unitFor(byId(id), it.q) || 0) * it.q, 0);
-const optText = it => `${it.logo ? "with our logo" : "without a logo"}, ${it.pack ? "custom packaging" : "standard packaging"}`;
+const optText = it => `${it.logo ? "custom branding" : "no branding"}, ${it.pack ? "custom packaging" : "standard packaging"}`;
 
 /* Request reference: one per request, shown to the buyer and written into the request. */
 const REF_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -173,7 +176,7 @@ function cardHTML(p, qty, wide){
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
-      <p class="card-meta num"><b>${price}</b> <span class="nw">· min. ${fmt(minOf(p))}</span> <span class="nw">· ${no(p)}</span></p>
+      <p class="card-meta num"><span class="card-min">Min. ${fmt(minOf(p))}</span><b class="card-price">${price}</b></p>
       ${est}
     </div>
   </article>`;
@@ -187,7 +190,7 @@ function stepHTML(id, q, min, small){
 }
 function optsHTML(id, it){
   return `<div class="checks" role="group" aria-label="Options for this gift">
-    <label class="check"><input type="checkbox" data-opt="logo" data-for="${id}"${it.logo ? " checked" : ""}>With our logo</label>
+    <label class="check"><input type="checkbox" data-opt="logo" data-for="${id}"${it.logo ? " checked" : ""}>Custom branding</label>
     <label class="check"><input type="checkbox" data-opt="pack" data-for="${id}"${it.pack ? " checked" : ""}>Custom packaging</label>
   </div>`;
 }
@@ -227,14 +230,14 @@ function renderHome(c){
       <div class="cover-title"><img class="cover-mono" src="assets/monogram-${CFG.cover === "light" ? "coal" : "creme"}.svg" alt="" width="40" height="52">
         <h1 id="cover-h">${esc(c.title)} <span class="thin">${esc(c.year)}</span></h1></div>
       <p class="lede">${esc(c.line)}</p>
-      <p class="facts-line num">AED ${fmt(lo)} to ${fmt(hi)} per gift, excluding VAT · Your logo on every piece</p>
+      <p class="facts-line num">AED ${fmt(lo)} to ${fmt(hi)} per gift, excluding VAT · Custom branding available</p>
     </div>
     <div class="cover-collage">${collageHTML(c, cov)}</div>
   </div></section>
 
   <div class="shop" id="collection"><div class="wrap">
     <form class="tools" id="tools" role="search" onsubmit="return false">
-      <label class="field search"><span class="vh">Search</span><input class="input" type="search" name="q" placeholder="Search name, contents or number" value="${esc(browse.q)}" autocomplete="off"></label>
+      <label class="field search"><span>Search</span><input class="input" type="search" name="q" placeholder="Name or product number" value="${esc(browse.q)}" autocomplete="off"></label>
       <button type="button" class="filters-btn" id="filters-btn" aria-expanded="false" aria-controls="sheet">Filters <span class="num" id="filters-n"></span></button>
       <div class="sheet" id="sheet" role="group" aria-label="Filters">
         <div class="sheet-head"><b>Filters</b><button type="button" class="tbtn" data-sheet-close>Done</button></div>
@@ -254,7 +257,7 @@ function renderHome(c){
 
   <section class="closing" aria-labelledby="closing-h"><div class="wrap closing-in">
     <div><h2 id="closing-h">Your selection, <b>quoted</b></h2>
-      <p>Send CADO the pieces and quantities you have in mind. We reply with a quotation for your logo, packaging, delivery and timing. Nothing is ordered until you approve it.</p>
+      <p>Send CADO the pieces and quantities you have in mind. We reply with a quotation for branding, packaging, delivery and timing. Nothing is ordered until you approve it.</p>
       <p class="muted">Prices are per gift, in AED, excluding VAT. Minimum quantities are shown on each piece. Delivery is ${delivIncl ? "included within the UAE where shown, otherwise quoted with your order" : "quoted with your order"}.</p></div>
     <div class="closing-acts">
       <a class="btn" href="#/selection">View your selection</a>
@@ -267,7 +270,7 @@ function renderHome(c){
 /* Search, number of people, budget, occasion, theme and order */
 function matches(p, q){
   if (!q) return true;
-  const n = q.match(/^(?:no\.?\s*)?(?:cad-?)?0*(\d{1,5})$/i);
+  const n = q.match(/^(?:prod(?:uct)?\.?\s*(?:#|no\.?|number)?\s*|no\.?\s*|#\s*)?(?:cad-?)?0*(\d{1,5})$/i);
   if (n) return parseInt(p.ref, 10) === parseInt(n[1], 10);
   const hay = fold([p.name, p.line, p.category, ...(p.description || []), p.spec?.Contents, p.spec?.Finish, p.spec?.Presentation, themeOf(p)?.title, p.id, no(p)].join(" "));
   return fold(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
@@ -329,16 +332,18 @@ function renderProduct(p){
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const it = sel.get(p.id) || item(minOf(p));
   const spec = Object.assign({}, p.spec);
-  const delivery = spec.Delivery; delete spec.Delivery;
-  const rows = [["Contents", spec.Contents], ["Size", spec.Size], ["Finish", spec.Finish], ["Presentation", spec.Presentation],
-    ["Your logo", "Available, quoted with your order"], ["Delivery", delivery]].filter(([, v]) => v);
+  const lead = leadText(p);
+  const rows = [["Contents", spec.Contents], ["Box size", spec["Box size"]], ["Size", spec.Size],
+    ["Finish", spec.Finish], ["Presentation", spec.Presentation], ["Branding", spec.Branding || "Custom branding available"],
+    ["Lead time", lead && {text: lead, small: "Counted from when you confirm your order and artwork."}], ["Delivery", spec.Delivery]].filter(([, v]) => v);
+  const dd = v => typeof v === "object" ? `${esc(v.text).replace(/\n/g, "<br>")}<small>${esc(v.small)}</small>` : esc(v).replace(/\n/g, "<br>");
   const also = list.filter(x => x.tier === p.tier && x.id !== p.id).slice(0, mode().max);
   app.innerHTML = `<div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="#/c/${c.key}">${esc(full(c))}</a>${t ? `<a href="#/c/${c.key}/tier-${t.key}">${esc(t.title)}</a>` : ""}</nav>
     <article class="pp">
       <figure class="pp-fig">
         ${p.img ? figPhotos(p) : photo(p)}
-        <figcaption>Images show the standard design. Your gifts are finished with your logo.</figcaption>
+        <figcaption>Images show the standard design, before any custom branding.</figcaption>
       </figure>
       <div class="pp-info">
         <p class="pp-no num">${no(p)}${th ? ` · ${esc(th.title)}` : ""}</p>
@@ -351,7 +356,7 @@ function renderProduct(p){
           <button type="button" class="btn" data-add="${p.id}" data-from="pp">${sel.has(p.id) ? "Update your selection" : "Add to selection"}</button></div>
         <div class="pp-opts">${optsHTML(p.id, it)}</div>
         <p class="total num" id="pp-total" aria-live="polite"></p>
-        <dl class="spec">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <dl class="spec">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${dd(v)}</dd>`).join("")}</dl>
         ${p.description?.length ? `<div class="about"><h2>About this piece</h2>${p.description.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
       </div>
     </article>
@@ -376,6 +381,7 @@ function updPPTotal(){
 
 /* Selection and request. What the buyer types is held only while the page is open. */
 let notice = "", formMem = {}, lastRequest = "";
+const ABROAD = "Outside the UAE";
 function renderSelection(){
   const n = sel.size, v = k => esc(formMem[k] || "");
   const emirates = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah", "More than one emirate"];
@@ -401,7 +407,7 @@ function renderSelection(){
       <div>
         ${n ? `<ul class="lines">${lines}</ul>
         <div class="sum"><span>Indicative total</span><b class="num">${aed(selTotal())}</b></div>
-        <p class="sum-note num">${cap(word(n))} ${n === 1 ? "gift" : "gifts"}, ${pcs(pieces)}. AED, excluding VAT${por ? ", plus pieces priced on request" : ""}. Your quotation confirms prices and adds logo, packaging and delivery.</p>
+        <p class="sum-note num">${cap(word(n))} ${n === 1 ? "gift" : "gifts"}, ${pcs(pieces)}. AED, excluding VAT${por ? ", plus pieces priced on request" : ""}. Your quotation confirms prices and adds branding, packaging and delivery.</p>
         <div class="sel-acts">
           <button type="button" class="tbtn" id="share">Copy a link to this selection</button>
           <button type="button" class="tbtn" id="print">Print a summary</button>
@@ -420,15 +426,21 @@ function renderSelection(){
           <label class="field"><span>Phone</span><input class="input" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${v("phone")}"></label>
         </div>
         <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required value="${v("email")}"></label>
-        <label class="field"><span>Delivery emirate</span><select class="select" name="emirate"><option value="">Choose an emirate</option>
-          ${emirates.map(e => `<option${formMem.emirate === e ? " selected" : ""}>${e}</option>`).join("")}</select></label>
+        <div class="two">
+          <label class="field"><span>Delivery to</span><select class="select" name="emirate"><option value="">Choose an emirate</option>
+            ${emirates.concat([ABROAD]).map(e => `<option${formMem.emirate === e ? " selected" : ""}>${e}</option>`).join("")}</select></label>
+          <label class="field"><span>Date needed (optional)</span><input class="input" name="date" type="date" value="${v("date")}"></label>
+        </div>
+        <label class="field" id="country-field"${formMem.emirate === ABROAD ? "" : " hidden"}><span>Country</span><input class="input" name="country" autocomplete="country-name" value="${v("country")}"${formMem.emirate === ABROAD ? " required" : ""}>
+          <small class="hint">Delivery outside the UAE is quoted with your order.</small></label>
         <label class="field"><span>Notes</span><textarea class="input" name="notes" rows="3" placeholder="Anything CADO should know, such as a message card or a mix of pieces">${v("notes")}</textarea></label>
         <div class="req-acts">
-          <button type="submit" class="btn wide"${n ? "" : " disabled"}>Send request to CADO</button>
-          <button type="button" class="tbtn" id="copy-req"${n ? "" : " disabled"}>Copy the request instead</button>
+          <button type="submit" class="btn wide"${n ? "" : " disabled"}>Send with your email app</button>
+          <button type="button" class="btn light wide" id="gmail-req"${n ? "" : " disabled"}>Open in Gmail</button>
+          <button type="button" class="tbtn" id="copy-req"${n ? "" : " disabled"}>Copy the request</button>
         </div>
         <div id="req-done" aria-live="polite"></div>
-        <p class="req-small">Sending opens an email to ${esc(EMAIL)} with your request written out. Nothing is ordered until you approve a quotation. What you type here is not saved in this browser.</p>
+        <p class="req-small">No email app on this device? Use Gmail, or copy the request and paste it into an email to ${esc(EMAIL)}. Nothing is ordered until you approve a quotation. What you type here is not saved in this browser.</p>
       </form>
     </div>
   </div></section>`;
@@ -443,7 +455,8 @@ function requestText(f){
   return [
     `Request for a quotation, reference ${reqRef}`, `Collection: ${cols}`, "",
     `Company: ${f.company || ""}`, `Name: ${f.name || ""}`, `Email: ${f.email || ""}`, `Phone: ${f.phone || "-"}`,
-    `Delivery emirate: ${f.emirate || "-"}`, "",
+    f.emirate === ABROAD ? `Delivery to: ${f.country || "-"} (outside the UAE; delivery to be quoted)` : `Delivery to: ${f.emirate || "-"}`,
+    `Date needed: ${f.date ? new Date(f.date + "T12:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) : "-"}`, "",
     "Pieces:", ...lines, "",
     `Indicative total: ${aed(selTotal())}, excluding VAT`, "",
     `Notes: ${f.notes || "-"}`, "",
@@ -460,14 +473,27 @@ async function copyText(t){
 }
 function forget(){ formMem = {}; const f = $("#request"); if (f) f.reset(); }
 function reqDone(html){ const d = $("#req-done"); if (d) d.innerHTML = `<div class="req-done">${html}</div>`; }
-async function sendRequest(){
+/* The same checks before every way of sending (email app, Gmail, copy): the form's required fields
+   and each piece's minimum quantity. Returns the form data, or null with the problem shown. */
+function readyRequest(){
   const form = $("#request");
-  if (!sel.size) return;
-  if (!form.reportValidity()) return;
+  if (!sel.size || !form) return null;
+  if (!form.reportValidity()) return null;
   const low = [...sel].filter(([id, it]) => it.q < minOf(byId(id)));
-  if (low.length){ toast(`Please raise ${esc(byId(low[0][0]).name)} to its minimum of ${minOf(byId(low[0][0]))}.`); return; }
-  const f = formData(), text = requestText(f), ref = reqRef;
-  lastRequest = text;
+  if (low.length){
+    const p = byId(low[0][0]);
+    toast(`Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
+    $(`[data-qty-for="${p.id}"]`)?.focus();
+    return null;
+  }
+  return formData();
+}
+const subjectOf = (f, ref) => `Quotation request ${ref}: ${f.company}`;
+const refHTML = ref => `<p>Your request reference</p><p class="req-ref">${ref}</p>`;
+async function sendRequest(){
+  const f = readyRequest(); if (!f) return;
+  const text = requestText(f), ref = reqRef;
+  lastRequest = text; lastSubject = subjectOf(f, ref);
   if (CFG.requestEndpoint){
     try {
       const payload = {...f, ref, items: [...sel].map(([id, it]) => ({id, ref: byId(id).ref, name: byId(id).name, qty: it.q, logo: it.logo, packaging: it.pack, unit: unitFor(byId(id), it.q)})),
@@ -475,15 +501,33 @@ async function sendRequest(){
       const r = await fetch(CFG.requestEndpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
       if (!r.ok) throw new Error(r.status);
       forget(); reqRef = newRef();
-      reqDone(`<p>Thank you. Your request has reached CADO, and we reply by email to ${esc(f.email)}.</p><p>Your reference</p><p class="req-ref">${ref}</p>`);
+      reqDone(`<p>Thank you. Your request has reached CADO, and we reply by email to ${esc(f.email)}.</p>${refHTML(ref)}`);
       return;
     } catch (e) { /* fall through to email */ }
   }
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Quotation request ${ref}: ${f.company}`)}&body=${encodeURIComponent(text)}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subjectOf(f, ref))}&body=${encodeURIComponent(text)}`;
   forget();
   reqDone(`<p>Your email app should now show the request, addressed to ${esc(EMAIL)}. Please press send there.</p>
-    <p>Your reference</p><p class="req-ref">${ref}</p>
-    <p>If nothing opened, <button type="button" class="tbtn" data-copy-last>copy the request</button> and email it to ${esc(EMAIL)}.</p>`);
+    ${refHTML(ref)}
+    <p>Nothing opened? <button type="button" class="tbtn" data-gmail-last>Open it in Gmail</button> or <button type="button" class="tbtn" data-copy-last>copy the request</button> and email it to ${esc(EMAIL)}.</p>`);
+}
+/* Gmail's own compose page, for devices without an email app: addressed, with subject and body. */
+const gmailUrl = (subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+let lastSubject = "";
+function gmailRequest(){
+  const f = readyRequest(); if (!f) return;
+  const ref = reqRef;
+  lastRequest = requestText(f); lastSubject = subjectOf(f, ref);
+  window.open(gmailUrl(lastSubject, lastRequest), "_blank", "noopener");
+  reqDone(`<p>Gmail should now show the request in a new tab, addressed to ${esc(EMAIL)}. Please press send there.</p>
+    ${refHTML(ref)}
+    <p>Nothing opened? <button type="button" class="tbtn" data-copy-last>Copy the request</button> and email it to ${esc(EMAIL)}.</p>`);
+}
+async function copyRequest(){
+  const f = readyRequest(); if (!f) return;
+  const ref = reqRef, ok = await copyText(lastRequest = requestText(f));
+  reqDone(ok ? `<p>Request copied. Paste it into an email to ${esc(EMAIL)} and send it.</p>${refHTML(ref)}`
+             : `<p>Your browser blocked copying. Please write to ${esc(EMAIL)} with your selection link.</p>${refHTML(ref)}`);
 }
 
 /* One-page print summary of the selection */
@@ -494,9 +538,9 @@ function buildPrintSummary(){
   $("#print-summary").innerHTML = `
     <div class="ps-head"><div><img src="assets/wordmark-coal.svg" alt="CADO"><h1>Selection summary</h1></div>
       <p>Reference ${reqRef}${f.company ? "<br>" + esc(f.company) : ""}${f.name ? "<br>" + esc(f.name) : ""}</p></div>
-    <table class="ps-table num"><thead><tr><th></th><th>No.</th><th>Piece</th><th class="r">Qty</th><th class="r">Per gift</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody></table>
+    <table class="ps-table num"><thead><tr><th></th><th>Prod. #</th><th>Piece</th><th class="r">Qty</th><th class="r">Per gift</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="ps-total num"><span>Indicative total, excluding VAT</span><b>${aed(selTotal())}</b></div>
-    <p class="ps-note">Prices are per gift, in AED, excluding VAT, and indicative until CADO sends a quotation. The quotation adds your logo, packaging and delivery. Images show the standard design.</p>
+    <p class="ps-note">Prices are per gift, in AED, excluding VAT, and indicative until CADO sends a quotation. The quotation adds branding, packaging and delivery. Images show the standard design, before any custom branding.</p>
     <div class="ps-foot"><span>CADO · ${esc(EMAIL)}</span><span>${esc(shareUrl())}</span></div>`;
 }
 window.addEventListener("beforeprint", () => {
@@ -563,12 +607,9 @@ document.addEventListener("click", async e => {
     toast(ok ? `Request copied. Paste it into an email to ${esc(EMAIL)}.` : "Your browser blocked copying. Please write to " + esc(EMAIL) + ".");
     return;
   }
-  if (e.target.closest("#copy-req")){
-    const form = $("#request"); if (!form.reportValidity()) return;
-    const ok = await copyText(requestText(formData()));
-    toast(ok ? `Request copied, reference ${reqRef}. Paste it into an email to ${esc(EMAIL)}.` : "Your browser blocked copying. Please select the text by hand.");
-    return;
-  }
+  if (e.target.closest("[data-gmail-last]")){ window.open(gmailUrl(lastSubject || `Quotation request ${reqRef}`, lastRequest), "_blank", "noopener"); return; }
+  if (e.target.closest("#gmail-req")){ gmailRequest(); return; }
+  if (e.target.closest("#copy-req")){ copyRequest(); return; }
 });
 document.addEventListener("change", e => {
   const inp = e.target.closest("[data-qty-for]");
@@ -591,7 +632,14 @@ document.addEventListener("change", e => {
     renderBrowse(currentCollection());
     return;
   }
-  if (e.target.closest("#request")) formMem = formData();
+  if (e.target.closest("#request")){
+    if (e.target.name === "emirate"){   // a country field only for delivery outside the UAE
+      const abroad = e.target.value === ABROAD, cf = $("#country-field");
+      cf.hidden = !abroad; $("input", cf).required = abroad;
+      if (abroad) $("input", cf).focus();
+    }
+    formMem = formData();
+  }
 });
 let searchTimer;
 document.addEventListener("input", e => {
