@@ -25,6 +25,11 @@
     // The cover at the top of a collection: "dark" (coal) or "light" (creme with coal type).
     cover: "light",
 
+    // Free analytics, off while empty (see catalogue/README.md, "Analytics"). umami: the website id from
+    // Umami Cloud (Settings > Websites > Edit > Website ID). clarity: the project id from Microsoft
+    // Clarity (Settings > Overview > Project ID). Created on CADO's own accounts only.
+    analytics: {umami: "8b104c17-d24b-4b55-811a-8e4d4ba782a1", clarity: ""},
+
     // Shows the "Design preview" tag. Set to false only when Yana approves publication.
     preview: false
   };

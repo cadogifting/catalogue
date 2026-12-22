@@ -39,6 +39,36 @@ const LUX = THEME === "ivory" || THEME === "coal", DARK = THEME === "coal";
 if (LUX) document.body.classList.add("lux", "lux-" + THEME);
 if (DARK){ const w = document.querySelector(".bar-logo img"); if (w) w.src = "assets/wordmark-creme.svg"; }
 const LIGHT_COVER = CFG.cover === "light" && !DARK;
+
+/* Analytics (config.js "analytics"; nothing loads while its ids are empty). Umami counts visits and the
+   named events below; Microsoft Clarity adds heatmaps and anonymised session replays. A client's own
+   link (?ref=<code>, for example ?ref=adnoc) is kept for the visit and goes with every event and request,
+   so CADO can see which client opened the catalogue and what they looked at. Request contents (name,
+   email, phone) never go to either tool. */
+const AN = CFG.analytics || {};
+const CLIENT = (() => {
+  const q = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w-]/g, "").slice(0, 40);
+  try { if (q) sessionStorage.setItem("cado.ref", q); return q || sessionStorage.getItem("cado.ref") || ""; } catch (e) { return q; }
+})();
+function track(name, data = {}){
+  try {
+    const d = {collection: COLLECTIONS[0].key, ...(CLIENT ? {client: CLIENT} : {}), ...data};
+    if (window.umami?.track) window.umami.track(name, d);
+    if (typeof window.clarity === "function") window.clarity("event", name);
+  } catch (e) { /* analytics must never stop the catalogue */ }
+}
+if (AN.umami){
+  const s = document.createElement("script");
+  s.defer = true; s.src = AN.umamiScript || "https://cloud.umami.is/script.js"; s.dataset.websiteId = AN.umami;
+  s.onload = () => track("catalogue-opened", {theme: THEME || "standard"});
+  document.head.appendChild(s);
+}
+if (AN.clarity){
+  (function (c, l, a, r, i){ c[a] = c[a] || function (){ (c[a].q = c[a].q || []).push(arguments); };
+    const t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; l.head.appendChild(t); })(window, document, "clarity", "script", AN.clarity);
+  window.clarity("set", "collection", COLLECTIONS[0].key);
+  if (CLIENT) window.clarity("set", "client", CLIENT);
+}
 const byId = id => ALL.find(p => p.id === id);
 const tierOf = p => p._c.tiers.find(t => t.key === p.tier);
 const themeOf = p => p._c.themes.find(t => t.key === p.theme);
@@ -476,7 +506,7 @@ function requestText(f){
     `Indicative total: ${aed(selTotal())}, excluding VAT`, "",
     `Notes: ${f.notes || "-"}`, "",
     `Selection link: ${shareUrl()}`
-  ].join("\n");
+  ].concat(CLIENT ? [`Catalogue link code: ${CLIENT}`] : []).join("\n");
 }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; }
@@ -515,14 +545,16 @@ async function sendRequest(){
   if (CFG.requestEndpoint){
     try {
       const payload = {...f, ref, items: [...sel].map(([id, it]) => ({id, ref: byId(id).ref, name: byId(id).name, qty: it.q, logo: it.logo, packaging: it.pack, unit: unitFor(byId(id), it.q)})),
-        total: selTotal(), link: shareUrl(), text};
+        total: selTotal(), link: shareUrl(), text, collection: COLLECTIONS[0].key, client: CLIENT};
       const r = await fetch(CFG.requestEndpoint, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
       if (!r.ok) throw new Error(r.status);
+      track("request-sent", {via: "form", ref, items: sel.size, total: selTotal()});
       forget(); reqRef = newRef();
       reqDone(`<p>Thank you. Your request has reached CADO, and we reply by email to ${esc(f.email)}.</p>${refHTML(ref)}`);
       return;
     } catch (e) { /* fall through to email */ }
   }
+  track("request-sent", {via: "email", ref, items: sel.size, total: selTotal()});
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subjectOf(f, ref))}&body=${encodeURIComponent(text)}`;
   forget();
   reqDone(`<p>Your email app should now show the request, addressed to ${esc(EMAIL)}. Please press send there.</p>
@@ -536,6 +568,7 @@ function gmailRequest(){
   const f = readyRequest(); if (!f) return;
   const ref = reqRef;
   lastRequest = requestText(f); lastSubject = subjectOf(f, ref);
+  track("request-sent", {via: "gmail", ref, items: sel.size, total: selTotal()});
   window.open(gmailUrl(lastSubject, lastRequest), "_blank", "noopener");
   reqDone(`<p>Gmail should now show the request in a new tab, addressed to ${esc(EMAIL)}. Please press send there.</p>
     ${refHTML(ref)}
@@ -544,6 +577,7 @@ function gmailRequest(){
 async function copyRequest(){
   const f = readyRequest(); if (!f) return;
   const ref = reqRef, ok = await copyText(lastRequest = requestText(f));
+  track("request-sent", {via: "copy", ref, items: sel.size, total: selTotal()});
   reqDone(ok ? `<p>Request copied. Paste it into an email to ${esc(EMAIL)} and send it.</p>${refHTML(ref)}`
              : `<p>Your browser blocked copying. Please write to ${esc(EMAIL)} with your selection link.</p>${refHTML(ref)}`);
 }
@@ -587,9 +621,11 @@ function refreshAddButtons(){
 document.addEventListener("click", async e => {
   const gb = e.target.closest("[data-gal]");
   if (gb){ galShow(+gb.dataset.gal); return; }
+  if (e.target.closest('a[href$=".pdf"]')) track("pdf-opened");
   const add = e.target.closest("[data-add]");
   if (add){
     const p = byId(add.dataset.add);
+    if (!sel.has(p.id) || add.dataset.from === "pp") track("added-to-selection", {id: p.id, name: p.name, from: add.dataset.from || "card"});
     if (add.dataset.from === "pp"){
       const q = Math.max(parseInt($("[data-qty-for]", $(".qty-row")).value, 10) || minOf(p), minOf(p));
       const o = Object.fromEntries($$("[data-opt]", $(".pp-opts")).map(x => [x.dataset.opt, x.checked]));
@@ -610,17 +646,18 @@ document.addEventListener("click", async e => {
     return;
   }
   const rm = e.target.closest("[data-rm]");
-  if (rm){ sel.delete(rm.dataset.rm); saveSel(); renderSelection(); return; }
-  if (e.target.closest("#filters-btn")){ sheet(!document.body.classList.contains("sheet-open")); return; }
+  if (rm){ track("removed-from-selection", {id: rm.dataset.rm}); sel.delete(rm.dataset.rm); saveSel(); renderSelection(); return; }
+  if (e.target.closest("#filters-btn")){ if (!document.body.classList.contains("sheet-open")) track("filters-opened"); sheet(!document.body.classList.contains("sheet-open")); return; }
   if (e.target.closest("[data-sheet-close]")){ sheet(false); $("#tiers")?.scrollIntoView(); return; }
   if (e.target.closest("[data-clear-browse]")){ browse = {q: "", people: "", tier: "", occ: "", theme: "", sort: ""}; $$("#tools input, #tools select").forEach(x => { x.value = ""; }); renderBrowse(currentCollection()); return; }
   if (e.target.closest("#share")){
+    track("selection-shared", {items: sel.size});
     const url = shareUrl(), ok = await copyText(url);
     const box = $("#share-box"); box.hidden = false; $("#share-url").value = url;
     toast(ok ? "Link copied. Anyone with it sees this selection." : "Copy the link below to share this selection.");
     return;
   }
-  if (e.target.closest("#print")){ if (minimumsMet()) window.print(); return; }
+  if (e.target.closest("#print")){ if (minimumsMet()){ track("selection-printed", {items: sel.size}); window.print(); } return; }
   if (e.target.closest("#clear")){ if (confirm("Clear every piece from your selection?")){ sel.clear(); saveSel(); reqRef = newRef(); renderSelection(); } return; }
   if (e.target.closest("[data-copy-last]")){
     const ok = await copyText(lastRequest);
@@ -648,6 +685,7 @@ document.addEventListener("change", e => {
     return;
   }
   if (e.target.closest("#tools")){
+    if (e.target.name && e.target.value && e.target.name !== "q") track("filter-used", {filter: e.target.name, value: e.target.value});
     const f = new FormData($("#tools")); browse = {q: f.get("q") || "", people: f.get("people") || "", tier: f.get("tier") || "", occ: f.get("occ") || "", theme: f.get("theme") || "", sort: f.get("sort") || ""};
     renderBrowse(currentCollection());
     return;
@@ -661,12 +699,13 @@ document.addEventListener("change", e => {
     formMem = formData();
   }
 });
-let searchTimer;
+let searchTimer, trackTimer;
 document.addEventListener("input", e => {
   if (e.target.closest(".qty-row [data-qty-for]")) updPPTotal();
   if (e.target.closest("#tools") && (e.target.name === "q" || e.target.name === "people")){
     clearTimeout(searchTimer); const name = e.target.name, val = e.target.value;
     searchTimer = setTimeout(() => { browse[name] = val; renderBrowse(currentCollection()); }, 160);
+    if (name === "q"){ clearTimeout(trackTimer); if (val.trim().length > 2) trackTimer = setTimeout(() => track("searched", {q: val.trim().toLowerCase().slice(0, 60), found: $$("#tiers .card").length}), 1500); }
   }
   if (e.target.closest("#request")) formMem = formData();
 });
@@ -700,10 +739,12 @@ function route(){
   if ((m = h.match(/^\/p\/(CAD-\d+)/)) && byId(m[1])){
     const p = byId(m[1]);
     document.body.dataset.route = "product"; homeKey = null; renderNav(p._c); renderProduct(p);
+    track("product-opened", {id: p.id, name: p.name, price: p.price ?? null});
     document.title = `${p.name} · CADO`; window.scrollTo(0, 0); return;
   }
   if (h.startsWith("/selection")){
     document.body.dataset.route = "selection"; homeKey = null; renderNav(COLLECTIONS[0]); renderSelection();
+    track("selection-viewed", {items: sel.size});
     document.title = "Your selection · CADO"; window.scrollTo(0, 0); return;
   }
   m = h.match(/^\/c\/([^/]+)(?:\/([\w-]+))?/);
