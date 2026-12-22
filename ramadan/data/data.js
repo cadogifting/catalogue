@@ -879,7 +879,7 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A bakhoor gift set in Sandy, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+    "A bakhoor gift set in Teal, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
    "price": 600,
    "min": 50,
@@ -931,7 +931,7 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A bakhoor gift set in Sandy, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+    "A bakhoor gift set in Army, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
    "price": 600,
    "min": 50,
@@ -1087,8 +1087,7 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A Turkish coffee brewing stand with a wooden base and metal grid to support a coffee pot above a small heat source. The base includes space for a heating flame and an additional compartment for storage or a larger burner. Presented in a gift box.",
-    "Coffee pot inclusion to be confirmed."
+    "Wooden base with metal grid, in a gift box. Coffee pot, cups and burner shown for styling only."
    ],
    "price": 900,
    "min": 50,
