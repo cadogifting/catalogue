@@ -468,7 +468,7 @@ function renderSelection(){
       <div>
         ${n ? `<ul class="lines">${lines}</ul>
         <div class="sum"><span>Indicative total</span><b class="num">${aed(selTotal())}</b></div>
-        <p class="sum-note num">${cap(word(n))} ${n === 1 ? "gift" : "gifts"}, ${pcs(pieces)}. AED, excluding VAT${por ? ", plus pieces priced on request" : ""}. Your quotation confirms prices and adds branding, packaging and delivery.</p>
+        <p class="sum-note num">${cap(word(n))} ${n === 1 ? "gift" : "gifts"}, ${pcs(pieces)}. AED, excluding VAT${por ? ", plus pieces priced on request" : ""}. Your quotation confirms prices and adds delivery, and any branding or packaging not already included.</p>
         <div class="sel-acts">
           <button type="button" class="tbtn" id="share">Copy a link to this selection</button>
           <button type="button" class="tbtn" id="print">Print a summary</button>
@@ -610,7 +610,7 @@ function buildPrintSummary(){
       <p>Reference ${reqRef}${f.company ? "<br>" + esc(f.company) : ""}${f.name ? "<br>" + esc(f.name) : ""}</p></div>
     <table class="ps-table num"><thead><tr><th></th><th>Prod. #</th><th>Piece</th><th class="r">Qty</th><th class="r">Per gift</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="ps-total num"><span>Indicative total, excluding VAT</span><b>${aed(selTotal())}</b></div>
-    <p class="ps-note">Prices are per gift, in AED, excluding VAT, and indicative until CADO sends a quotation. The quotation adds branding, packaging and delivery. Images show the standard design, before any custom branding.</p>
+    <p class="ps-note">Prices are per gift, in AED, excluding VAT, and indicative until CADO sends a quotation. The quotation adds delivery, and any branding or packaging not already included. Images show the standard design, before any custom branding.</p>
     <div class="ps-foot"><span>CADO · ${esc(EMAIL)}</span><span>${esc(shareUrl())}</span></div>`;
 }
 window.addEventListener("beforeprint", () => {
