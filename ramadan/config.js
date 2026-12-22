@@ -10,9 +10,9 @@
     email: "info@cadogifting.com",
 
     // Google Apps Script web app URL that writes to the "CADO Requests" sheet on CADO's Workspace.
-    // Leave empty until Yana authorises it. While empty, "Send request" opens an email to the
-    // address above, and "Copy request" is the fallback. Once set, requests are posted here first.
-    requestEndpoint: "",
+    // Authorised by Yana on 22 December 2026 (yana@cadogifting.com, Execute as me, access Anyone).
+    // Requests are posted here first; if it fails, "Send request" opens an email to the address above.
+    requestEndpoint: "https://script.google.com/macros/s/AKfycbzalwdkoq_X6yFZ6iITI8OdW1QbtarRVCS12eAbmqbrAbbqIiR4NP2eBXrrVAT6WAZ9vQ/exec",
 
     // The collection, and its generated data and photographs (written by tools/build_data.py).
     collection: collection,
