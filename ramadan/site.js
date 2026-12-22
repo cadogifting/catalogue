@@ -268,10 +268,11 @@ function renderHome(c){
   const occs = [...new Set(c.products.flatMap(p => p.occasions || []))];
   const delivIncl = c.products.some(p => /included/i.test(p.spec?.Delivery || ""));
   const orderBy = (c.terms || []).find(t => /order by|orders close|deadline/i.test(t.title + " " + t.text));
-  /* The gallery looks open on one large photograph to the page's edge, with the words beside it. */
+  /* The gallery looks: the words on the left, and on the right the gift itself standing on the page
+     (editorial.json cover "cutout": the studio photo with its backdrop removed), or else the cover photo. */
+  const cut = c.cover.cutout;
   const luxCover = `
-  <section class="hero" aria-labelledby="cover-h">
-    <a class="hero-ph" href="#/p/${cov.id}" aria-label="${esc(cov.name)}">${photo(cov, `alt="${esc(cov.alt)}" fetchpriority="high"`)}</a>
+  <section class="hero" aria-labelledby="cover-h"><div class="hero-grid">
     <div class="hero-text">
       ${c.eyebrow ? `<p class="hero-eyebrow">${esc(c.eyebrow)}</p>` : ""}
       <h1 id="cover-h">${esc(c.title)}${c.year ? ` <span class="thin">${esc(c.year)}</span>` : ""}</h1>
@@ -279,7 +280,9 @@ function renderHome(c){
       <p class="facts-line num">AED ${fmt(lo)} to ${fmt(hi)} per gift, excluding VAT<br>Custom branding available${orderBy ? `<br>${esc(orderBy.text.replace(/\.$/, ""))}` : ""}</p>
       <p class="hero-acts"><a class="btn" href="#collection" data-scroll-shop>See the gifts</a>${CFG.pdf ? `<a class="arrow" href="${esc(CFG.pdf)}" target="_blank" rel="noopener">Download the PDF</a>` : ""}</p>
     </div>
-  </section>`;
+    ${cut ? `<a class="hero-cut" href="#/p/${cov.id}" aria-label="${esc(cov.name)}"><img src="${DATA}images/cutout.webp" width="${cut.w}" height="${cut.h}" alt="${esc(cov.alt)}" fetchpriority="high"></a>`
+          : `<a class="hero-ph" href="#/p/${cov.id}" aria-label="${esc(cov.name)}">${photo(cov, `alt="${esc(cov.alt)}" fetchpriority="high"`)}</a>`}
+  </div></section>`;
   app.innerHTML = (LUX ? luxCover : `
   <section class="cover${LIGHT_COVER ? " light" : ""}" aria-labelledby="cover-h"><div class="cover-grid">
     <div class="cover-text">

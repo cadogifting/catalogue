@@ -18,6 +18,10 @@ window.CADO = {
   "theme": "ivory"
  },
  "cover": {
+  "cutout": {
+   "w": 1616,
+   "h": 1800
+  },
   "image": "CAD-00047",
   "opening": "CAD-00047",
   "collage": [
