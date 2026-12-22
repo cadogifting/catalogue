@@ -93,7 +93,6 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
@@ -145,7 +144,6 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting",
     "VIP Gifting"
    ],
@@ -199,7 +197,6 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
@@ -252,11 +249,10 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "Experience the richness of Emirati heritage with this elegant hospitality gift set, inspired by the traditional crafts of Khoos, Talli, and Sadu. Presented in a beautifully crafted wooden box adorned with woven textures and colourful heritage-inspired detailing, the collection features a selection of premium dates, a jar of Arabic coffee, and traditional Arabic coffee cups. Thoughtfully arranged within a fitted black interior, this distinctive gift combines cultural heritage with refined presentation, making it an ideal choice for UAE National Day celebrations and meaningful corporate gifting."
+    "Experience the richness of Emirati heritage with this elegant hospitality gift set, inspired by the traditional crafts of Khoos, Talli, and Sadu. Presented in a beautifully crafted wooden box adorned with woven textures and colourful heritage-inspired detailing, the collection features a selection of premium dates, a jar of Arabic coffee, and traditional Arabic coffee cups. Thoughtfully arranged within a fitted black interior, this distinctive gift combines cultural heritage with refined presentation, making it an ideal choice for celebrations and meaningful corporate gifting."
    ],
    "price": 1050,
    "min": 5,
@@ -305,11 +301,10 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "Discover the warmth of Emirati hospitality with this elegant heritage gift set, presented in a luxurious cream-coloured velvet-finish box. The collection features a beautifully decorated traditional mabkhara (incense burner), a selection of premium stuffed dates, and a transparent container of aromatic oud wood chips. Thoughtfully arranged within a soft, fitted interior, this refined gift brings together traditional fragrances and gourmet delights, making it a distinctive choice for UAE National Day celebrations, corporate gifting, and special occasions."
+    "Discover the warmth of Emirati hospitality with this elegant heritage gift set, presented in a luxurious cream-coloured velvet-finish box. The collection features a beautifully decorated traditional mabkhara (incense burner), a selection of premium stuffed dates, and a transparent container of aromatic oud wood chips. Thoughtfully arranged within a soft, fitted interior, this refined gift brings together traditional fragrances and gourmet delights, making it a distinctive choice for celebrations, corporate gifting, and special occasions."
    ],
    "price": 750,
    "min": 10,
@@ -358,11 +353,10 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "Inspired by the artistry of Arabian heritage, this sophisticated gift set is presented in an elegant metallic-finish box adorned with intricate gold-toned decorative patterns. The collection features a selection of premium stuffed dates, a contemporary black and gold mabkhara (incense burner), and a transparent container of aromatic oud wood chips. Beautifully arranged within a natural wood-tone interior, this distinctive gift blends traditional hospitality with refined modern design, making it a memorable choice for UAE National Day celebrations, corporate gifting, and special occasions."
+    "Inspired by the artistry of Arabian heritage, this sophisticated gift set is presented in an elegant metallic-finish box adorned with intricate gold-toned decorative patterns. The collection features a selection of premium stuffed dates, a contemporary black and gold mabkhara (incense burner), and a transparent container of aromatic oud wood chips. Beautifully arranged within a natural wood-tone interior, this distinctive gift blends traditional hospitality with refined modern design, making it a memorable choice for celebrations, corporate gifting, and special occasions."
    ],
    "price": 750,
    "min": 10,
@@ -411,11 +405,10 @@ window.CADO = {
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "A sophisticated expression of Arabian heritage and fragrance traditions, this premium gift set brings together the beauty of aromatic oud wood and traditional craftsmanship. Presented in a refined brown leather-style tray with a soft, fitted interior, the collection features a generous arrangement of oud wood pieces, an intricately decorated silver-tone Khanjar (traditional ceremonial dagger), and three elegant crystal-style bottles. Combining rich textures, cultural symbolism, and understated luxury, this distinctive set makes an impressive corporate gift for UAE National Day, executive appreciation, and special occasions."
+    "A sophisticated expression of Arabian heritage and fragrance traditions, this premium gift set brings together the beauty of aromatic oud wood and traditional craftsmanship. Presented in a refined brown leather-style tray with a soft, fitted interior, the collection features a generous arrangement of oud wood pieces, an intricately decorated silver-tone Khanjar (traditional ceremonial dagger), and three elegant crystal-style bottles. Combining rich textures, cultural symbolism, and understated luxury, this distinctive set makes an impressive corporate gift for executive appreciation and special occasions."
    ],
    "price": 1900,
    "min": 5,
@@ -464,11 +457,10 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "An elegant expression of Arabian hospitality and heritage, this premium gift collection is presented in a beautifully crafted chest with a warm tan finish and refined metallic detailing. The thoughtfully curated assortment features a traditional gold-tone mabkhara (incense burner), a selection of premium dates, aromatic oud wood pieces, honey, and tea. Nestled within a soft, fitted interior, this distinguished set brings together traditional scents and gourmet delights, making it a memorable gift for UAE National Day celebrations, executive appreciation, and prestigious corporate occasions."
+    "An elegant expression of Arabian hospitality and heritage, this premium gift collection is presented in a beautifully crafted chest with a warm tan finish and refined metallic detailing. The thoughtfully curated assortment features a traditional gold-tone mabkhara (incense burner), a selection of premium dates, aromatic oud wood pieces, honey, and tea. Nestled within a soft, fitted interior, this distinguished set brings together traditional scents and gourmet delights, making it a memorable gift for celebrations, executive appreciation, and prestigious corporate occasions."
    ],
    "price": 2350,
    "min": 5,
@@ -517,7 +509,6 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "UAE National Day",
     "VIP Gifting",
     "Corporate Gifting"
    ],
@@ -572,12 +563,11 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "UAE National Day",
     "VIP Gifting",
     "Corporate Gifting"
    ],
    "description": [
-    "A celebration of authentic Arabian hospitality, this luxurious multi-tier gift chest brings together traditional coffee rituals and an exquisite selection of gourmet delights. Beautifully presented in an elegant chest, the collection features a traditional gold-tone Arabic coffee dallah accompanied by four intricately decorated finjan cups. Three pull-out drawers reveal a carefully arranged assortment of premium dates, dried fruits, and mixed nuts, offering a rich variety of flavours. Combining cultural heritage with sophisticated presentation, this exceptional gift is an ideal choice for UAE National Day celebrations, VIP gifting, executive appreciation, and prestigious corporate occasions."
+    "A celebration of authentic Arabian hospitality, this luxurious multi-tier gift chest brings together traditional coffee rituals and an exquisite selection of gourmet delights. Beautifully presented in an elegant chest, the collection features a traditional gold-tone Arabic coffee dallah accompanied by four intricately decorated finjan cups. Three pull-out drawers reveal a carefully arranged assortment of premium dates, dried fruits, and mixed nuts, offering a rich variety of flavours. Combining cultural heritage with sophisticated presentation, this exceptional gift is an ideal choice for celebrations, VIP gifting, executive appreciation, and prestigious corporate occasions."
    ],
    "price": 2650,
    "min": 5,
@@ -626,11 +616,10 @@ window.CADO = {
    "note": "",
    "category": "Gourmet Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "A delightful expression of Arabian hospitality, this elegant gift box features a curated selection of nine premium dates, including an assortment of beautifully presented varieties with gourmet fillings and toppings. Individually arranged in a refined presentation box with customizable decorative detailing, each date offers a distinctive combination of flavour and texture. Perfect for UAE National Day celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines traditional hospitality with a sophisticated gifting experience."
+    "A delightful expression of Arabian hospitality, this elegant gift box features a curated selection of nine premium dates, including an assortment of beautifully presented varieties with gourmet fillings and toppings. Individually arranged in a refined presentation box with customizable decorative detailing, each date offers a distinctive combination of flavour and texture. Perfect for celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines traditional hospitality with a sophisticated gifting experience."
    ],
    "price": 150,
    "min": 25,
@@ -679,11 +668,10 @@ window.CADO = {
    "note": "",
    "category": "Gourmet Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "Indulge in a delightful selection of nine premium chocolates, thoughtfully curated to offer a variety of flavours, textures, and elegant finishes. Beautifully arranged in individual compartments within a refined presentation box featuring customizable decorative detailing. Perfect for UAE National Day celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines gourmet indulgence with elegant presentation."
+    "Indulge in a delightful selection of nine premium chocolates, thoughtfully curated to offer a variety of flavours, textures, and elegant finishes. Beautifully arranged in individual compartments within a refined presentation box featuring customizable decorative detailing. Perfect for celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines gourmet indulgence with elegant presentation."
    ],
    "price": 200,
    "min": 25,
@@ -732,11 +720,10 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "UAE National Day",
     "Corporate Gifting"
    ],
    "description": [
-    "Discover the charm of Emirati heritage with this beautifully crafted book-shaped gift box, inspired by the UAE's rich cultural traditions and iconic landmarks. Featuring vintage-style illustrations and intricate decorative detailing, the elegant presentation opens to reveal a curated selection of 20 premium dates, including assorted varieties with gourmet fillings and toppings. Combining cultural storytelling with traditional Arabian hospitality, this distinctive keepsake makes a memorable gift for UAE National Day celebrations, corporate gifting, employee appreciation, and special occasions."
+    "Discover the charm of Emirati heritage with this beautifully crafted book-shaped gift box, inspired by the UAE's rich cultural traditions and iconic landmarks. Featuring vintage-style illustrations and intricate decorative detailing, the elegant presentation opens to reveal a curated selection of 20 premium dates, including assorted varieties with gourmet fillings and toppings. Combining cultural storytelling with traditional Arabian hospitality, this distinctive keepsake makes a memorable gift for celebrations, corporate gifting, employee appreciation, and special occasions."
    ],
    "price": 250,
    "min": 25,
