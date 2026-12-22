@@ -454,7 +454,7 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": "oud",
    "no": "08",
-   "name": "National Day Heritage Chest",
+   "name": "Heritage Chest",
    "line": "A mabkhara, oud, dates, honey and tea, in a tan chest with silver fittings.",
    "alt": "Tan chest with silver corners, open to show an incense burner, dates, honey and tea",
    "note": "",
