@@ -1330,6 +1330,55 @@ window.CADO = {
     ],
     "bg": "#c0946b"
    }
+  },
+  {
+   "id": "CAD-00052",
+   "ref": "52",
+   "tier": "for-key-relationships",
+   "theme": null,
+   "chapter": null,
+   "no": "25",
+   "name": "Hestia Ultimate by Vaonis",
+   "line": "Turns a smartphone into a telescope.",
+   "alt": "Hestia Ultimate telescope kit: white smartphone telescope, black tripod, solar filter and grey hard case",
+   "note": "",
+   "category": "Technology & Gadgets",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Turns a smartphone into a telescope for viewing the Moon and night sky. Includes a tripod, hard case and solar filter."
+   ],
+   "price": 1450,
+   "min": 10,
+   "tiers": [
+    {
+     "min": 10,
+     "max": null,
+     "price": 1450
+    }
+   ],
+   "lead": [
+    {
+     "days": "9"
+    }
+   ],
+   "spec": {
+    "Contents": "Telescope for smartphones, tripod, hard case, solar filter",
+    "Branding": "Custom branding available",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1520,
+    "box": [
+     0.047,
+     0.021,
+     0.951,
+     0.961
+    ],
+    "bg": "#e9e2d8"
+   }
   }
  ]
 };
