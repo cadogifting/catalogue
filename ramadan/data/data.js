@@ -9,6 +9,10 @@ window.CADO = {
    {
     "title": "Preorder",
     "text": "50% when you confirm your order, 50% on delivery."
+   },
+   {
+    "title": "Order by",
+    "text": "Orders close on 5 January 2027."
    }
   ],
   "theme": "ivory"
@@ -979,7 +983,7 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "18",
-   "name": "Mubkhar Al-Shamal - s",
+   "name": "Mubkhar Al-Shamal",
    "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
    "alt": "Black and walnut incense burner on its patterned gift box, with a small lidded box and tongs",
    "note": "",

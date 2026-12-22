@@ -485,6 +485,27 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
   .lux .cover-title{gap:18px}
 }
 
+/* Hero (gallery looks, 22 December 2026, after Kashida's corporate page): one large photograph from the
+   page's left edge, the words beside it in the remaining column. No collage, no monogram. */
+.lux .hero{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);align-items:stretch;min-height:min(78vh,760px)}
+.lux .hero-ph{display:block;position:relative;overflow:hidden;background:var(--sand)}
+.lux .hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lux .hero-ph:hover img{transform:scale(1.015)}
+.lux .hero-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,88px) var(--pad) clamp(36px,5vw,88px) clamp(32px,4.5vw,80px);max-width:620px}
+.lux .hero-eyebrow{margin:0 0 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.lux .hero h1{font-size:clamp(52px,6.2vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:400}
+.lux .hero .lede{margin:26px 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.6;max-width:24em;color:var(--ink-2)}
+.lux .hero .facts-line{line-height:1.9}
+.lux .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:34px 0 0}
+.lux .hero-acts .btn{background:var(--ink);color:var(--creme);border-radius:0;padding:14px 26px;font-weight:400;letter-spacing:.04em}
+.lux .hero-acts .btn:hover{background:var(--terra)}
+@media (max-width:899px){
+  .lux .hero{grid-template-columns:1fr;min-height:0}
+  .lux .hero-ph{aspect-ratio:4/3}
+  .lux .hero-text{padding:28px var(--pad) 36px;max-width:none}
+  .lux .hero h1{font-size:clamp(46px,13vw,72px)}
+}
+
 /* Shop bar: one quiet line, search and Refine; the filters open in a drawer on every screen */
 .lux .shop{background:var(--creme);box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
 .lux .tools{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;padding:8px 0}

@@ -267,7 +267,20 @@ function renderHome(c){
   const prices = c.products.filter(hasPrice), lo = Math.min(...prices.map(p => p.price)), hi = Math.max(...prices.map(topPrice));
   const occs = [...new Set(c.products.flatMap(p => p.occasions || []))];
   const delivIncl = c.products.some(p => /included/i.test(p.spec?.Delivery || ""));
-  app.innerHTML = `
+  const orderBy = (c.terms || []).find(t => /order by|orders close|deadline/i.test(t.title + " " + t.text));
+  /* The gallery looks open on one large photograph to the page's edge, with the words beside it. */
+  const luxCover = `
+  <section class="hero" aria-labelledby="cover-h">
+    <a class="hero-ph" href="#/p/${cov.id}" aria-label="${esc(cov.name)}">${photo(cov, `alt="${esc(cov.alt)}" fetchpriority="high"`)}</a>
+    <div class="hero-text">
+      ${c.eyebrow ? `<p class="hero-eyebrow">${esc(c.eyebrow)}</p>` : ""}
+      <h1 id="cover-h">${esc(c.title)}${c.year ? ` <span class="thin">${esc(c.year)}</span>` : ""}</h1>
+      <p class="lede">${esc(c.line)}</p>
+      <p class="facts-line num">AED ${fmt(lo)} to ${fmt(hi)} per gift, excluding VAT<br>Custom branding available${orderBy ? `<br>${esc(orderBy.text.replace(/\.$/, ""))}` : ""}</p>
+      <p class="hero-acts"><a class="btn" href="#collection" data-scroll-shop>See the gifts</a>${CFG.pdf ? `<a class="arrow" href="${esc(CFG.pdf)}" target="_blank" rel="noopener">Download the PDF</a>` : ""}</p>
+    </div>
+  </section>`;
+  app.innerHTML = (LUX ? luxCover : `
   <section class="cover${LIGHT_COVER ? " light" : ""}" aria-labelledby="cover-h"><div class="cover-grid">
     <div class="cover-text">
       <p class="run"><span>CADO corporate gifts</span><span>${esc(c.eyebrow || "")}</span></p>
@@ -277,7 +290,7 @@ function renderHome(c){
       <p class="facts-line num">AED ${fmt(lo)} to ${fmt(hi)} per gift, excluding VAT · Custom branding available</p>
     </div>
     <div class="cover-collage">${collageHTML(c, cov)}</div>
-  </div></section>
+  </div></section>`) + `
 
   <div class="shop" id="collection"><div class="wrap">
     <form class="tools" id="tools" role="search" onsubmit="return false">
@@ -622,6 +635,7 @@ document.addEventListener("click", async e => {
   const gb = e.target.closest("[data-gal]");
   if (gb){ galShow(+gb.dataset.gal); return; }
   if (e.target.closest('a[href$=".pdf"]')) track("pdf-opened");
+  if (e.target.closest("[data-scroll-shop]")){ e.preventDefault(); $("#collection")?.scrollIntoView({behavior: "smooth"}); return; }
   const add = e.target.closest("[data-add]");
   if (add){
     const p = byId(add.dataset.add);
