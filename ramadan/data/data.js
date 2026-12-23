@@ -1338,16 +1338,16 @@ window.CADO = {
    "theme": null,
    "chapter": null,
    "no": "25",
-   "name": "Hestia Ultimate by Vaonis",
-   "line": "Turns a smartphone into a telescope. Price includes your branding.",
-   "alt": "Hestia Ultimate telescope kit: white smartphone telescope, black tripod, solar filter and grey hard case",
+   "name": "Stargazing Telescope Set – Hestia by Vaonis",
+   "line": "See the Moon up close through your own phone. With a tripod, a solar filter for watching the Sun safely, and a hard case.",
+   "alt": "Stargazing telescope set: white smartphone telescope, black tripod, solar filter and grey hard case",
    "note": "",
    "category": "Technology & Gadgets",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "Turns a smartphone into a telescope for viewing the Moon and night sky. Includes a tripod, hard case and solar filter."
+    "A telescope that works with your own smartphone, for seeing the Moon and the night sky up close. Comes with a tripod, a solar filter for watching the Sun safely, and a hard case. Price includes your branding."
    ],
    "price": 1595,
    "min": 10,
