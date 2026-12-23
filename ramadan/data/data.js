@@ -1339,7 +1339,7 @@ window.CADO = {
    "chapter": null,
    "no": "25",
    "name": "Stargazing Telescope Set – Hestia by Vaonis",
-   "line": "See the Moon up close through your own phone. With a tripod, a solar filter for watching the Sun safely, and a hard case.",
+   "line": "See the Moon up close through your own phone. With a tripod, a solar filter for watching the Sun safely, and a hard case. Branding on request.",
    "alt": "Stargazing telescope set: white smartphone telescope, black tripod, solar filter and grey hard case",
    "note": "",
    "category": "Technology & Gadgets",
@@ -1347,15 +1347,15 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A telescope that works with your own smartphone, for seeing the Moon and the night sky up close. Comes with a tripod, a solar filter for watching the Sun safely, and a hard case. Price includes your branding."
+    "A telescope that works with your own smartphone, for seeing the Moon and the night sky up close. Comes with a tripod, a solar filter for watching the Sun safely, and a hard case. Branding on request."
    ],
-   "price": 1595,
+   "price": 1490,
    "min": 10,
    "tiers": [
     {
      "min": 10,
      "max": null,
-     "price": 1595
+     "price": 1490
     }
    ],
    "lead": [
@@ -1365,7 +1365,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Telescope for smartphones, tripod, hard case, solar filter",
-    "Branding": "Your branding included",
+    "Branding": "Branding on request",
     "Delivery": "Quoted with your order"
    },
    "img": {
