@@ -766,7 +766,7 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "14",
-   "name": "Kayan Nuqsa – Brick",
+   "name": "Bakhoor Set – Brick",
    "line": "Bakhoor burner, storage jar and tongs in Brick.",
    "alt": "Incense burner set in brick-red leather and walnut, with a glass jar, tongs and a patterned tin",
    "note": "",
@@ -818,8 +818,8 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "15",
-   "name": "Kayan Nuqsa – Sandy",
-   "line": "Bakhoor burner, storage jar and tongs in Sandy.",
+   "name": "Bakhoor Set – Sand",
+   "line": "Bakhoor burner, storage jar and tongs in Sand.",
    "alt": "Incense burner set in sand leather and walnut, with a glass jar, tongs and a patterned tin",
    "note": "",
    "category": "Fragrance & Incense",
@@ -827,7 +827,7 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A bakhoor gift set in Sandy, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+    "A bakhoor gift set in Sand, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
    "price": 600,
    "min": 50,
@@ -845,7 +845,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Sandy",
+    "Finish": "Sand",
     "Box size": "L 28 × W 18 × H 14 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
@@ -870,7 +870,7 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "16",
-   "name": "Kayan Nuqsa – Teal",
+   "name": "Bakhoor Set – Teal",
    "line": "Bakhoor burner, storage jar and tongs in Teal.",
    "alt": "Incense burner set in teal leather and walnut, with a glass jar, tongs and a patterned tin",
    "note": "",
@@ -922,8 +922,8 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "17",
-   "name": "Kayan Nuqsa – Army",
-   "line": "Bakhoor burner, storage jar and tongs in Army.",
+   "name": "Bakhoor Set – Olive",
+   "line": "Bakhoor burner, storage jar and tongs in Olive.",
    "alt": "Incense burner set in olive leather and walnut, with a glass jar, tongs and a patterned tin",
    "note": "",
    "category": "Fragrance & Incense",
@@ -931,7 +931,7 @@ window.CADO = {
     "Ramadan"
    ],
    "description": [
-    "A bakhoor gift set in Army, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+    "A bakhoor gift set in Olive, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
    "price": 600,
    "min": 50,
@@ -949,7 +949,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Army",
+    "Finish": "Olive",
     "Box size": "L 28 × W 18 × H 14 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
@@ -974,9 +974,9 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "18",
-   "name": "Mubkhar Al-Shamal",
+   "name": "Wooden Mabkhara Set",
    "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
-   "alt": "Black and walnut incense burner on its patterned gift box, with a small lidded box and tongs",
+   "alt": "Black metal and wooden incense burner on its patterned gift box, with a small lidded box and tongs",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -1026,7 +1026,7 @@ window.CADO = {
    "theme": "oud-bakhoor",
    "chapter": null,
    "no": "19",
-   "name": "Silsal Mubkhar",
+   "name": "Hanging Mabkhara",
    "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
    "alt": "Hanging ceramic incense burner with its walnut stand and patterned gift box",
    "note": "",
@@ -1078,7 +1078,7 @@ window.CADO = {
    "theme": "coffee-tea",
    "chapter": null,
    "no": "20",
-   "name": "Kaif Set",
+   "name": "Turkish Coffee Stand",
    "line": "Wood-and-metal Turkish coffee brewing stand, presented in a gift box.",
    "alt": "Turkish coffee set: walnut tray with a black metal cage, brass coffee pot and serving tray",
    "note": "",
@@ -1130,16 +1130,16 @@ window.CADO = {
    "theme": "coffee-tea",
    "chapter": null,
    "no": "21",
-   "name": "Tea Corner – Blue",
-   "line": "A Blue tea station with drawer and electric heater.",
-   "alt": "Tea corner in pale blue and walnut, with a drawer and a gilded branch",
+   "name": "Majlis Tea Station – Sky Blue",
+   "line": "A sky blue tea station with drawer and electric heater.",
+   "alt": "Tea station in sky blue and walnut, with a drawer and a gilded branch",
    "note": "",
    "category": "Coffee & Tea Gifts",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "A tea station in Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+    "A tea station in Sky Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
    ],
    "price": 1400,
    "min": 50,
@@ -1157,7 +1157,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Blue",
+    "Finish": "Sky Blue",
     "Box size": "L 55 × W 26 × H 50 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
@@ -1182,16 +1182,16 @@ window.CADO = {
    "theme": "coffee-tea",
    "chapter": null,
    "no": "22",
-   "name": "Tea Corner – Navy Blue",
-   "line": "A Navy Blue tea station with drawer and electric heater.",
-   "alt": "Tea corner in navy and walnut, with a white teapot, a glass of tea and a gilded branch",
+   "name": "Majlis Tea Station – Navy",
+   "line": "A navy tea station with drawer and electric heater.",
+   "alt": "Tea station in navy and walnut, with a white teapot, a glass of tea and a gilded branch",
    "note": "",
    "category": "Coffee & Tea Gifts",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "A tea station in Navy Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+    "A tea station in Navy, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
    ],
    "price": 1400,
    "min": 50,
@@ -1209,7 +1209,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Navy Blue",
+    "Finish": "Navy",
     "Box size": "L 55 × W 26 × H 50 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
@@ -1234,16 +1234,16 @@ window.CADO = {
    "theme": "coffee-tea",
    "chapter": null,
    "no": "23",
-   "name": "Tea Corner – Nude",
-   "line": "A Nude tea station with drawer and electric heater.",
-   "alt": "Tea corner in beige and walnut, with a gilded branch, in front of its patterned gift box",
+   "name": "Majlis Tea Station – Beige",
+   "line": "A beige tea station with drawer and electric heater.",
+   "alt": "Tea station in beige and walnut, with a gilded branch, in front of its patterned gift box",
    "note": "",
    "category": "Coffee & Tea Gifts",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "A tea station in Nude, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+    "A tea station in Beige, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
    ],
    "price": 1400,
    "min": 50,
@@ -1261,7 +1261,7 @@ window.CADO = {
    ],
    "spec": {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Nude",
+    "Finish": "Beige",
     "Box size": "L 55 × W 26 × H 50 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",

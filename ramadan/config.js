@@ -20,7 +20,7 @@
 
     // The collection as a PDF (generated from print.html), named in collections.json. Empty hides
     // the link; locally it stays empty.
-    pdf: "data/pdf/2026-12-22_cado-ramadan-collection_v4.pdf",   // publish.py
+    pdf: "data/pdf/2026-12-23_cado-ramadan-collection_v5.pdf",   // publish.py
 
     // The cover at the top of a collection: "dark" (coal) or "light" (creme with coal type).
     cover: "light",
