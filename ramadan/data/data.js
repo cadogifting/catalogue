@@ -116,7 +116,7 @@ window.CADO = {
     "Contents": "Wooden presentation box, silver-tone dallah, Arabic coffee cups, glass jar, candle",
     "Finish": "Dark brown wooden box with silver-tone accessories and a black interior",
     "Box size": "L 42 × W 32 × H 14 cm",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -169,7 +169,7 @@ window.CADO = {
     "Finish": "Brown leather box with silver-tone accessories, white cups and black interior",
     "Box size": "L 38 × W 28 × H 13 cm",
     "Presentation": "Leather-covered presentation box with fitted black interior",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -221,7 +221,7 @@ window.CADO = {
     "Finish": "Iridescent pearl-white box with gold accents and black interior",
     "Box size": "L 36 × W 25 × H 10 cm",
     "Presentation": "Mother-of-pearl finish presentation box with fitted black interior",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -273,7 +273,7 @@ window.CADO = {
     "Finish": "Dark wood with natural beige weaving, red and black decorative bands, and bronze-brown accessories",
     "Box size": "L 32 × W 24 × H 12 cm",
     "Presentation": "Wooden presentation box with fitted black interior and heritage-inspired woven exterior detailing",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -325,7 +325,7 @@ window.CADO = {
     "Finish": "Cream velvet-style box with beige interior and natural wood-tone accessories",
     "Box size": "L 32 × W 24 × H 11 cm",
     "Presentation": "Cream velvet-finish presentation box with fitted compartments",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -377,7 +377,7 @@ window.CADO = {
     "Finish": "Silver-white and gold decorative exterior, natural wood-tone interior, black and gold accessories",
     "Box size": "L 34 × W 25 × H 12 cm",
     "Presentation": "Decorative metallic-finish presentation box with Arabic-inspired gold detailing",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -429,7 +429,7 @@ window.CADO = {
     "Finish": "Dark brown leather-style exterior and matching interior, natural brown wood, silver-tone accessories",
     "Box size": "L 48 × W 32 × H 12 cm",
     "Presentation": "Rectangular brown leather-style presentation tray with fitted compartments and a decorative front handle",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -481,7 +481,7 @@ window.CADO = {
     "Finish": "Tan-brown chest with silver-tone hardware, beige interior and gold-tone accessories",
     "Box size": "L 42 × W 32 × H 14 cm",
     "Presentation": "Structured heritage-style chest with hinged lid, fitted compartments, metal corner detailing, front clasps and side handle",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -535,7 +535,7 @@ window.CADO = {
     "Finish": "Black or very dark brown frame with gold and ivory geometric detailing",
     "Box size": "L 30 × W 24 × H 14 cm",
     "Presentation": "Ornate rectangular keepsake box with decorated lid and sides, fitted with a front metal clasp, optional fillings quoted separately",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -588,7 +588,7 @@ window.CADO = {
     "Finish": "Warm tan-brown exterior with blush-pink interior, gold-tone accessories, and patterned coffee cups",
     "Box size": "L 38 × W 28 × H 28 cm",
     "Presentation": "Premium hinged presentation chest with three pull-out drawers, decorative gold-tone knobs, and a fitted upper compartment",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -640,7 +640,7 @@ window.CADO = {
     "Finish": "White presentation box with delicate gold-tone geometric detailing, assorted natural date and nut colours",
     "Box size": "L 18 × W 18 × H 6 cm",
     "Presentation": "Rectangular hinged gift box with nine individual compartments, decorative geometric detailing, and branded interior lid",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -692,7 +692,7 @@ window.CADO = {
     "Finish": "White presentation box with gold-tone geometric detailing, assorted chocolate finishes",
     "Box size": "L 18 × W 18 × H 6 cm",
     "Presentation": "Rectangular hinged gift box with nine individual compartments, decorative geometric detailing, and branded interior lid",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
@@ -744,7 +744,7 @@ window.CADO = {
     "Finish": "Burgundy and antique-gold exterior with vintage-style UAE illustrations, cream-coloured interior",
     "Box size": "L 28 × W 22 × H 8 cm",
     "Presentation": "Book-style hinged presentation box with illustrated cover and interior panel, featuring 20 individual date compartments",
-    "Branding": "Custom branding available",
+    "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {

@@ -82,9 +82,11 @@ const minOf = p => Math.max(p.min || 1, 1);
 const hasBrandingMinimum = p => RAMADAN && CFG.ramadanBrandingMinimums?.[p.id] === minOf(p);
 const span = t => t.max ? `${fmt(t.min)} to ${fmt(t.max)} pieces` : `${fmt(t.min)} pieces or more`;
 const pcs = n => `${fmt(n)} ${n === 1 ? "piece" : "pieces"}`;
+// True when the sheet's Branding Options for the gift start with "Branding included".
+const brandingIncluded = p => /^branding included\b/i.test(p.spec?.Branding || "");
 const minimumLabel = p => hasBrandingMinimum(p)
   ? `${fmt(minOf(p))} for custom branding`
-  : `Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}`;
+  : `Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}${brandingIncluded(p) ? " · Branding included" : ""}`;
 const minimumNotice = p => hasBrandingMinimum(p)
   ? `Catalogue pricing applies from ${pcs(minOf(p))}.`
   : `The minimum for this piece is ${pcs(minOf(p))}.`;
@@ -305,7 +307,7 @@ function stepHTML(id, q, min, small){
 }
 function optsHTML(id, it){
   return `<div class="checks" role="group" aria-label="Options for this gift">
-    <label class="check"><input type="checkbox" data-opt="logo" data-for="${id}"${it.logo ? " checked" : ""}>Custom branding</label>
+    <label class="check"><input type="checkbox" data-opt="logo" data-for="${id}"${it.logo ? " checked" : ""}>Custom branding${brandingIncluded(byId(id)) ? " (included)" : ""}</label>
     <label class="check"><input type="checkbox" data-opt="pack" data-for="${id}"${it.pack ? " checked" : ""}>Custom packaging</label>
   </div>`;
 }
@@ -568,7 +570,7 @@ function renderProduct(p){
         <div class="pp-price">${priceHTML(p, true)}</div>
         <p class="pp-terms num">Per gift, in AED, excluding VAT. ${hasBrandingMinimum(p)
           ? `${minimumLabel(p)}. ${minimumNotice(p)}`
-          : `Minimum ${pcs(minOf(p))}.`}</p>
+          : `Minimum ${pcs(minOf(p))}.${brandingIncluded(p) ? " Branding included." : ""}`}</p>
         ${hasBrandingMinimum(p) ? '<p class="pp-terms"><a class="arrow" href="#/bespoke">Enquire about a smaller unbranded order</a></p>' : ""}
         ${p.note ? `<p class="pp-note">${esc(p.note)}</p>` : ""}
         <div class="qty-row">${stepHTML(p.id, it.q, minOf(p))}
