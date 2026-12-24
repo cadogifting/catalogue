@@ -92,7 +92,7 @@ const minimumNotice = p => hasBrandingMinimum(p)
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
-const img = id => `${DATA}images/${id}.jpg${RAMADAN ? "?v=20261224" : ""}`;
+const img = id => `${DATA}images/${id}.jpg${RAMADAN ? (id === "CAD-00052" ? "?v=20261224-hestia" : "?v=20261224") : ""}`;
 const campaign = `${DATA}campaign/`;
 const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
 const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
@@ -267,14 +267,16 @@ function cardHTML(p, qty, wide, variants = []){
   const artwork = RAMADAN && ramadanCardArtwork[p.id];
   const bakhoor = isRamadanBakhoor(p);
   const styled = bakhoor && styledBakhoorIds.has(p.id);
+  const lifestyle = RAMADAN && p.id === "CAD-00052" && p.gallery?.[0];
   const attrs = 'alt="" loading="lazy"';
   // The panoramic shot has a blank strip to the left of the chest.
   const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
   const picture = bakhoor
     ? bakhoorPhoto(p, attrs) + (styled ? `<span class="card-photo-alt">${bakhoorPhoto(p, attrs, true)}${stylingNote()}</span>` : "")
     : artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
+  const hoverPhoto = lifestyle ? `<span class="card-photo-alt"><img src="${DATA}images/${p.id}-2.jpg" data-fallback="${img(p.id)}" width="${lifestyle.w}" height="${lifestyle.h}" ${attrs}></span>` : "";
   return `<article class="card${wide ? " wide" : ""}"${bakhoor ? ` data-colour-qty="${qty || 0}"` : ""}>
-    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}</a>
+    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}${lifestyle ? " card-photo-lifestyle" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${bakhoor ? "Bakhoor Set" : esc(p.name)}</a></h3>

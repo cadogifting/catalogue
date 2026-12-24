@@ -1183,15 +1183,15 @@ window.CADO = {
    "chapter": null,
    "no": "22",
    "name": "Stargazing Telescope Set – Hestia by Vaonis",
-   "line": "See the Moon up close through your own phone. With a tripod, a solar filter for watching the Sun safely, and a hard case. Branding on request.",
-   "alt": "Stargazing telescope set: white smartphone telescope, black tripod, solar filter and grey hard case",
+   "line": "Bring the Moon into focus with the Hestia telescope and your own compatible smartphone.",
+   "alt": "White Vaonis Hestia telescope with a smartphone mounted, showing the Moon on its screen",
    "note": "",
    "category": "Technology & Gadgets",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "A telescope that works with your own smartphone, for seeing the Moon and the night sky up close. Comes with a tripod, a solar filter for watching the Sun safely, and a hard case. Branding on request."
+    "See the Moon in detail with a compact telescope that uses your own compatible smartphone. The free Gravity by Vaonis app helps you find the Moon and frame your shot. The Ultimate Pack comes with a tripod, a hard carry case, a solar filter and a sun shade."
    ],
    "price": 1490,
    "min": 10,
@@ -1208,21 +1208,38 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Telescope for smartphones, tripod, hard case, solar filter",
+    "Contents": "Hestia telescope, tripod, hard carry case, solar filter and sun shade",
     "Branding": "Branding on request",
     "Delivery": "Quoted with your order"
    },
    "img": {
     "w": 1600,
-    "h": 1499,
+    "h": 1067,
     "box": [
-     0.057,
-     0.022,
-     0.945,
-     0.96
+     0.283,
+     0.021,
+     0.745,
+     0.957
     ],
-    "bg": "#e9e2d8"
-   }
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#766145"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    }
+   ]
   }
  ]
 };
