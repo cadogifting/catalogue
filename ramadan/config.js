@@ -21,7 +21,7 @@
 
     // The collection as a PDF (generated from print.html), named in collections.json. Empty hides
     // the link; locally it stays empty.
-    pdf: "data/pdf/2026-12-23_cado-ramadan-collection_v7.pdf",   // publish.py
+    pdf: "data/pdf/cado-ramadan-collection.pdf",   // publish.py
 
     // The cover at the top of a collection: "dark" (coal) or "light" (creme with coal type).
     cover: "light",
@@ -36,6 +36,15 @@
       "CAD-00045": 50, "CAD-00046": 50, "CAD-00047": 50, "CAD-00048": 50,
       "CAD-00049": 50, "CAD-00050": 50, "CAD-00051": 50
     },
+
+    // "How we work", shown before the closing section of the page and as the PDF's last page but one.
+    // Wording from Yana, 24 December 2026. Name no client here.
+    howWeWork: collection !== "ramadan" ? [] : [
+      ["Quality", "We work with local and international partners to select gifts that meet your requirements for materials, finish and presentation."],
+      ["Custom design", "The photographs show the standard designs. Once you confirm your order, our designers will work with you to finalise the colours, logo placement and packaging."],
+      ["VIP service", "A senior gifting specialist will be your point of contact throughout the project, coordinating each stage and keeping you informed of progress."],
+      ["Delivery", "We can arrange bulk or individual deliveries to the location you confirm. Delivery is quoted separately unless it is shown as included."]
+    ],
 
     // Free analytics, off while empty (see catalogue/README.md, "Analytics"). umami: the website id from
     // Umami Cloud (Settings > Websites > Edit > Website ID). clarity: the project id from Microsoft

@@ -136,7 +136,7 @@ function bakhoorPhoto(p, attrs = "", styled = false){
   const asset = `bakhoor-${p.id.toLowerCase()}${styled ? "-styled" : ""}.webp`;
   return `<img src="${campaign}${asset}" data-fallback="${img(p.id)}" width="1200" height="${styled ? 800 : 1200}" ${attrs}>`;
 }
-const stylingNote = '<span class="styling-note">Packaging illustration</span>';
+const stylingNote = (colour = "") => `<span class="styling-note">${colour ? esc(colour) + " packaging illustration" : "Packaging illustration"}</span>`;
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
   const P = +im.dataset.p, b = (im.dataset.box || "0,0,1,1").split(",").map(Number);
@@ -271,7 +271,7 @@ function cardHTML(p, qty, wide, variants = []){
   // The panoramic shot has a blank strip to the left of the chest.
   const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
   const picture = bakhoor
-    ? bakhoorPhoto(p, attrs) + (styled ? `<span class="card-photo-alt">${bakhoorPhoto(p, attrs, true)}${stylingNote}</span>` : "")
+    ? bakhoorPhoto(p, attrs) + (styled ? `<span class="card-photo-alt">${bakhoorPhoto(p, attrs, true)}${stylingNote()}</span>` : "")
     : artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
   return `<article class="card${wide ? " wide" : ""}"${bakhoor ? ` data-colour-qty="${qty || 0}"` : ""}>
     <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}</a>
@@ -323,6 +323,11 @@ function collageHTML(c, cov){
 /* Ordering terms of a collection (Catalogue Settings rows of kind Term, such as preorder payment or an
    order-by date), as written in the sheet. */
 const termsHTML = c => c.terms?.length ? `<dl class="terms-list">${c.terms.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd>`).join("")}</dl>` : "";
+
+const howWeWork = () => CFG.howWeWork?.length ? `<section class="wrap how" id="how-we-work" aria-labelledby="how-h">
+    <h2 id="how-h">How we work</h2>
+    <dl>${CFG.howWeWork.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
+  </section>` : "";
 
 const bespokeLink = '<a class="arrow" href="#/bespoke">Discuss a bespoke gift</a>';
 
@@ -439,6 +444,7 @@ function renderHome(c){
   </div>
   <div id="tiers"></div>
 
+  ${howWeWork()}
   <section class="closing" aria-labelledby="closing-h"><div class="wrap closing-in">
     <div><h2 id="closing-h">Your selection, <b>quoted</b></h2>
       <p>Send CADO the pieces and quantities you have in mind. We reply with a quotation for branding, packaging, delivery and timing. Nothing is ordered until you approve it.</p>
@@ -501,18 +507,21 @@ function sheet(open){
    of the main photo; a photo of another shape sits on the sand colour. */
 function figPhotos(p){
   if (isRamadanBakhoor(p)) {
-    const styled = styledBakhoorIds.has(p.id);
-    const views = [
-      {label:"Full set", alt:p.alt, closeup:""},
-      styled
-        ? {label:"Boxed view", alt:`Packaging illustration of ${p.name}`, closeup:"", styled:true}
-        : {label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"}
-    ];
+    const boxes = p._c.products.filter(v => styledBakhoorIds.has(v.id))
+      .sort((a, b) => Number(b === p) - Number(a === p));
+    const views = [{product:p, label:"Full set", alt:p.alt, closeup:""}];
+    for (const product of boxes) {
+      const colour = bakhoorColours[product.id].name;
+      views.push({product, label:`${colour} box`, alt:`Packaging illustration of ${product.name}`, closeup:"", colour});
+    }
+    if (!styledBakhoorIds.has(p.id)) {
+      views.push({product:p, label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"});
+    }
     return `<div class="gal bakhoor-gallery" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}">
-      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(p, `alt="${esc(v.alt)}"`, v.styled)}${v.styled ? stylingNote : ""}</div>`).join("")}
+      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(v.product, `alt="${esc(v.alt)}"`, Boolean(v.colour))}${v.colour ? stylingNote(v.colour) : ""}</div>`).join("")}
     </div>
     <div class="gal-thumbs bakhoor-thumbs">
-      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(p, 'alt=""', v.styled)}</span>${v.label}</button>`).join("")}
+      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(v.product, 'alt=""', Boolean(v.colour))}</span>${v.label}</button>`).join("")}
     </div>`;
   }
   if (!p.gallery?.length){
@@ -557,13 +566,13 @@ function renderProduct(p){
     <article class="pp">
       <figure class="pp-fig">
         ${p.img ? figPhotos(p) : photo(p)}
-        ${colourChoices(p, colours)}
-        <figcaption>Images show the standard design, before any custom branding.</figcaption>
+        <figcaption>${isBakhoor ? "Box design and branding are confirmed in your quotation." : "Images show the standard design, before any custom branding."}</figcaption>
       </figure>
       <div class="pp-info">
         <p class="pp-no num">${no(p)}${th ? ` · ${esc(th.title)}` : ""}</p>
         <h1>${esc(p.name)}</h1>
         <p class="lede">${esc(p.line)}</p>
+        ${colourChoices(p, colours)}
         <div class="pp-price">${priceHTML(p, true)}</div>
         <p class="pp-terms num">Per gift, in AED, excluding VAT. ${hasBrandingMinimum(p)
           ? `${minimumLabel(p)}. ${minimumNotice(p)}`
@@ -957,6 +966,8 @@ document.addEventListener("change", e => {
   }
   if (e.target.closest("#tools")){
     if (e.target.name && e.target.value && e.target.name !== "q") track("filter-used", {filter: e.target.name, value: e.target.value});
+    // Typed fields were already shown by the input event; showing them again on leaving the field would swallow a click on Clear.
+    if (e.target.name === "q" || e.target.name === "people") return;
     const f = new FormData($("#tools")); browse = {q: f.get("q") || "", people: f.get("people") || "", tier: f.get("tier") || "", occ: f.get("occ") || "", theme: f.get("theme") || "", sort: f.get("sort") || ""};
     renderBrowse(currentCollection());
     return;
@@ -1008,6 +1019,7 @@ let homeKey = null;
 function currentCollection(){ return COLLECTIONS.find(c => c.key === homeKey) || COLLECTIONS[0]; }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)) || "/";
+  sheet(false);   // the filters drawer never stays open over another page
   let m;
   if ((m = h.match(/^\/s\/([\dxlp.]+)/))){
     const shared = importCode(m[1]);

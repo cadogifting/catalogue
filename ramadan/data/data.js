@@ -25,9 +25,9 @@ window.CADO = {
   "image": "CAD-00010",
   "opening": "CAD-00047",
   "collage": [
-   "CAD-00047",
+   "CAD-00010",
    "CAD-00046",
-   "CAD-00051"
+   "CAD-00047"
   ]
  },
  "tiers": [
@@ -760,116 +760,12 @@ window.CADO = {
    }
   },
   {
-   "id": "CAD-00037",
-   "ref": "37",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "14",
-   "name": "Bakhoor Set – Brick",
-   "line": "Bakhoor burner, storage jar and tongs in Brick.",
-   "alt": "Incense burner set in brick-red leather and walnut, with a glass jar, tongs and a patterned tin",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A bakhoor gift set in Brick, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
-   ],
-   "price": 600,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 600
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Brick",
-    "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.072,
-     0.182,
-     0.92,
-     0.851
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00038",
-   "ref": "38",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "15",
-   "name": "Bakhoor Set – Sand",
-   "line": "Bakhoor burner, storage jar and tongs in Sand.",
-   "alt": "Incense burner set in sand leather and walnut, with a glass jar, tongs and a patterned tin",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A bakhoor gift set in Sand, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
-   ],
-   "price": 600,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 600
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Sand",
-    "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.075,
-     0.204,
-     0.92,
-     0.879
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
    "id": "CAD-00039",
    "ref": "39",
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "16",
+   "no": "14",
    "name": "Bakhoor Set – Teal",
    "line": "Bakhoor burner, storage jar and tongs in Teal.",
    "alt": "Incense burner set in teal leather and walnut, with a glass jar, tongs and a patterned tin",
@@ -881,13 +777,13 @@ window.CADO = {
    "description": [
     "A bakhoor gift set in Teal, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
-   "price": 600,
+   "price": 405,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 600
+     "price": 405
     }
    ],
    "lead": [
@@ -921,7 +817,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "17",
+   "no": "15",
    "name": "Bakhoor Set – Olive",
    "line": "Bakhoor burner, storage jar and tongs in Olive.",
    "alt": "Incense burner set in olive leather and walnut, with a glass jar, tongs and a patterned tin",
@@ -933,13 +829,13 @@ window.CADO = {
    "description": [
     "A bakhoor gift set in Olive, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
    ],
-   "price": 600,
+   "price": 405,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 600
+     "price": 405
     }
    ],
    "lead": [
@@ -970,10 +866,10 @@ window.CADO = {
   {
    "id": "CAD-00045",
    "ref": "45",
-   "tier": "for-key-relationships",
+   "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "18",
+   "no": "16",
    "name": "Wooden Mabkhara Set",
    "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
    "alt": "Black metal and wooden incense burner on its patterned gift box, with a small lidded box and tongs",
@@ -985,13 +881,13 @@ window.CADO = {
    "description": [
     "A compact incense burner crafted from natural wood and metal, pairing traditional Gulf design with a contemporary form. Supplied with a dedicated incense storage box and charcoal/bakhoor tweezers for an organised fragrance ritual at home or in the office."
    ],
-   "price": 1050,
+   "price": 710,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 1050
+     "price": 710
     }
    ],
    "lead": [
@@ -1025,7 +921,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "19",
+   "no": "17",
    "name": "Hanging Mabkhara",
    "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
    "alt": "Hanging ceramic incense burner with its walnut stand and patterned gift box",
@@ -1037,13 +933,13 @@ window.CADO = {
    "description": [
     "A hanging incense burner designed to fragrance clothing in a wardrobe. It combines a natural-wood base inspired by a traditional minaret with a metal burner, hanging chain and protective cover."
    ],
-   "price": 850,
+   "price": 560,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 850
+     "price": 560
     }
    ],
    "lead": [
@@ -1077,25 +973,25 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "20",
+   "no": "18",
    "name": "Turkish Coffee Stand",
-   "line": "Wood-and-metal Turkish coffee brewing stand, presented in a gift box.",
-   "alt": "Turkish coffee set: walnut tray with a black metal cage, brass coffee pot and serving tray",
+   "line": "A wood-and-metal stand for brewing Turkish coffee at the table, with the coffee pot and two burners.",
+   "alt": "Turkish coffee stand: walnut base with a black metal grid, and a brass coffee pot with a black handle",
    "note": "",
    "category": "Coffee & Tea Gifts",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "Wooden base with metal grid, in a gift box. Coffee pot, cups and burner shown for styling only."
+    "A wood-and-metal stand for brewing Turkish coffee at the table. Comes with the coffee pot and two burners, in a gift box. Cups are not included."
    ],
-   "price": 900,
+   "price": 600,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 900
+     "price": 600
     }
    ],
    "lead": [
@@ -1104,7 +1000,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Wooden base, black metal grid and detailing",
+    "Contents": "Wooden base with black metal grid, coffee pot, two burners",
     "Finish": "Natural wood with black metal grid",
     "Box size": "L 46.3 × W 15.8 × H 10.2 cm",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
@@ -1126,10 +1022,10 @@ window.CADO = {
   {
    "id": "CAD-00048",
    "ref": "48",
-   "tier": "for-key-relationships",
+   "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "21",
+   "no": "19",
    "name": "Majlis Tea Station – Sky Blue",
    "line": "A sky blue tea station with drawer and electric heater.",
    "alt": "Tea station in sky blue and walnut, with a drawer and a gilded branch",
@@ -1141,13 +1037,13 @@ window.CADO = {
    "description": [
     "A tea station in Sky Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
    ],
-   "price": 1400,
+   "price": 960,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 1400
+     "price": 960
     }
    ],
    "lead": [
@@ -1176,64 +1072,12 @@ window.CADO = {
    }
   },
   {
-   "id": "CAD-00049",
-   "ref": "49",
-   "tier": "for-key-relationships",
-   "theme": "coffee-tea",
-   "chapter": null,
-   "no": "22",
-   "name": "Majlis Tea Station – Navy",
-   "line": "A navy tea station with drawer and electric heater.",
-   "alt": "Tea station in navy and walnut, with a white teapot, a glass of tea and a gilded branch",
-   "note": "",
-   "category": "Coffee & Tea Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A tea station in Navy, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
-   ],
-   "price": 1400,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 1400
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Navy",
-    "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.034,
-     0.193,
-     0.994,
-     0.969
-    ],
-    "bg": "#ebebeb"
-   }
-  },
-  {
    "id": "CAD-00050",
    "ref": "50",
-   "tier": "for-key-relationships",
+   "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "23",
+   "no": "20",
    "name": "Majlis Tea Station – Beige",
    "line": "A beige tea station with drawer and electric heater.",
    "alt": "Tea station in beige and walnut, with a gilded branch, in front of its patterned gift box",
@@ -1245,13 +1089,13 @@ window.CADO = {
    "description": [
     "A tea station in Beige, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
    ],
-   "price": 1400,
+   "price": 960,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 1400
+     "price": 960
     }
    ],
    "lead": [
@@ -1285,7 +1129,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "24",
+   "no": "21",
    "name": "V60 Set",
    "line": "Pour-over coffee set with stand, dripper, kettle and filters.",
    "alt": "Pour-over coffee set: walnut stand, glass dripper, black kettle, filters and patterned box",
@@ -1297,13 +1141,13 @@ window.CADO = {
    "description": [
     "A pour-over coffee set with a metal stand on a wooden base, glass V60 dripper, precision pouring kettle and paper coffee filters. Presented in a gift box for a complete speciality-coffee brewing ritual."
    ],
-   "price": 650,
+   "price": 450,
    "min": 50,
    "tiers": [
     {
      "min": 50,
      "max": null,
-     "price": 650
+     "price": 450
     }
    ],
    "lead": [
@@ -1337,7 +1181,7 @@ window.CADO = {
    "tier": "for-key-relationships",
    "theme": null,
    "chapter": null,
-   "no": "25",
+   "no": "22",
    "name": "Stargazing Telescope Set – Hestia by Vaonis",
    "line": "See the Moon up close through your own phone. With a tripod, a solar filter for watching the Sun safely, and a hard case. Branding on request.",
    "alt": "Stargazing telescope set: white smartphone telescope, black tripod, solar filter and grey hard case",
