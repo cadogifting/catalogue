@@ -34,6 +34,7 @@ const COLLECTIONS = (D.collections || [{
 COLLECTIONS.forEach(c => c.products.forEach(p => { p._c = c; }));
 const ALL = COLLECTIONS.flatMap(c => c.products);
 const RAMADAN = COLLECTIONS[0].key === "ramadan";
+if (RAMADAN) document.body.classList.add("ramadan");
 /* The look (collections.json "theme", through data.js): none is CADO's standard look; "ivory" and "coal"
    are the quieter gallery looks, coal on velvet coal. Locally, ?theme=ivory|coal|standard tries one. */
 const THEME = (new URLSearchParams(location.search).get("theme") ?? COLLECTIONS[0].theme ?? "").replace("standard", "");
@@ -84,7 +85,12 @@ const pcs = n => `${fmt(n)} ${n === 1 ? "piece" : "pieces"}`;
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
-const img = id => `${DATA}images/${id}.jpg`;
+const img = id => `${DATA}images/${id}.jpg${RAMADAN ? "?v=20261224" : ""}`;
+const campaign = `${DATA}campaign/`;
+const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
+const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
+const bakhoorIds = new Set(["CAD-00037", "CAD-00038", "CAD-00039", "CAD-00040"]);
+const isRamadanBakhoor = p => RAMADAN && bakhoorIds.has(p.id);
 const occLabel = o => o.replace(/\bGifting\b/, "gifting");
 /* Display order within a collection: by tier, then by price, then by product number. */
 const byPrice = (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9) || a.ref.localeCompare(b.ref);
@@ -104,10 +110,16 @@ function shape(p){
   return {P, b, lo: clamp(lo, .5, P), hi: clamp(hi, P, 3.2)};
 }
 const prefer = (p, r) => { const s = shape(p); return clamp(r, s.lo, s.hi); };
-function photo(p, attrs = ""){
+function photo(p, attrs = "", crop){
   if (!p.img) return `<span class="no-photo">Photograph to follow</span>`;
   const s = shape(p);
-  return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${s.b.join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
+  return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${(crop || s.b).join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
+}
+function campaignPhoto(p, attrs = ""){
+  return `<img src="${esc(campaign + ramadanArtwork[p.id])}" data-fallback="${esc(img(p.id))}" ${attrs}>`;
+}
+function bakhoorPhoto(p, attrs = ""){
+  return `<img src="${campaign}bakhoor-${p.id.toLowerCase()}.webp" data-fallback="${img(p.id)}" width="1200" height="1200" ${attrs}>`;
 }
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
@@ -213,12 +225,22 @@ function cardHTML(p, qty, wide){
   const q = Math.max(qty || 0, minOf(p)), u = unitFor(p, q);
   const est = qty && u ? `<p class="card-est num">${fmt(q)} × ${aed(u)} = <b>${aed(q * u)}</b></p>` : "";
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
+  const artwork = RAMADAN && ramadanCardArtwork[p.id];
+  const bakhoor = isRamadanBakhoor(p);
+  const attrs = 'alt="" loading="lazy"';
+  // The panoramic shot has a blank strip to the left of the chest.
+  const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
+  const picture = bakhoor
+    ? bakhoorPhoto(p, attrs) + `<span class="card-photo-alt bakhoor-closeup">${bakhoorPhoto(p, attrs)}</span>`
+    : artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
   return `<article class="card${wide ? " wide" : ""}">
-    <a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${photo(p, 'alt="" loading="lazy"')}</a>
+    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}</a>
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
-      <p class="card-meta num"><span class="card-min">Min. ${fmt(minOf(p))}</span><b class="card-price">${price}</b></p>
+      <p class="card-meta num">${RAMADAN
+        ? `<b class="card-price">${price}${hasPrice(p) ? ' <span>per gift</span>' : ""}</b><span class="card-min">Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}</span>`
+        : `<span class="card-min">Min. ${fmt(minOf(p))}</span><b class="card-price">${price}</b>`}</p>
       ${est}
     </div>
   </article>`;
@@ -264,17 +286,17 @@ const termsHTML = c => c.terms?.length ? `<dl class="terms-list">${c.terms.map(t
 const bespokeLink = '<a class="arrow" href="#/bespoke">Discuss a bespoke gift</a>';
 
 function ramadanOpening(c, cov, orderBy){
-  const roles = ["For teams", "For clients and partners", "For VIPs"];
-  const features = (CFG.ramadanFeatures || []).flatMap((id, i) => {
+  const features = (CFG.ramadanFeatures || []).flatMap(id => {
     const p = c.products.find(gift => gift.id === id);
-    return p && hasPrice(p) && leadText(p) ? [{p, role: roles[i]}] : [];
+    return p && hasPrice(p) && leadText(p) ? [p] : [];
   });
-  const hero = features.find(f => f.role === "For VIPs")?.p || cov;
+  const hero = features[0] || cov;
   const year = c.year || orderBy?.text.match(/\b20\d{2}\b/)?.[0];
-  const cards = features.map(({p, role}) => `<article class="featured-gift">
-    <a class="featured-photo" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${photo(p, 'alt="" loading="lazy"')}</a>
+  const cards = features.map(p => `<article class="featured-gift">
+    <a class="featured-photo" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">
+      <img src="${esc(ramadanArtwork[p.id] ? campaign + ramadanArtwork[p.id] : img(p.id))}" alt="" loading="lazy" data-fallback="${esc(img(p.id))}">
+    </a>
     <div class="featured-info">
-      <p class="featured-role">${esc(role)}</p>
       <h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
       <p>${esc(p.line)}</p>
       <p class="featured-price">${p.tiers.length > 1 ? "From " : ""}${aed(p.price)} <span>per gift, excluding VAT</span></p>
@@ -286,28 +308,38 @@ function ramadanOpening(c, cov, orderBy){
       <a class="arrow" href="#/p/${p.id}" aria-label="View ${esc(p.name)}">View gift</a>
     </div>
   </article>`).join("");
-  return `<section class="ramadan-hero" aria-labelledby="cover-h"><div class="wrap ramadan-hero-in">
+  return `<section class="ramadan-hero" aria-labelledby="cover-h">
+    <a class="ramadan-hero-photo${ramadanArtwork[hero.id] ? " campaign-photo" : ""}" href="#/p/${hero.id}" aria-label="View ${esc(hero.name)}">
+      <img src="${esc(ramadanArtwork[hero.id] ? campaign + ramadanArtwork[hero.id] : img(hero.id))}" alt="${esc(hero.alt)}" fetchpriority="high" data-fallback="${esc(img(hero.id))}">
+    </a>
+    <div class="wrap ramadan-hero-in">
     <div class="ramadan-hero-copy">
-      <h1 id="cover-h">Ramadan${year ? ` ${esc(year)}` : ""}<span>Corporate gifting</span></h1>
-      <p>Gifts for teams, clients and VIPs, with branding and presentation tailored to your brief.</p>
+      <p class="ramadan-kicker">Corporate gifting · Ramadan${year ? ` ${esc(year)}` : ""}</p>
+      <h1 id="cover-h">Ramadan<span>at the table.</span></h1>
+      <p>Gifts inspired by Emirati hospitality.</p>
       ${orderBy ? `<p class="ramadan-deadline">${esc(orderBy.text)}</p>` : ""}
       <div class="ramadan-actions">
         <a class="btn" href="#/c/${c.key}/${cards ? "featured" : "collection"}">Explore the gifts</a>
         ${bespokeLink}
       </div>
     </div>
-    <a class="ramadan-hero-photo" href="#/p/${hero.id}" aria-label="View ${esc(hero.name)}">
-      ${photo(hero, `alt="${esc(hero.alt)}" fetchpriority="high" data-fallback="${esc(img(cov.id))}"`)}
-    </a>
   </div></section>
   ${cards ? `<section class="wrap featured" id="featured" aria-labelledby="featured-h">
     <div class="featured-head">
-      <h2 id="featured-h">Featured Ramadan gifts</h2>
+      <div><h2 id="featured-h">For the first pour at iftar.</h2>
+      <p>Coffee to pour for a guest. Dates to pass around the table.</p></div>
       <a class="arrow" href="#/c/${c.key}/collection">Browse the full collection</a>
     </div>
     <div class="featured-grid">${cards}</div>
     <p class="featured-note">Lead times start when you confirm your order and artwork. CADO confirms availability, branding and delivery in your quote.</p>
-  </section>` : ""}`;
+  </section>` : ""}
+  <section class="wrap ramadan-bespoke" aria-labelledby="ramadan-bespoke-h">
+    <div><h2 id="ramadan-bespoke-h">Make it personal.</h2>
+    <p>Tell us who you’re gifting, your quantity, budget and delivery date. We’ll help you choose a gift and discuss the logo and message you’d like to include.</p>
+    <a class="btn" href="#/bespoke">Share your gifting brief</a></div>
+    <figure><img src="${esc(campaign)}ribbon.webp" alt="Ivory gift box with black CADO ribbon and a blank message card" width="960" height="640" loading="lazy">
+    <figcaption>Illustration of CADO ribbon and a message card.</figcaption></figure>
+  </section>`;
 }
 
 /* Collection home: a short cover, one shop bar, then the products. The finder (number of people)
@@ -366,12 +398,6 @@ function renderHome(c){
   </div>
   <div id="tiers"></div>
 
-  ${RAMADAN ? `<section class="wrap ramadan-bespoke" aria-labelledby="ramadan-bespoke-h">
-    <div><h2 id="ramadan-bespoke-h">Have a different gift in mind?</h2>
-    <p>Tell us who you’re gifting, your budget and when you need it. We’ll discuss what we can source or design for you.</p></div>
-    <a class="btn" href="#/bespoke">Share your gifting brief</a>
-  </section>` : ""}
-
   <section class="closing" aria-labelledby="closing-h"><div class="wrap closing-in">
     <div><h2 id="closing-h">Your selection, <b>quoted</b></h2>
       <p>Send CADO the pieces and quantities you have in mind. We reply with a quotation for branding, packaging, delivery and timing. Nothing is ordered until you approve it.</p>
@@ -427,8 +453,22 @@ function sheet(open){
    that swipes on a phone, with thumbnails beneath. Every photo is shown whole, in a frame the shape
    of the main photo; a photo of another shape sits on the sand colour. */
 function figPhotos(p){
-  const one = `<img src="${img(p.id)}" alt="${esc(p.alt)}" width="${p.img.w}" height="${p.img.h}">`;
-  if (!p.gallery?.length) return one;
+  if (isRamadanBakhoor(p)) {
+    const views = [
+      {label:"Full set", alt:p.alt, closeup:""},
+      {label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"}
+    ];
+    return `<div class="gal bakhoor-gallery" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}">
+      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(p, `alt="${esc(v.alt)}"`)}</div>`).join("")}
+    </div>
+    <div class="gal-thumbs bakhoor-thumbs">
+      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(p, 'alt=""')}</span>${v.label}</button>`).join("")}
+    </div>`;
+  }
+  if (!p.gallery?.length){
+    if (RAMADAN && ramadanArtwork[p.id]) return campaignPhoto(p, `alt="${esc(p.alt)}"`);
+    return `<img src="${img(p.id)}" alt="${esc(p.alt)}" width="${p.img.w}" height="${p.img.h}">`;
+  }
   const all = [{src: img(p.id), w: p.img.w, h: p.img.h, bg: p.img.bg, alt: p.alt}]
     .concat(p.gallery.map((g, k) => ({src: `${DATA}images/${p.id}-${k + 2}.jpg`, w: g.w, h: g.h, bg: g.bg, alt: `${p.name}, photo ${k + 2}`})));
   const n = all.length;
@@ -441,7 +481,10 @@ const galShow = k => { const g = $(".gal"); if (g) g.scrollTo({left: k * g.clien
 document.addEventListener("scroll", e => {
   if (!e.target.classList?.contains("gal")) return;
   const g = e.target, k = Math.round(g.scrollLeft / g.clientWidth);
-  $$(".gal-thumbs button").forEach((b, i) => b.toggleAttribute("aria-current", i === k));
+  $$(".gal-thumbs button").forEach((b, i) => {
+    if (i === k) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
 }, true);
 
 /* Product page */
@@ -881,9 +924,10 @@ window.addEventListener("resize", () => {
 window.addEventListener("load", () => fitAll());
 document.addEventListener("load", e => { if (e.target.matches?.("img[data-box]")) fit(e.target); }, true);
 document.addEventListener("error", e => {
-  if (!e.target.matches?.(".ramadan-hero-photo img[data-fallback]")) return;
+  if (!e.target.matches?.("img[data-fallback]")) return;
   const image = e.target, fallback = image.dataset.fallback;
   delete image.dataset.fallback;
+  image.closest(".campaign-photo")?.classList.remove("campaign-photo");
   if (image.getAttribute("src") !== fallback) image.src = fallback;
 }, true);
 window.addEventListener("scroll", () => $("#bar").classList.toggle("scrolled", window.scrollY > 8), {passive: true});

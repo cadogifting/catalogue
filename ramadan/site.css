@@ -309,9 +309,16 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .foot-mail a{text-decoration:none}
 .foot-mail a:hover{text-decoration:underline;text-underline-offset:4px}
 .foot-small{font-size:13px;color:var(--on-dark)}
-.foot-small p{margin:0 0 8px}
+.foot-notes{display:grid;gap:14px;margin:0;max-width:52ch;font-size:14px;line-height:1.55}
+.foot-notes dt{color:var(--creme);font-weight:600}
+.foot-notes dd{margin:3px 0 0}
+.foot-links{margin:12px 0 0}
 .foot-small a{color:var(--creme);font-weight:700}
-@media (max-width:719px){.foot-in{grid-template-columns:auto 1fr}.foot-small{grid-column:1/-1}}
+.foot-links a:not([hidden]){display:inline-flex;min-height:44px;align-items:center;gap:8px;text-underline-offset:4px}
+@media (max-width:719px){
+  .foot-in{grid-template-columns:auto minmax(0,1fr);gap:22px 20px}
+  .foot-small{grid-column:1/-1;border-top:1px solid rgba(253,252,246,.24);padding-top:20px}
+}
 
 /* Toast */
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--coal);color:var(--creme);padding:14px 20px;font-size:14px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s;z-index:50}
@@ -505,31 +512,37 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
   .lux .hero h1{font-size:clamp(38px,11vw,60px)}
 }
 
-/* Ramadan: warm product photographs alongside a compact, readable buying guide. */
-.ramadan-hero{background:var(--coal);color:var(--creme)}
-.ramadan-hero-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:stretch;padding-block:clamp(20px,3vw,44px);gap:clamp(28px,4vw,64px)}
-.ramadan-hero-copy{align-self:center;padding-block:20px}
-.ramadan-hero h1,.featured h2,.ramadan-bespoke h2,.bespoke-intro h1{font-family:Georgia,Cambria,serif;font-weight:400;letter-spacing:-.03em}
-.ramadan-hero h1{font-size:clamp(42px,4.8vw,74px);line-height:1;margin:0}
-.ramadan-hero h1 span{display:block;font:500 clamp(18px,2.15vw,30px)/1.2 var(--font);letter-spacing:0;margin-top:10px}
-.ramadan-hero-copy>p{font-size:clamp(15px,1.25vw,18px);line-height:1.55;max-width:31em;margin:20px 0 0;color:var(--creme)}
-.ramadan-hero-copy .ramadan-deadline{font-size:14px;font-weight:700;margin-top:14px}
+/* Ramadan: full-width campaign photograph, followed by a short editorial selection. */
+.ramadan-hero{position:relative;isolation:isolate;min-height:clamp(510px,44vw,740px);display:grid;align-items:center;background:#27221d;color:var(--creme)}
+.ramadan-hero-in{position:relative;width:100%;pointer-events:none}
+.ramadan-hero-copy{max-width:550px;padding-block:clamp(30px,5vw,68px)}
+.ramadan-hero-copy a{pointer-events:auto}
+.ramadan-hero h1,.featured h2,.ramadan-bespoke h2,.bespoke-intro h1{font-family:var(--font);font-weight:600;letter-spacing:-.045em}
+.ramadan-hero h1{font-size:clamp(48px,5.75vw,92px);line-height:1.02;margin:0}
+.ramadan-hero h1 span{display:block;font-weight:400}
+.ramadan-hero-copy>p{font-size:clamp(18px,1.85vw,27px);line-height:1.4;margin:22px 0 0;color:var(--creme)}
+.ramadan-hero-copy .ramadan-kicker{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;margin:0 0 19px}
+.ramadan-kicker::before{content:"";width:22px;height:2px;background:var(--terra)}
+.ramadan-hero-copy .ramadan-deadline{font-size:14px;margin-top:14px}
 .ramadan-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
 .ramadan-actions .btn{background:var(--creme);color:var(--coal)}
 .ramadan-actions .btn:hover{background:var(--sand-2);color:var(--coal)}
 .ramadan-actions .arrow{min-height:44px;display:inline-flex;align-items:center;gap:5px;color:var(--creme)}
-.ramadan-hero-photo{display:block;aspect-ratio:3/2;overflow:hidden;background:#a48568;align-self:center}
+.ramadan-hero-photo{position:absolute;inset:0;display:block;overflow:hidden}
+.ramadan-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#27221d 0%,#27221d 16%,#27221df2 31%,#27221d8c 52%,#27221d22 74%,transparent 92%);pointer-events:none}
 .ramadan-hero-photo img,.featured-photo img{width:100%;height:100%;object-fit:cover}
+.ramadan-hero-photo.campaign-photo img{position:absolute;top:-27%;height:127%;max-width:none;object-position:59% center}
 .featured{padding-block:clamp(32px,5vw,68px)}
 .featured-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:20px}
+.featured-head p{margin:12px 0 0;color:var(--ink-2);font-size:clamp(16px,1.4vw,20px)}
 .featured h2,.ramadan-bespoke h2{font-size:clamp(32px,3.25vw,52px);line-height:1.07;margin:0}
-.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.featured-gift{min-width:0;display:flex;flex-direction:column;background:var(--sand);border:1px solid var(--sand-2)}
-.featured-photo{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--sand-2)}
-.featured-info{display:flex;flex:1;align-items:flex-start;flex-direction:column;gap:10px;padding:clamp(15px,2vw,26px)}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.featured-gift{min-width:0;display:flex;flex-direction:column;border-bottom:1px solid var(--sand-2)}
+.featured-photo{display:block;aspect-ratio:1.7;overflow:hidden}
+.featured-photo img{mix-blend-mode:multiply;filter:brightness(1.055)}
+.featured-info{display:flex;flex:1;align-items:flex-start;flex-direction:column;gap:10px;padding-block:clamp(15px,2vw,26px)}
 .featured-info>p{margin:0}
-.featured-role{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.075em}
-.featured-info h3{font:400 clamp(23px,2.15vw,32px)/1.15 Georgia,Cambria,serif;margin:0}
+.featured-info h3{font:600 clamp(24px,2.35vw,36px)/1.15 var(--font);text-wrap:balance;margin:0}
 .featured-info h3 a{text-decoration:none}
 .featured-info h3 a:hover{text-decoration:underline}
 .featured-price{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -539,9 +552,13 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .featured-details dd{margin:0;overflow-wrap:anywhere}
 .featured-info .arrow{margin-top:auto;padding-block:6px}
 .featured-note{margin:18px 0 0;color:var(--ink-2);font-size:14px}
-.ramadan-bespoke{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:clamp(40px,6vw,80px);margin-bottom:24px}
+.ramadan-bespoke{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;gap:22px clamp(24px,6vw,92px);padding-block:clamp(32px,5vw,68px);border-top:1px solid var(--sand-2)}
 .ramadan-bespoke>div{max-width:42em}
 .ramadan-bespoke p{margin:12px 0 0}
+.ramadan-bespoke .btn{margin-top:20px}
+.ramadan-bespoke figure{margin:0}
+.ramadan-bespoke figure img{width:100%;height:auto}
+.ramadan-bespoke figcaption{margin-top:7px;font-size:13px;color:var(--ink-2)}
 .bespoke-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(28px,6vw,88px);align-items:start}
 .bespoke-intro h1{font-size:clamp(44px,5vw,72px);line-height:1.04;margin:22px 0 10px}
 .bespoke-intro p{margin:0;max-width:33em}
@@ -551,19 +568,20 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .req-alternatives .acts{margin-top:4px}
 .selection-jump{display:none}
 @media (max-width:899px){
-  .ramadan-hero-in{gap:20px}
   .featured-details{grid-template-columns:1fr;gap:3px}
   .featured-details dd{margin-bottom:4px}
 }
 @media (max-width:699px){
-  .ramadan-hero-in{grid-template-columns:1fr;padding-block:24px 16px;gap:18px}
-  .ramadan-hero-copy{padding:0}
-  .ramadan-hero h1{font-size:clamp(43px,12vw,58px)}
+  .ramadan-hero{align-items:start;min-height:clamp(560px,140vw,690px)}
+  .ramadan-hero-copy{padding-block:28px 0}
+  .ramadan-hero h1{font-size:clamp(44px,9vw,68px)}
   .ramadan-hero-copy>p{margin-top:14px}
   .ramadan-actions{margin-top:16px;gap:6px 16px}
   .ramadan-actions .btn{padding-inline:18px}
-  .ramadan-hero-photo{aspect-ratio:16/10}
-  .featured-grid,.bespoke-layout{grid-template-columns:1fr}
+  .ramadan-hero-photo img,.ramadan-hero-photo.campaign-photo img{position:absolute;top:auto;bottom:0;height:66%;object-position:74% 85%}
+  .ramadan-hero-photo.campaign-photo img{clip-path:inset(17% 0 0)}
+  .ramadan-hero-photo::after{background:linear-gradient(180deg,#27221d 0%,#27221d 39%,#27221df2 47%,#27221d51 62%,transparent 77%)}
+  .featured-grid,.ramadan-bespoke,.bespoke-layout{grid-template-columns:1fr}
   .featured-details{grid-template-columns:max-content 1fr;gap:6px 12px}
   .featured-details dd{margin:0}
   .bespoke-layout{gap:24px}
@@ -612,6 +630,32 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .lux .add-dot.is-in{background:#242424;color:#FDFCF6}
 @media (hover:hover){.lux .card .add-dot:not(.is-in){opacity:0;transition:opacity .25s}.lux .card:hover .add-dot,.lux .card .add-dot:focus-visible{opacity:1}}
 @media (max-width:719px){.lux .grid{gap:32px 14px}.lux .card-name{font-size:15px}}
+
+/* Ramadan catalogue cards */
+.ramadan .grid .card .ph{aspect-ratio:3/2}
+.ramadan .grid .card.wide .ph{aspect-ratio:3}
+.ramadan .card-photo-leather img{object-position:95% 45%}
+.ramadan .card-photo-bakhoor img{background:#ECECEC}
+.ramadan .card.wide .card-photo-bakhoor img{object-fit:contain}
+.ramadan .card-photo-bakhoor:hover img{transform:none}
+.card-photo-alt{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .28s ease;background:#ECECEC}
+@media (hover:hover) and (pointer:fine){
+  .card-photo-alt{display:block}
+  .ramadan .card:hover .card-photo-alt{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.card-photo-alt{transition:none}}
+.bakhoor-gallery{aspect-ratio:4/3;background:#ECECEC}
+.bakhoor-slide{flex:0 0 100%;min-width:0;overflow:hidden;scroll-snap-align:start}
+.bakhoor-thumbs button{display:flex;align-items:center;gap:8px;width:auto;height:auto;min-height:44px;padding:4px 8px;font:inherit;font-size:13px;color:var(--ink)}
+.bakhoor-thumb{display:block;width:36px;height:36px;overflow:hidden}
+.bakhoor-closeup img{transform:scale(1.95);transform-origin:76% 42%}
+.ramadan .card-photo-bakhoor:hover .bakhoor-closeup img{transform:scale(1.67);transform-origin:76% 18%}
+.ramadan .card-body{flex:1;display:flex;flex-direction:column;padding-top:13px}
+.ramadan .card-name{margin:0 0 9px;font-size:clamp(15px,2.7vw,18px);font-weight:600;line-height:1.3}
+.ramadan .card-meta{display:grid;justify-content:start;gap:3px;margin-top:auto;letter-spacing:0}
+.ramadan .card-meta .card-price{margin:0;text-align:left;white-space:normal;font-size:clamp(15px,2.7vw,19px);font-weight:700;line-height:1.2}
+.ramadan .card-price span{color:var(--ink-2);font-size:12px;font-weight:400;white-space:nowrap}
+.ramadan .card-min{font-size:13px;white-space:normal}
 
 /* Closing and product page: the same quiet type */
 .lux .closing{border-top:1px solid var(--line);margin-top:clamp(56px,7vw,112px)}

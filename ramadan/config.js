@@ -25,9 +25,9 @@
     // The cover at the top of a collection: "dark" (coal) or "light" (creme with coal type).
     cover: "light",
 
-    // The three featured Ramadan gifts, in order: teams, clients and partners, VIPs.
+    // The featured Ramadan gifts, in editorial order. The first gift opens the collection.
     // Recheck availability and lead times before publishing a seasonal update.
-    ramadanFeatures: ["CAD-00030", "CAD-00011", "CAD-00024"],
+    ramadanFeatures: ["CAD-00010", "CAD-00009"],
 
     // Free analytics, off while empty (see catalogue/README.md, "Analytics"). umami: the website id from
     // Umami Cloud (Settings > Websites > Edit > Website ID). clarity: the project id from Microsoft
