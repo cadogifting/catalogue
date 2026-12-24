@@ -1,7 +1,7 @@
 /* CADO catalogue settings (version 3). Everything that may change on publication lives here.
    One copy serves every collection in ../collections.json. Locally, choose one by adding ?c=<key> to
    the address (for example v3/?c=ramadan); tools/publish.py writes each published folder's own copy,
-   with its key, data folder and PDF fixed (the three lines marked "publish.py"). */
+   with its key, data folder, title and PDF fixed (the lines marked "publish.py"). */
 (function () {
   var collection = "ramadan";   // publish.py
 
@@ -17,6 +17,7 @@
     // The collection, and its generated data and photographs (written by tools/build_data.py).
     collection: collection,
     data: "data/",   // publish.py
+    catalogueTitle: "CADO Ramadan Collection",   // publish.py
 
     // The collection as a PDF (generated from print.html), named in collections.json. Empty hides
     // the link; locally it stays empty.

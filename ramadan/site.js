@@ -1041,7 +1041,7 @@ function route(){
   const c = (m && COLLECTIONS.find(x => x.key === m[1])) || COLLECTIONS[0], sec = m && m[2];
   if (document.body.dataset.route !== "home" || homeKey !== c.key){ document.body.dataset.route = "home"; homeKey = c.key; renderHome(c); }
   renderNav(c, sec && !sec.startsWith("tier-") ? sec : (sec ? "collection" : ""));
-  document.title = `CADO · ${full(c)} collection`;
+  document.title = CFG.catalogueTitle || `CADO · ${full(c)} collection`;
   if (sec === "finder"){ $("#collection").scrollIntoView(); sheet(LUX || window.innerWidth < 720); setTimeout(() => $("#tools [name=people]")?.focus(), 50); requestAnimationFrame(() => fitAll()); return; }
   const target = sec && document.getElementById(sec);
   if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
