@@ -79,8 +79,15 @@ const hasPrice = p => Array.isArray(p.tiers) && p.tiers.length > 0 && p.price !=
 const unitFor = (p, q) => { if (!hasPrice(p)) return null; let u = p.tiers[0].price; for (const t of p.tiers) if (q >= t.min) u = t.price; return u; };
 const topPrice = p => hasPrice(p) ? Math.max(...p.tiers.map(t => t.price)) : null;
 const minOf = p => Math.max(p.min || 1, 1);
+const hasBrandingMinimum = p => RAMADAN && CFG.ramadanBrandingMinimums?.[p.id] === minOf(p);
 const span = t => t.max ? `${fmt(t.min)} to ${fmt(t.max)} pieces` : `${fmt(t.min)} pieces or more`;
 const pcs = n => `${fmt(n)} ${n === 1 ? "piece" : "pieces"}`;
+const minimumLabel = p => hasBrandingMinimum(p)
+  ? `${fmt(minOf(p))} for custom branding`
+  : `Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}`;
+const minimumNotice = p => hasBrandingMinimum(p)
+  ? `Catalogue pricing applies from ${pcs(minOf(p))}.`
+  : `The minimum for this piece is ${pcs(minOf(p))}.`;
 /* Product number: shown on the product page, in the selection and in requests; never on cards. */
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
@@ -89,8 +96,15 @@ const img = id => `${DATA}images/${id}.jpg${RAMADAN ? "?v=20261224" : ""}`;
 const campaign = `${DATA}campaign/`;
 const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
 const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
-const bakhoorIds = new Set(["CAD-00037", "CAD-00038", "CAD-00039", "CAD-00040"]);
-const isRamadanBakhoor = p => RAMADAN && bakhoorIds.has(p.id);
+const bakhoorColours = {
+  "CAD-00037": {name:"Brick", colour:"#B96A43"},
+  "CAD-00038": {name:"Sand", colour:"#D6BD96"},
+  "CAD-00039": {name:"Teal", colour:"#537878"},
+  "CAD-00040": {name:"Olive", colour:"#626947"}
+};
+const styledBakhoorIds = new Set(["CAD-00038", "CAD-00039"]);
+const isRamadanBakhoor = p => RAMADAN && Object.hasOwn(bakhoorColours, p?.id);
+let bakhoorChoice = "CAD-00039";
 const occLabel = o => o.replace(/\bGifting\b/, "gifting");
 /* Display order within a collection: by tier, then by price, then by product number. */
 const byPrice = (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9) || a.ref.localeCompare(b.ref);
@@ -118,9 +132,11 @@ function photo(p, attrs = "", crop){
 function campaignPhoto(p, attrs = ""){
   return `<img src="${esc(campaign + ramadanArtwork[p.id])}" data-fallback="${esc(img(p.id))}" ${attrs}>`;
 }
-function bakhoorPhoto(p, attrs = ""){
-  return `<img src="${campaign}bakhoor-${p.id.toLowerCase()}.webp" data-fallback="${img(p.id)}" width="1200" height="1200" ${attrs}>`;
+function bakhoorPhoto(p, attrs = "", styled = false){
+  const asset = `bakhoor-${p.id.toLowerCase()}${styled ? "-styled" : ""}.webp`;
+  return `<img src="${campaign}${asset}" data-fallback="${img(p.id)}" width="1200" height="${styled ? 800 : 1200}" ${attrs}>`;
 }
+const stylingNote = '<span class="styling-note">Packaging illustration</span>';
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
   const P = +im.dataset.p, b = (im.dataset.box || "0,0,1,1").split(",").map(Number);
@@ -151,10 +167,18 @@ function mode(){
   const w = window.innerWidth;
   return {max: w < 720 ? 2 : w < 1024 ? (LUX ? 2 : 3) : (LUX ? 3 : 4)};
 }
-function gridHTML(list, qty){
-  const n = list.length, cols = mode().max;
-  const wide = cols > 1 && n > 1 && n % cols === 1 ? list.reduce((a, p) => shape(p).lo > shape(a).lo ? p : a, list[0]) : null;
-  return `<div class="grid" style="--cols:${cols}">${list.map(p => cardHTML(p, qty, p === wide)).join("")}</div>`;
+function cardGroups(list){
+  const variants = list.filter(isRamadanBakhoor);
+  const selected = variants.find(p => p.id === bakhoorChoice) || variants[0];
+  return list.filter(p => !isRamadanBakhoor(p) || p === variants[0])
+    .map(p => p === variants[0] ? {product:selected, variants} : {product:p, variants:[]});
+}
+function gridHTML(cards, qty){
+  const n = cards.length, cols = mode().max;
+  const wide = cols > 1 && n > 1 && n % cols === 1
+    ? cards.reduce((a, b) => shape(b.product).lo > shape(a.product).lo ? b : a)
+    : null;
+  return `<div class="grid" style="--cols:${cols}">${cards.map(card => cardHTML(card.product, qty, card === wide, card.variants)).join("")}</div>`;
 }
 /* Shapes for one row of photos (used by the desktop cover collage): each photo gets a shape it can
    fill without cutting the piece, and together they fill the row. */
@@ -221,25 +245,42 @@ function addDot(p, q){
   const on = sel.has(p.id);
   return `<button type="button" class="add-dot${on ? " is-in" : ""}" data-add="${p.id}" data-qty="${q}" aria-label="${on ? "In your selection" : "Add to selection"}: ${esc(p.name)}" title="${on ? "In your selection" : "Add to selection"}">${on ? "✓" : "+"}</button>`;
 }
-function cardHTML(p, qty, wide){
+function colourChoices(p, variants, onCard = false){
+  if (!variants.length) return "";
+  const current = bakhoorColours[p.id].name;
+  const swatches = variants.map(v => {
+    const {name, colour} = bakhoorColours[v.id], selected = v.id === p.id;
+    const attrs = `class="colour-swatch" style="--swatch:${colour}" aria-label="${name}" title="${name}"`;
+    return onCard
+      ? `<button type="button" ${attrs} data-bakhoor-colour="${v.id}" aria-pressed="${selected}"></button>`
+      : `<a ${attrs} href="#/p/${v.id}"${selected ? ' aria-current="true"' : ""}></a>`;
+  }).join("");
+  return `<div class="colour-choice">
+    <p class="colour-caption">Colour <strong>${current}</strong></p>
+    <div class="colour-swatches" role="group" aria-label="Bakhoor Set colours">${swatches}</div>
+  </div>`;
+}
+function cardHTML(p, qty, wide, variants = []){
   const q = Math.max(qty || 0, minOf(p)), u = unitFor(p, q);
   const est = qty && u ? `<p class="card-est num">${fmt(q)} × ${aed(u)} = <b>${aed(q * u)}</b></p>` : "";
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
   const artwork = RAMADAN && ramadanCardArtwork[p.id];
   const bakhoor = isRamadanBakhoor(p);
+  const styled = bakhoor && styledBakhoorIds.has(p.id);
   const attrs = 'alt="" loading="lazy"';
   // The panoramic shot has a blank strip to the left of the chest.
   const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
   const picture = bakhoor
-    ? bakhoorPhoto(p, attrs) + `<span class="card-photo-alt bakhoor-closeup">${bakhoorPhoto(p, attrs)}</span>`
+    ? bakhoorPhoto(p, attrs) + (styled ? `<span class="card-photo-alt">${bakhoorPhoto(p, attrs, true)}${stylingNote}</span>` : "")
     : artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
-  return `<article class="card${wide ? " wide" : ""}">
+  return `<article class="card${wide ? " wide" : ""}"${bakhoor ? ` data-colour-qty="${qty || 0}"` : ""}>
     <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}</a>
     ${addDot(p, q)}
     <div class="card-body">
-      <h3 class="card-name"><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
+      <h3 class="card-name"><a href="#/p/${p.id}">${bakhoor ? "Bakhoor Set" : esc(p.name)}</a></h3>
+      ${colourChoices(p, variants, true)}
       <p class="card-meta num">${RAMADAN
-        ? `<b class="card-price">${price}${hasPrice(p) ? ' <span>per gift</span>' : ""}</b><span class="card-min">Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}</span>`
+        ? `<b class="card-price">${price}${hasPrice(p) ? ' <span>per gift</span>' : ""}</b><span class="card-min">${minimumLabel(p)}</span>`
         : `<span class="card-min">Min. ${fmt(minOf(p))}</span><b class="card-price">${price}</b>`}</p>
       ${est}
     </div>
@@ -301,7 +342,7 @@ function ramadanOpening(c, cov, orderBy){
       <p>${esc(p.line)}</p>
       <p class="featured-price">${p.tiers.length > 1 ? "From " : ""}${aed(p.price)} <span>per gift, excluding VAT</span></p>
       <dl class="featured-details">
-        <dt>Minimum order</dt><dd>${pcs(minOf(p))}</dd>
+        <dt>${hasBrandingMinimum(p) ? "Custom branding minimum" : "Minimum order"}</dt><dd>${pcs(minOf(p))}</dd>
         <dt>Lead time</dt><dd>${esc(leadText(p))}</dd>
         <dt>Branding</dt><dd>${esc(p.spec?.Branding || "Custom branding available")}</dd>
       </dl>
@@ -424,21 +465,27 @@ function renderBrowse(c){
   const q = browse.q.trim(), people = parseInt(browse.people, 10) || 0;
   const filtered = !!(q || people || browse.tier || browse.occ || browse.theme);
   const base = c.products.filter(p => matches(p, q) && (!browse.tier || p.tier === browse.tier) && (!browse.occ || (p.occasions || []).includes(browse.occ)) && (!browse.theme || p.theme === browse.theme));
-  const shown = base.filter(p => !people || minOf(p) <= people), larger = base.length - shown.length;
+  const shown = base.filter(p => !people || minOf(p) <= people);
   const dir = browse.sort === "desc" ? -1 : 1, tiers = browse.sort === "desc" ? [...c.tiers].reverse() : c.tiers;
+  let displayed = 0, larger = 0;
   const parts = tiers.map(t => {
-    const items = shown.filter(p => p.tier === t.key).sort((a, b) => dir * byPrice(a, b));
-    if (!items.length) return "";
+    const cards = cardGroups(shown.filter(p => p.tier === t.key).sort((a, b) => dir * byPrice(a, b)));
+    displayed += cards.length;
+    larger += cardGroups(base.filter(p => p.tier === t.key)).length - cards.length;
+    if (!cards.length) return "";
     return `<section class="tier" id="tier-${t.key}" aria-labelledby="tier-${t.key}-h">
       <header class="band-tier"><div class="wrap band-in"><h2 id="tier-${t.key}-h">${esc(t.title)}</h2><p class="num">${tierRange(c, t)}</p></div></header>
-      <div class="wrap">${gridHTML(items, people)}</div>
+      <div class="wrap">${gridHTML(cards, people)}</div>
     </section>`;
   }).join("");
   box.innerHTML = parts || `<div class="wrap none"><p>Nothing matches ${q ? `“${esc(q)}”` : "this choice"}.</p><div class="acts"><button type="button" class="tbtn" data-clear-browse>Show the whole collection</button>${RAMADAN ? bespokeLink : ""}</div></div>`;
   const t = c.tiers.find(x => x.key === browse.tier), th = c.themes.find(x => x.key === browse.theme);
   const what = [q ? `“${q}”` : "", people ? `for ${fmt(people)} people` : "", t ? tierRange(c, t) : "", browse.occ ? occLabel(browse.occ) : "", th ? th.title : ""].filter(Boolean);
+  const quantityNote = RAMADAN && base.some(hasBrandingMinimum)
+    ? `Catalogue pricing for ${word(larger)} more ${larger === 1 ? "gift" : "gifts"} starts at a higher quantity.`
+    : `${cap(word(larger))} more ${larger === 1 ? "needs" : "need"} a larger order.`;
   $("#tools-sum").innerHTML = filtered
-    ? `<p><b class="num">${shown.length ? cap(word(shown.length)) : "No"} ${shown.length === 1 ? "gift" : "gifts"}</b>: ${esc(what.join(", "))}.${larger ? ` ${cap(word(larger))} more ${larger === 1 ? "needs" : "need"} a larger order.` : ""}${people ? " Totals are shown on each piece." : ""}</p><button type="button" class="tbtn" data-clear-browse>Clear</button>`
+    ? `<p><b class="num">${displayed ? cap(word(displayed)) : "No"} ${displayed === 1 ? "gift" : "gifts"}</b>: ${esc(what.join(", "))}.${larger ? ` ${quantityNote}` : ""}${people ? " Totals are shown on each piece." : ""}</p><button type="button" class="tbtn" data-clear-browse>Clear</button>`
     : "";
   const active = [people, browse.tier, browse.occ, browse.theme, browse.sort].filter(Boolean).length;
   $("#filters-n").textContent = active ? `(${active})` : "";
@@ -454,15 +501,18 @@ function sheet(open){
    of the main photo; a photo of another shape sits on the sand colour. */
 function figPhotos(p){
   if (isRamadanBakhoor(p)) {
+    const styled = styledBakhoorIds.has(p.id);
     const views = [
       {label:"Full set", alt:p.alt, closeup:""},
-      {label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"}
+      styled
+        ? {label:"Boxed view", alt:`Packaging illustration of ${p.name}`, closeup:"", styled:true}
+        : {label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"}
     ];
     return `<div class="gal bakhoor-gallery" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}">
-      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(p, `alt="${esc(v.alt)}"`)}</div>`).join("")}
+      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(p, `alt="${esc(v.alt)}"`, v.styled)}${v.styled ? stylingNote : ""}</div>`).join("")}
     </div>
     <div class="gal-thumbs bakhoor-thumbs">
-      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(p, 'alt=""')}</span>${v.label}</button>`).join("")}
+      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(p, 'alt=""', v.styled)}</span>${v.label}</button>`).join("")}
     </div>`;
   }
   if (!p.gallery?.length){
@@ -489,7 +539,10 @@ document.addEventListener("scroll", e => {
 
 /* Product page */
 function renderProduct(p){
-  const c = p._c, t = tierOf(p), th = themeOf(p), list = ordered(c), i = list.indexOf(p);
+  const c = p._c, t = tierOf(p), th = themeOf(p);
+  const isBakhoor = isRamadanBakhoor(p), colours = isBakhoor ? c.products.filter(isRamadanBakhoor) : [];
+  const groups = cardGroups(ordered(c));
+  const list = groups.map(card => card.variants.includes(p) ? p : card.product), i = list.indexOf(p);
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const it = sel.get(p.id) || item(minOf(p));
   const spec = Object.assign({}, p.spec);
@@ -498,12 +551,13 @@ function renderProduct(p){
     ["Finish", spec.Finish], ["Presentation", spec.Presentation], ["Branding", spec.Branding || "Custom branding available"],
     ["Lead time", lead && {text: lead, small: "Counted from when you confirm your order and artwork."}], ["Delivery", spec.Delivery]].filter(([, v]) => v);
   const dd = v => typeof v === "object" ? `${esc(v.text).replace(/\n/g, "<br>")}<small>${esc(v.small)}</small>` : esc(v).replace(/\n/g, "<br>");
-  const also = list.filter(x => x.tier === p.tier && x.id !== p.id).slice(0, mode().max);
+  const also = groups.filter(card => card.product.tier === p.tier && card.product !== p && !card.variants.includes(p)).slice(0, mode().max);
   app.innerHTML = `<div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="#/c/${c.key}">${esc(full(c))}</a>${t ? `<a href="#/c/${c.key}/tier-${t.key}">${esc(t.title)}</a>` : ""}</nav>
     <article class="pp">
       <figure class="pp-fig">
         ${p.img ? figPhotos(p) : photo(p)}
+        ${colourChoices(p, colours)}
         <figcaption>Images show the standard design, before any custom branding.</figcaption>
       </figure>
       <div class="pp-info">
@@ -511,7 +565,10 @@ function renderProduct(p){
         <h1>${esc(p.name)}</h1>
         <p class="lede">${esc(p.line)}</p>
         <div class="pp-price">${priceHTML(p, true)}</div>
-        <p class="pp-terms num">Per gift, in AED, excluding VAT. Minimum ${pcs(minOf(p))}.</p>
+        <p class="pp-terms num">Per gift, in AED, excluding VAT. ${hasBrandingMinimum(p)
+          ? `${minimumLabel(p)}. ${minimumNotice(p)}`
+          : `Minimum ${pcs(minOf(p))}.`}</p>
+        ${hasBrandingMinimum(p) ? '<p class="pp-terms"><a class="arrow" href="#/bespoke">Enquire about a smaller unbranded order</a></p>' : ""}
         ${p.note ? `<p class="pp-note">${esc(p.note)}</p>` : ""}
         <div class="qty-row">${stepHTML(p.id, it.q, minOf(p))}
           <button type="button" class="btn" data-add="${p.id}" data-from="pp">${sel.has(p.id) ? "Update your selection" : "Add to selection"}</button></div>
@@ -534,7 +591,7 @@ function updPPTotal(){
   const inp = $("[data-qty-for]", $(".qty-row") || document), out = $("#pp-total");
   if (!inp || !out) return;
   const p = byId(inp.dataset.qtyFor), n = parseInt(inp.value, 10) || 0, u = unitFor(p, n);
-  if (n < minOf(p)) { out.innerHTML = `<span class="warn">The minimum for this piece is ${pcs(minOf(p))}.</span>`; return; }
+  if (n < minOf(p)) { out.innerHTML = `<span class="warn">${minimumNotice(p)}</span>`; return; }
   if (u == null) { out.textContent = `${pcs(n)}. Price on request.`; return; }
   const better = p.tiers.find(t => t.min > n && t.price < u);
   out.innerHTML = `${fmt(n)} × ${aed(u)} = <b>${aed(n * u)}</b>, excluding VAT.${better ? ` From ${fmt(better.min)} pieces, ${aed(better.price)} each.` : ""}`;
@@ -611,7 +668,7 @@ function renderSelection(){
       <p class="line-total num">${u != null ? aed(u * it.q) : "On request"}</p>
       <div class="line-ctl">${stepHTML(p.id, it.q, minOf(p), true)}<button type="button" class="tbtn" data-rm="${p.id}">Remove</button></div>
       <div class="line-opts">${optsHTML(p.id, it)}</div>
-      ${low ? `<p class="line-warn warn">The minimum for this piece is ${pcs(minOf(p))}.</p>` : ""}
+      ${low ? `<p class="line-warn warn">${minimumNotice(p)}</p>` : ""}
     </li>`;
   }).join("");
   const pieces = [...sel.values()].reduce((a, it) => a + it.q, 0);
@@ -685,7 +742,9 @@ function minimumsMet(){
   const low = [...sel].filter(([id, it]) => it.q < minOf(byId(id)));
   if (!low.length) return true;
   const p = byId(low[0][0]);
-  toast(`Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
+  toast(hasBrandingMinimum(p)
+    ? `Catalogue pricing for ${esc(p.name)} applies from ${pcs(minOf(p))}.`
+    : `Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
   $(`[data-qty-for="${p.id}"]`)?.focus();
   return false;
 }
@@ -826,6 +885,18 @@ function refreshAddButtons(){
 document.addEventListener("click", async e => {
   const gb = e.target.closest("[data-gal]");
   if (gb){ galShow(+gb.dataset.gal); return; }
+  const swatch = e.target.closest("[data-bakhoor-colour]");
+  if (swatch){
+    if (swatch.getAttribute("aria-pressed") === "true") return;
+    const card = swatch.closest(".card");
+    const variants = $$("[data-bakhoor-colour]", card).map(button => byId(button.dataset.bakhoorColour));
+    bakhoorChoice = swatch.dataset.bakhoorColour;
+    const previous = card.previousElementSibling, grid = card.parentElement;
+    card.outerHTML = cardHTML(byId(bakhoorChoice), +card.dataset.colourQty, card.classList.contains("wide"), variants);
+    const replacement = previous ? previous.nextElementSibling : grid.firstElementChild;
+    $(`[data-bakhoor-colour="${bakhoorChoice}"]`, replacement)?.focus({preventScroll:true});
+    return;
+  }
   if (e.target.closest('a[href$=".pdf"]')) track("pdf-opened");
   if (e.target.closest("[data-scroll-shop]")){ e.preventDefault(); $("#collection")?.scrollIntoView({behavior: "smooth"}); return; }
   const add = e.target.closest("[data-add]");
@@ -945,9 +1016,14 @@ function route(){
   }
   if ((m = h.match(/^\/p\/(CAD-\d+)/)) && byId(m[1])){
     const p = byId(m[1]);
+    const switchingColour = isRamadanBakhoor(p) && isRamadanBakhoor(byId($(".pp [data-add]")?.dataset.add));
+    const y = switchingColour ? window.scrollY : 0;
+    const focusColour = switchingColour && document.activeElement?.closest(".colour-choice");
+    if (isRamadanBakhoor(p)) bakhoorChoice = p.id;
     document.body.dataset.route = "product"; homeKey = null; renderNav(p._c); renderProduct(p);
+    if (focusColour) $(".pp .colour-swatch[aria-current]")?.focus({preventScroll:true});
     track("product-opened", {id: p.id, name: p.name, price: p.price ?? null});
-    document.title = `${p.name} · CADO`; window.scrollTo(0, 0); return;
+    document.title = `${p.name} · CADO`; window.scrollTo(0, y); return;
   }
   if (h.startsWith("/selection")){
     document.body.dataset.route = "selection"; homeKey = null; renderNav(COLLECTIONS[0]); renderSelection();

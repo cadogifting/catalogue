@@ -29,6 +29,13 @@
     // Recheck availability and lead times before publishing a seasonal update.
     ramadanFeatures: ["CAD-00010", "CAD-00009"],
 
+    // The confirmed custom branding quantities for these Ramadan gifts.
+    ramadanBrandingMinimums: {
+      "CAD-00037": 50, "CAD-00038": 50, "CAD-00039": 50, "CAD-00040": 50,
+      "CAD-00045": 50, "CAD-00046": 50, "CAD-00047": 50, "CAD-00048": 50,
+      "CAD-00049": 50, "CAD-00050": 50, "CAD-00051": 50
+    },
+
     // Free analytics, off while empty (see catalogue/README.md, "Analytics"). umami: the website id from
     // Umami Cloud (Settings > Websites > Edit > Website ID). clarity: the project id from Microsoft
     // Clarity (Settings > Overview > Project ID). Created on CADO's own accounts only.
