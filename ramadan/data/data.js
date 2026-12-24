@@ -834,7 +834,7 @@ window.CADO = {
    "no": "14",
    "name": "Bakhoor Set – Sand",
    "line": "Bakhoor burner, storage jar and tongs in Sand.",
-   "alt": "Sand leather and wooden incense burner with its patterned gift box, a glass jar and tongs",
+   "alt": "Sand leather and walnut incense burner with its full patterned gift box, glass jar and tongs",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -866,20 +866,20 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1560,
-    "h": 1040,
+    "w": 1333,
+    "h": 1333,
     "box": [
-     0.177,
-     0.13,
-     0.798,
-     0.987
+     0.124,
+     0.279,
+     0.852,
+     0.954
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1440,
-     "h": 960,
+     "w": 1333,
+     "h": 1333,
      "bg": "#ececec"
     }
    ]
@@ -934,7 +934,24 @@ window.CADO = {
      0.906
     ],
     "bg": "#ececec"
-   }
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    }
+   ]
   },
   {
    "id": "CAD-00046",
@@ -945,7 +962,7 @@ window.CADO = {
    "no": "16",
    "name": "Hanging Mabkhara",
    "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
-   "alt": "Hanging ceramic incense burner with its walnut stand and patterned gift box",
+   "alt": "Hanging incense burner, chain and hook alongside the full patterned gift box",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -980,13 +997,30 @@ window.CADO = {
     "w": 1600,
     "h": 1600,
     "box": [
-     0.027,
-     0.089,
-     0.931,
-     0.893
+     0.0,
+     0.119,
+     1.0,
+     0.878
     ],
     "bg": "#ececec"
-   }
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#796451"
+    }
+   ]
   },
   {
    "id": "CAD-00047",
@@ -1034,7 +1068,7 @@ window.CADO = {
     "box": [
      0.11,
      0.042,
-     0.95,
+     0.947,
      0.986
     ],
     "bg": "#ebebeb"
@@ -1042,7 +1076,17 @@ window.CADO = {
    "gallery": [
     {
      "w": 1600,
-     "h": 1067,
+     "h": 1600,
+     "bg": "#ebebeb"
+    },
+    {
+     "w": 1600,
+     "h": 1600,
+     "bg": "#9a7154"
+    },
+    {
+     "w": 1600,
+     "h": 1600,
      "bg": "#ebebeb"
     }
    ]
@@ -1097,7 +1141,24 @@ window.CADO = {
      0.927
     ],
     "bg": "#ececec"
-   }
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ececec"
+    },
+    {
+     "w": 900,
+     "h": 1600,
+     "bg": "#7d773d"
+    },
+    {
+     "w": 1200,
+     "h": 1200,
+     "bg": "#ebebeb"
+    }
+   ]
   },
   {
    "id": "CAD-00049",
@@ -1212,7 +1273,7 @@ window.CADO = {
    "no": "22",
    "name": "Bakhoor Set – Gold",
    "line": "A wooden bakhoor burner with a gold-tone metal ring, a glass storage jar and tongs.",
-   "alt": "Wooden incense burner with a gold-tone ring, a glass jar and tongs beside its geometric gift box",
+   "alt": "Wooden incense burner with a gold-tone ring, glass jar and tongs beside its geometric gift box",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -1245,19 +1306,19 @@ window.CADO = {
    },
    "img": {
     "w": 1333,
-    "h": 889,
+    "h": 1333,
     "box": [
      0.122,
-     0.0,
+     0.284,
      0.875,
-     0.998
+     0.953
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
      "w": 1333,
-     "h": 889,
+     "h": 1333,
      "bg": "#ececec"
     }
    ]
@@ -1271,7 +1332,7 @@ window.CADO = {
    "no": "23",
    "name": "Bakhoor Set – Copper",
    "line": "A wooden bakhoor burner with a copper-tone metal ring, a glass storage jar and tongs.",
-   "alt": "Wooden incense burner with a copper-tone ring, a glass jar and tongs beside its geometric gift box",
+   "alt": "Wooden incense burner with a copper-tone ring, glass jar and tongs beside its geometric gift box",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -1304,19 +1365,19 @@ window.CADO = {
    },
    "img": {
     "w": 1333,
-    "h": 889,
+    "h": 1333,
     "box": [
      0.125,
-     0.0,
+     0.287,
      0.83,
-     0.998
+     0.953
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
      "w": 1333,
-     "h": 889,
+     "h": 1333,
      "bg": "#ececec"
     }
    ]
@@ -1330,7 +1391,7 @@ window.CADO = {
    "no": "24",
    "name": "Bakhoor Set – Smoke",
    "line": "A wooden bakhoor burner with a smoke-grey metal ring, a glass storage jar and tongs.",
-   "alt": "Wooden incense burner with a smoke-grey ring, a glass jar and tongs beside its geometric gift box",
+   "alt": "Wooden incense burner with a smoke-grey ring, glass jar and tongs beside its geometric gift box",
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
@@ -1363,19 +1424,19 @@ window.CADO = {
    },
    "img": {
     "w": 1333,
-    "h": 889,
+    "h": 1333,
     "box": [
      0.121,
-     0.0,
+     0.287,
      0.844,
-     0.994
+     0.953
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
      "w": 1333,
-     "h": 889,
+     "h": 1333,
      "bg": "#ececec"
     }
    ]
@@ -1419,20 +1480,25 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1600,
-    "h": 1067,
+    "w": 1333,
+    "h": 1333,
     "box": [
-     0.242,
-     0.102,
-     0.718,
-     1.0
+     0.166,
+     0.241,
+     0.809,
+     0.972
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
      "w": 1333,
-     "h": 889,
+     "h": 1333,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1333,
+     "h": 1333,
      "bg": "#ececec"
     }
    ]

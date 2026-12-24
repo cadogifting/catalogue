@@ -94,8 +94,9 @@ const minimumNotice = p => hasBrandingMinimum(p)
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
-const updatedRamadanPhotos = {"CAD-00038":"20261224-khat", "CAD-00052":"20261224-hestia"};
-const img = id => `${DATA}images/${id}.jpg${RAMADAN ? `?v=${updatedRamadanPhotos[id] || "20261224"}` : ""}`;
+const khatPhotoIds = new Set(["CAD-00038", "CAD-00045", "CAD-00046", "CAD-00047", "CAD-00048", "CAD-00049", "CAD-00050", "CAD-00055", "CAD-00056", "CAD-00057", "CAD-00060"]);
+const photoVersion = id => khatPhotoIds.has(id) ? "khat-full-frame" : id === "CAD-00052" ? "20261224-hestia" : "20261224";
+const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${photoVersion(id)}` : ""}`;
 const campaign = `${DATA}campaign/`;
 const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
 const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
@@ -115,7 +116,6 @@ const colourGroups = [
   }}
 ];
 const colourGroup = p => RAMADAN && colourGroups.find(group => Object.hasOwn(group.colours, p?.id));
-const hoverGalleryIds = new Set(["CAD-00047", "CAD-00052", "CAD-00060"]);
 const occLabel = o => o.replace(/\bGifting\b/, "gifting");
 /* Display order within a collection: by tier, then by price, then by product number. */
 const byPrice = (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9) || a.ref.localeCompare(b.ref);
@@ -137,6 +137,7 @@ function shape(p){
 const prefer = (p, r) => { const s = shape(p); return clamp(r, s.lo, s.hi); };
 function photo(p, attrs = "", crop){
   if (!p.img) return `<span class="no-photo">Photograph to follow</span>`;
+  if (crop === false) return `<img src="${img(p.id)}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
   const s = shape(p);
   return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${(crop || s.b).join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
 }
@@ -279,14 +280,17 @@ function cardHTML(p, qty, wide, variants = []){
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
   const artwork = RAMADAN && ramadanCardArtwork[p.id];
   const group = colourGroup(p);
-  const lifestyle = RAMADAN && (group || hoverGalleryIds.has(p.id)) && p.gallery?.[0];
+  const fullFrame = RAMADAN && khatPhotoIds.has(p.id);
+  const alternate = RAMADAN && (group || fullFrame || p.id === "CAD-00052") && p.gallery?.[0];
   const attrs = 'alt="" loading="lazy"';
   // The panoramic shot has a blank strip to the left of the chest.
   const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
-  const picture = artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
-  const hoverPhoto = lifestyle ? `<span class="card-photo-alt"><img src="${DATA}images/${p.id}-2.jpg" data-fallback="${img(p.id)}" width="${lifestyle.w}" height="${lifestyle.h}" ${attrs}></span>` : "";
+  const picture = artwork ? campaignPhoto(p, attrs) : photo(p, attrs, fullFrame ? false : crop);
+  const background = fullFrame && p.img?.bg ? ` style="background-color:${esc(p.img.bg)}"` : "";
+  const alternateBackground = fullFrame && alternate?.bg ? ` style="background-color:${esc(alternate.bg)}"` : "";
+  const hoverPhoto = alternate ? `<span class="card-photo-alt"${alternateBackground}><img src="${img(p.id, 2)}" data-fallback="${img(p.id)}" width="${alternate.w}" height="${alternate.h}" ${attrs}></span>` : "";
   return `<article class="card${wide ? " wide" : ""}"${group ? ` data-colour-qty="${qty || 0}"` : ""}>
-    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${lifestyle ? " card-photo-lifestyle" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
+    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${fullFrame ? " card-photo-original" : ""}${alternate ? " card-photo-lifestyle" : ""}"${background} href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${esc(group?.title || p.name)}</a></h3>
@@ -523,7 +527,7 @@ function figPhotos(p){
     return `<img src="${img(p.id)}" alt="${esc(p.alt)}" width="${p.img.w}" height="${p.img.h}">`;
   }
   const all = [{src: img(p.id), w: p.img.w, h: p.img.h, bg: p.img.bg, alt: p.alt}]
-    .concat(p.gallery.map((g, k) => ({src: `${DATA}images/${p.id}-${k + 2}.jpg`, w: g.w, h: g.h, bg: g.bg, alt: `${p.name}, photo ${k + 2}`})));
+    .concat(p.gallery.map((g, k) => ({src: img(p.id, k + 2), w: g.w, h: g.h, bg: g.bg, alt: `${p.name}, photo ${k + 2}`})));
   const n = all.length;
   return `<div class="gal" style="aspect-ratio:${(p.img.w / p.img.h).toFixed(4)}" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}, ${n} in all">
       ${all.map((g, k) => `<img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}"${k ? ' loading="lazy"' : ""}>`).join("")}

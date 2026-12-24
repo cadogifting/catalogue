@@ -642,6 +642,8 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .ramadan .grid .card .ph{aspect-ratio:3/2}
 .ramadan .grid .card.wide .ph{aspect-ratio:3}
 .ramadan .card-photo-leather img{object-position:95% 45%}
+.ramadan .card-photo-original img{object-fit:contain;transform:none}
+.ramadan .card-photo-original:hover img{transform:none}
 .card-photo-alt{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .28s ease;background:#ECECEC}
 @media (hover:hover) and (pointer:fine){
   .card-photo-alt{display:block}
