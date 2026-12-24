@@ -92,19 +92,28 @@ const minimumNotice = p => hasBrandingMinimum(p)
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
-const img = id => `${DATA}images/${id}.jpg${RAMADAN ? (id === "CAD-00052" ? "?v=20261224-hestia" : "?v=20261224") : ""}`;
+const updatedRamadanPhotos = {"CAD-00038":"20261224-khat", "CAD-00052":"20261224-hestia"};
+const img = id => `${DATA}images/${id}.jpg${RAMADAN ? `?v=${updatedRamadanPhotos[id] || "20261224"}` : ""}`;
 const campaign = `${DATA}campaign/`;
 const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
 const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
-const bakhoorColours = {
-  "CAD-00037": {name:"Brick", colour:"#B96A43"},
-  "CAD-00038": {name:"Sand", colour:"#D6BD96"},
-  "CAD-00039": {name:"Teal", colour:"#537878"},
-  "CAD-00040": {name:"Olive", colour:"#626947"}
-};
-const styledBakhoorIds = new Set(["CAD-00038", "CAD-00039"]);
-const isRamadanBakhoor = p => RAMADAN && Object.hasOwn(bakhoorColours, p?.id);
-let bakhoorChoice = "CAD-00039";
+const colourGroups = [
+  {title:"Bakhoor Set", selected:"CAD-00038", colours:{
+    "CAD-00037": ["Brick", "#B96A43"],
+    "CAD-00038": ["Sand", "#D6BD96"],
+    "CAD-00039": ["Teal", "#537878"],
+    "CAD-00040": ["Olive", "#626947"],
+    "CAD-00055": ["Gold", "#BA984D"],
+    "CAD-00056": ["Copper", "#AD725C"],
+    "CAD-00057": ["Smoke", "#67615E"]
+  }},
+  {title:"Fragrance Ritual Set", selected:"CAD-00058", colours:{
+    "CAD-00058": ["Aura", "#D5BC98"],
+    "CAD-00059": ["Camel Brown", "#A67850"]
+  }}
+];
+const colourGroup = p => RAMADAN && colourGroups.find(group => Object.hasOwn(group.colours, p?.id));
+const hoverGalleryIds = new Set(["CAD-00047", "CAD-00052", "CAD-00060"]);
 const occLabel = o => o.replace(/\bGifting\b/, "gifting");
 /* Display order within a collection: by tier, then by price, then by product number. */
 const byPrice = (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9) || a.ref.localeCompare(b.ref);
@@ -132,11 +141,6 @@ function photo(p, attrs = "", crop){
 function campaignPhoto(p, attrs = ""){
   return `<img src="${esc(campaign + ramadanArtwork[p.id])}" data-fallback="${esc(img(p.id))}" ${attrs}>`;
 }
-function bakhoorPhoto(p, attrs = "", styled = false){
-  const asset = `bakhoor-${p.id.toLowerCase()}${styled ? "-styled" : ""}.webp`;
-  return `<img src="${campaign}${asset}" data-fallback="${img(p.id)}" width="1200" height="${styled ? 800 : 1200}" ${attrs}>`;
-}
-const stylingNote = (colour = "") => `<span class="styling-note">${colour ? esc(colour) + " packaging illustration" : "Packaging illustration"}</span>`;
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
   const P = +im.dataset.p, b = (im.dataset.box || "0,0,1,1").split(",").map(Number);
@@ -168,10 +172,17 @@ function mode(){
   return {max: w < 720 ? 2 : w < 1024 ? (LUX ? 2 : 3) : (LUX ? 3 : 4)};
 }
 function cardGroups(list){
-  const variants = list.filter(isRamadanBakhoor);
-  const selected = variants.find(p => p.id === bakhoorChoice) || variants[0];
-  return list.filter(p => !isRamadanBakhoor(p) || p === variants[0])
-    .map(p => p === variants[0] ? {product:selected, variants} : {product:p, variants:[]});
+  const shown = new Set(), cards = [];
+  for (const p of list){
+    const group = colourGroup(p);
+    if (!group){ cards.push({product:p, variants:[]}); continue; }
+    if (shown.has(group)) continue;
+    shown.add(group);
+    const variants = list.filter(v => colourGroup(v) === group);
+    const selected = variants.find(v => v.id === group.selected) || p;
+    cards.push({product:selected, variants});
+  }
+  return cards;
 }
 function gridHTML(cards, qty){
   const n = cards.length, cols = mode().max;
@@ -247,17 +258,17 @@ function addDot(p, q){
 }
 function colourChoices(p, variants, onCard = false){
   if (!variants.length) return "";
-  const current = bakhoorColours[p.id].name;
+  const group = colourGroup(p), [current] = group.colours[p.id];
   const swatches = variants.map(v => {
-    const {name, colour} = bakhoorColours[v.id], selected = v.id === p.id;
+    const [name, colour] = group.colours[v.id], selected = v.id === p.id;
     const attrs = `class="colour-swatch" style="--swatch:${colour}" aria-label="${name}" title="${name}"`;
     return onCard
-      ? `<button type="button" ${attrs} data-bakhoor-colour="${v.id}" aria-pressed="${selected}"></button>`
+      ? `<button type="button" ${attrs} data-colour="${v.id}" aria-pressed="${selected}"></button>`
       : `<a ${attrs} href="#/p/${v.id}"${selected ? ' aria-current="true"' : ""}></a>`;
   }).join("");
   return `<div class="colour-choice">
     <p class="colour-caption">Colour <strong>${current}</strong></p>
-    <div class="colour-swatches" role="group" aria-label="Bakhoor Set colours">${swatches}</div>
+    <div class="colour-swatches" role="group" aria-label="${esc(group.title)} colours">${swatches}</div>
   </div>`;
 }
 function cardHTML(p, qty, wide, variants = []){
@@ -265,21 +276,18 @@ function cardHTML(p, qty, wide, variants = []){
   const est = qty && u ? `<p class="card-est num">${fmt(q)} × ${aed(u)} = <b>${aed(q * u)}</b></p>` : "";
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
   const artwork = RAMADAN && ramadanCardArtwork[p.id];
-  const bakhoor = isRamadanBakhoor(p);
-  const styled = bakhoor && styledBakhoorIds.has(p.id);
-  const lifestyle = RAMADAN && p.id === "CAD-00052" && p.gallery?.[0];
+  const group = colourGroup(p);
+  const lifestyle = RAMADAN && (group || hoverGalleryIds.has(p.id)) && p.gallery?.[0];
   const attrs = 'alt="" loading="lazy"';
   // The panoramic shot has a blank strip to the left of the chest.
   const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
-  const picture = bakhoor
-    ? bakhoorPhoto(p, attrs) + (styled ? `<span class="card-photo-alt">${bakhoorPhoto(p, attrs, true)}${stylingNote()}</span>` : "")
-    : artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
+  const picture = artwork ? campaignPhoto(p, attrs) : photo(p, attrs, crop);
   const hoverPhoto = lifestyle ? `<span class="card-photo-alt"><img src="${DATA}images/${p.id}-2.jpg" data-fallback="${img(p.id)}" width="${lifestyle.w}" height="${lifestyle.h}" ${attrs}></span>` : "";
-  return `<article class="card${wide ? " wide" : ""}"${bakhoor ? ` data-colour-qty="${qty || 0}"` : ""}>
-    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${bakhoor ? " card-photo-bakhoor" : ""}${lifestyle ? " card-photo-lifestyle" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
+  return `<article class="card${wide ? " wide" : ""}"${group ? ` data-colour-qty="${qty || 0}"` : ""}>
+    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${lifestyle ? " card-photo-lifestyle" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
     ${addDot(p, q)}
     <div class="card-body">
-      <h3 class="card-name"><a href="#/p/${p.id}">${bakhoor ? "Bakhoor Set" : esc(p.name)}</a></h3>
+      <h3 class="card-name"><a href="#/p/${p.id}">${esc(group?.title || p.name)}</a></h3>
       ${colourChoices(p, variants, true)}
       <p class="card-meta num">${RAMADAN
         ? `<b class="card-price">${price}${hasPrice(p) ? ' <span>per gift</span>' : ""}</b><span class="card-min">${minimumLabel(p)}</span>`
@@ -508,24 +516,6 @@ function sheet(open){
    that swipes on a phone, with thumbnails beneath. Every photo is shown whole, in a frame the shape
    of the main photo; a photo of another shape sits on the sand colour. */
 function figPhotos(p){
-  if (isRamadanBakhoor(p)) {
-    const boxes = p._c.products.filter(v => styledBakhoorIds.has(v.id))
-      .sort((a, b) => Number(b === p) - Number(a === p));
-    const views = [{product:p, label:"Full set", alt:p.alt, closeup:""}];
-    for (const product of boxes) {
-      const colour = bakhoorColours[product.id].name;
-      views.push({product, label:`${colour} box`, alt:`Packaging illustration of ${product.name}`, closeup:"", colour});
-    }
-    if (!styledBakhoorIds.has(p.id)) {
-      views.push({product:p, label:"Material detail", alt:"Close-up of the wooden burner, metal bowl and leather finish", closeup:" bakhoor-closeup"});
-    }
-    return `<div class="gal bakhoor-gallery" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}">
-      ${views.map(v => `<div class="bakhoor-slide${v.closeup}">${bakhoorPhoto(v.product, `alt="${esc(v.alt)}"`, Boolean(v.colour))}${v.colour ? stylingNote(v.colour) : ""}</div>`).join("")}
-    </div>
-    <div class="gal-thumbs bakhoor-thumbs">
-      ${views.map((v, k) => `<button type="button" data-gal="${k}"${k ? "" : ' aria-current="true"'}><span class="bakhoor-thumb${v.closeup}">${bakhoorPhoto(v.product, 'alt=""', Boolean(v.colour))}</span>${v.label}</button>`).join("")}
-    </div>`;
-  }
   if (!p.gallery?.length){
     if (RAMADAN && ramadanArtwork[p.id]) return campaignPhoto(p, `alt="${esc(p.alt)}"`);
     return `<img src="${img(p.id)}" alt="${esc(p.alt)}" width="${p.img.w}" height="${p.img.h}">`;
@@ -551,7 +541,7 @@ document.addEventListener("scroll", e => {
 /* Product page */
 function renderProduct(p){
   const c = p._c, t = tierOf(p), th = themeOf(p);
-  const isBakhoor = isRamadanBakhoor(p), colours = isBakhoor ? c.products.filter(isRamadanBakhoor) : [];
+  const group = colourGroup(p), colours = group ? c.products.filter(v => colourGroup(v) === group) : [];
   const groups = cardGroups(ordered(c));
   const list = groups.map(card => card.variants.includes(p) ? p : card.product), i = list.indexOf(p);
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
@@ -568,7 +558,7 @@ function renderProduct(p){
     <article class="pp">
       <figure class="pp-fig">
         ${p.img ? figPhotos(p) : photo(p)}
-        <figcaption>${isBakhoor ? "Box design and branding are confirmed in your quotation." : "Images show the standard design, before any custom branding."}</figcaption>
+        <figcaption>Images show the standard design, before any custom branding.</figcaption>
       </figure>
       <div class="pp-info">
         <p class="pp-no num">${no(p)}${th ? ` · ${esc(th.title)}` : ""}</p>
@@ -896,16 +886,17 @@ function refreshAddButtons(){
 document.addEventListener("click", async e => {
   const gb = e.target.closest("[data-gal]");
   if (gb){ galShow(+gb.dataset.gal); return; }
-  const swatch = e.target.closest("[data-bakhoor-colour]");
+  const swatch = e.target.closest("[data-colour]");
   if (swatch){
     if (swatch.getAttribute("aria-pressed") === "true") return;
     const card = swatch.closest(".card");
-    const variants = $$("[data-bakhoor-colour]", card).map(button => byId(button.dataset.bakhoorColour));
-    bakhoorChoice = swatch.dataset.bakhoorColour;
+    const variants = $$("[data-colour]", card).map(button => byId(button.dataset.colour));
+    const selected = byId(swatch.dataset.colour);
+    colourGroup(selected).selected = selected.id;
     const previous = card.previousElementSibling, grid = card.parentElement;
-    card.outerHTML = cardHTML(byId(bakhoorChoice), +card.dataset.colourQty, card.classList.contains("wide"), variants);
+    card.outerHTML = cardHTML(selected, +card.dataset.colourQty, card.classList.contains("wide"), variants);
     const replacement = previous ? previous.nextElementSibling : grid.firstElementChild;
-    $(`[data-bakhoor-colour="${bakhoorChoice}"]`, replacement)?.focus({preventScroll:true});
+    $(`[data-colour="${selected.id}"]`, replacement)?.focus({preventScroll:true});
     return;
   }
   if (e.target.closest('a[href$=".pdf"]')) track("pdf-opened");
@@ -1030,10 +1021,11 @@ function route(){
   }
   if ((m = h.match(/^\/p\/(CAD-\d+)/)) && byId(m[1])){
     const p = byId(m[1]);
-    const switchingColour = isRamadanBakhoor(p) && isRamadanBakhoor(byId($(".pp [data-add]")?.dataset.add));
+    const group = colourGroup(p);
+    const switchingColour = group && colourGroup(byId($(".pp [data-add]")?.dataset.add)) === group;
     const y = switchingColour ? window.scrollY : 0;
     const focusColour = switchingColour && document.activeElement?.closest(".colour-choice");
-    if (isRamadanBakhoor(p)) bakhoorChoice = p.id;
+    if (group) group.selected = p.id;
     document.body.dataset.route = "product"; homeKey = null; renderNav(p._c); renderProduct(p);
     if (focusColour) $(".pp .colour-swatch[aria-current]")?.focus({preventScroll:true});
     track("product-opened", {id: p.id, name: p.name, price: p.price ?? null});

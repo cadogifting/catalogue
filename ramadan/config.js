@@ -34,7 +34,9 @@
     ramadanBrandingMinimums: {
       "CAD-00037": 50, "CAD-00038": 50, "CAD-00039": 50, "CAD-00040": 50,
       "CAD-00045": 50, "CAD-00046": 50, "CAD-00047": 50, "CAD-00048": 50,
-      "CAD-00049": 50, "CAD-00050": 50, "CAD-00051": 50
+      "CAD-00049": 50, "CAD-00050": 50, "CAD-00051": 50,
+      "CAD-00055": 50, "CAD-00056": 50, "CAD-00057": 50,
+      "CAD-00058": 50, "CAD-00059": 50, "CAD-00060": 50
     },
 
     // "How we work", shown before the closing section of the page and as the PDF's last page but one.

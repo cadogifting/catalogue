@@ -760,422 +760,6 @@ window.CADO = {
    }
   },
   {
-   "id": "CAD-00039",
-   "ref": "39",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "14",
-   "name": "Bakhoor Set – Teal",
-   "line": "Bakhoor burner, storage jar and tongs in Teal.",
-   "alt": "Incense burner set in teal leather and walnut, with a glass jar, tongs and a patterned tin",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A bakhoor gift set in Teal, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
-   ],
-   "price": 405,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 405
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Teal",
-    "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.065,
-     0.167,
-     0.865,
-     0.836
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00040",
-   "ref": "40",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "15",
-   "name": "Bakhoor Set – Olive",
-   "line": "Bakhoor burner, storage jar and tongs in Olive.",
-   "alt": "Incense burner set in olive leather and walnut, with a glass jar, tongs and a patterned tin",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A bakhoor gift set in Olive, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
-   ],
-   "price": 405,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 405
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
-    "Finish": "Olive",
-    "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.078,
-     0.162,
-     0.907,
-     0.828
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00045",
-   "ref": "45",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "16",
-   "name": "Wooden Mabkhara Set",
-   "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
-   "alt": "Black metal and wooden incense burner on its patterned gift box, with a small lidded box and tongs",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A compact incense burner crafted from natural wood and metal, pairing traditional Gulf design with a contemporary form. Supplied with a dedicated incense storage box and charcoal/bakhoor tweezers for an organised fragrance ritual at home or in the office."
-   ],
-   "price": 710,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 710
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Natural wood, metal",
-    "Finish": "Natural wood with black and matte gold accents",
-    "Box size": "L 18.2 × W 33.5 × H 12.6 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1600,
-    "box": [
-     0.163,
-     0.099,
-     0.855,
-     0.906
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00046",
-   "ref": "46",
-   "tier": "for-clients-and-partners",
-   "theme": "oud-bakhoor",
-   "chapter": null,
-   "no": "17",
-   "name": "Hanging Mabkhara",
-   "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
-   "alt": "Hanging ceramic incense burner with its walnut stand and patterned gift box",
-   "note": "",
-   "category": "Fragrance & Incense",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A hanging incense burner designed to fragrance clothing in a wardrobe. It combines a natural-wood base inspired by a traditional minaret with a metal burner, hanging chain and protective cover."
-   ],
-   "price": 560,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 560
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Natural wood, metal burner, chain and protective cover",
-    "Finish": "Natural wood with silver-tone metal detailing",
-    "Box size": "L 30 × W 21.8 × H 10 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1600,
-    "box": [
-     0.027,
-     0.089,
-     0.931,
-     0.893
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00047",
-   "ref": "47",
-   "tier": "for-clients-and-partners",
-   "theme": "coffee-tea",
-   "chapter": null,
-   "no": "18",
-   "name": "Turkish Coffee Ritual Set",
-   "line": "A wood-and-metal stand for brewing Turkish coffee at the table, with the coffee pot and two burners.",
-   "alt": "Turkish coffee set: walnut base with a black metal grid, and a brass coffee pot with a black handle",
-   "note": "",
-   "category": "Coffee & Tea Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "Make coffee preparation part of the occasion. A contemporary wooden and metal brewing station with a Turkish coffee pot and two burners, presented in a gift box. Cups are not included."
-   ],
-   "price": 600,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 600
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden base with black metal grid, coffee pot, two burners",
-    "Finish": "Natural wood with black metal grid",
-    "Box size": "L 46.3 × W 15.8 × H 10.2 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1600,
-    "box": [
-     0.11,
-     0.042,
-     0.95,
-     0.986
-    ],
-    "bg": "#ebebeb"
-   }
-  },
-  {
-   "id": "CAD-00048",
-   "ref": "48",
-   "tier": "for-clients-and-partners",
-   "theme": "coffee-tea",
-   "chapter": null,
-   "no": "19",
-   "name": "Majlis Tea Station – Sky Blue",
-   "line": "A sky blue tea station with drawer and electric heater.",
-   "alt": "Tea station in sky blue and walnut, with a drawer and a gilded branch",
-   "note": "",
-   "category": "Coffee & Tea Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A tea station in Sky Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
-   ],
-   "price": 960,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 960
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Sky Blue",
-    "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.0,
-     0.233,
-     0.963,
-     0.927
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00050",
-   "ref": "50",
-   "tier": "for-clients-and-partners",
-   "theme": "coffee-tea",
-   "chapter": null,
-   "no": "20",
-   "name": "Majlis Tea Station – Beige",
-   "line": "A beige tea station with drawer and electric heater.",
-   "alt": "Tea station in beige and walnut, with a gilded branch, in front of its patterned gift box",
-   "note": "",
-   "category": "Coffee & Tea Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A tea station in Beige, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
-   ],
-   "price": 960,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 960
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
-    "Finish": "Beige",
-    "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1200,
-    "h": 1200,
-    "box": [
-     0.092,
-     0.076,
-     0.853,
-     0.947
-    ],
-    "bg": "#ececec"
-   }
-  },
-  {
-   "id": "CAD-00051",
-   "ref": "51",
-   "tier": "for-clients-and-partners",
-   "theme": "coffee-tea",
-   "chapter": null,
-   "no": "21",
-   "name": "V60 Set",
-   "line": "Pour-over coffee set with stand, dripper, kettle and filters.",
-   "alt": "Pour-over coffee set: walnut stand, glass dripper, black kettle, filters and patterned box",
-   "note": "",
-   "category": "Coffee & Tea Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "A pour-over coffee set with a metal stand on a wooden base, glass V60 dripper, precision pouring kettle and paper coffee filters. Presented in a gift box for a complete speciality-coffee brewing ritual."
-   ],
-   "price": 450,
-   "min": 50,
-   "tiers": [
-    {
-     "min": 50,
-     "max": null,
-     "price": 450
-    }
-   ],
-   "lead": [
-    {
-     "days": "21"
-    }
-   ],
-   "spec": {
-    "Contents": "Wooden base, metal stand, glass dripper, paper filters. Kettle material not specified",
-    "Finish": "Natural wood with an ivory stand, black kettle and clear glass dripper",
-    "Box size": "L 26 × W 15.5 × H 14.5 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
-    "Branding": "Gift-box logo printing; Branded greeting card / insert",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1600,
-    "box": [
-     0.027,
-     0.096,
-     1.0,
-     0.967
-    ],
-    "bg": "#ebebeb"
-   }
-  },
-  {
    "id": "CAD-00052",
    "ref": "52",
    "tier": "for-key-relationships",
@@ -1238,6 +822,618 @@ window.CADO = {
      "w": 1600,
      "h": 1067,
      "bg": "#ecebe7"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00038",
+   "ref": "38",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "14",
+   "name": "Bakhoor Set – Sand",
+   "line": "Bakhoor burner, storage jar and tongs in Sand.",
+   "alt": "Sand leather and wooden incense burner with its patterned gift box, a glass jar and tongs",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A bakhoor gift set in Sand, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
+    "Finish": "Sand",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1560,
+    "h": 1040,
+    "box": [
+     0.177,
+     0.13,
+     0.798,
+     0.987
+    ],
+    "bg": "#ececec"
+   },
+   "gallery": [
+    {
+     "w": 1440,
+     "h": 960,
+     "bg": "#ececec"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00045",
+   "ref": "45",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "15",
+   "name": "Wooden Mabkhara Set",
+   "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
+   "alt": "Black metal and wooden incense burner on its patterned gift box, with a small lidded box and tongs",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A compact incense burner crafted from natural wood and metal, pairing traditional Gulf design with a contemporary form. Supplied with a dedicated incense storage box and charcoal/bakhoor tweezers for an organised fragrance ritual at home or in the office."
+   ],
+   "price": 710,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 710
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Natural wood, metal",
+    "Finish": "Natural wood with black and matte gold accents",
+    "Box size": "L 18.2 × W 33.5 × H 12.6 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1600,
+    "box": [
+     0.163,
+     0.099,
+     0.855,
+     0.906
+    ],
+    "bg": "#ececec"
+   }
+  },
+  {
+   "id": "CAD-00046",
+   "ref": "46",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "16",
+   "name": "Hanging Mabkhara",
+   "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
+   "alt": "Hanging ceramic incense burner with its walnut stand and patterned gift box",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A hanging incense burner designed to fragrance clothing in a wardrobe. It combines a natural-wood base inspired by a traditional minaret with a metal burner, hanging chain and protective cover."
+   ],
+   "price": 560,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 560
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Natural wood, metal burner, chain and protective cover",
+    "Finish": "Natural wood with silver-tone metal detailing",
+    "Box size": "L 30 × W 21.8 × H 10 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1600,
+    "box": [
+     0.027,
+     0.089,
+     0.931,
+     0.893
+    ],
+    "bg": "#ececec"
+   }
+  },
+  {
+   "id": "CAD-00047",
+   "ref": "47",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "17",
+   "name": "Turkish Coffee Ritual Set",
+   "line": "A wood-and-metal stand for brewing Turkish coffee at the table, with the coffee pot and two burners.",
+   "alt": "Turkish coffee set: walnut base with a black metal grid, and a brass coffee pot with a black handle",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Make coffee preparation part of the occasion. A contemporary wooden and metal brewing station with a Turkish coffee pot and two burners, presented in a gift box. Cups are not included."
+   ],
+   "price": 600,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 600
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden base with black metal grid, coffee pot, two burners",
+    "Finish": "Natural wood with black metal grid",
+    "Box size": "L 46.3 × W 15.8 × H 10.2 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1600,
+    "box": [
+     0.11,
+     0.042,
+     0.95,
+     0.986
+    ],
+    "bg": "#ebebeb"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ebebeb"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00048",
+   "ref": "48",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "18",
+   "name": "Majlis Tea Station – Sky Blue",
+   "line": "A sky blue tea station with drawer and electric heater.",
+   "alt": "Tea station in sky blue and walnut, with a drawer and a gilded branch",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A tea station in Sky Blue, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+   ],
+   "price": 960,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 960
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
+    "Finish": "Sky Blue",
+    "Box size": "L 55 × W 26 × H 50 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1200,
+    "h": 1200,
+    "box": [
+     0.0,
+     0.233,
+     0.963,
+     0.927
+    ],
+    "bg": "#ececec"
+   }
+  },
+  {
+   "id": "CAD-00049",
+   "ref": "49",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "19",
+   "name": "Majlis Tea Station – Navy",
+   "line": "A navy tea station with drawer and electric heater.",
+   "alt": "Tea station in navy and walnut, with a white teapot, a glass of tea and a gilded branch",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A tea station in Navy, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+   ],
+   "price": 960,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 960
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
+    "Finish": "Navy",
+    "Box size": "L 55 × W 26 × H 50 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1200,
+    "h": 1200,
+    "box": [
+     0.034,
+     0.193,
+     0.994,
+     0.969
+    ],
+    "bg": "#ebebeb"
+   }
+  },
+  {
+   "id": "CAD-00050",
+   "ref": "50",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "20",
+   "name": "Majlis Tea Station – Beige",
+   "line": "A beige tea station with drawer and electric heater.",
+   "alt": "Tea station in beige and walnut, with a gilded branch, in front of its patterned gift box",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A tea station in Beige, combining walnut wood and metal with a leather handle, gold-coloured branch detail, acrylic drawer accessible from both sides, and an electric heater. Created in collaboration with artist Zainab Al-Baghli."
+   ],
+   "price": 960,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 960
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
+    "Finish": "Beige",
+    "Box size": "L 55 × W 26 × H 50 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1200,
+    "h": 1200,
+    "box": [
+     0.092,
+     0.076,
+     0.853,
+     0.947
+    ],
+    "bg": "#ececec"
+   }
+  },
+  {
+   "id": "CAD-00055",
+   "ref": "55",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "22",
+   "name": "Bakhoor Set – Gold",
+   "line": "A wooden bakhoor burner with a gold-tone metal ring, a glass storage jar and tongs.",
+   "alt": "Wooden incense burner with a gold-tone ring, a glass jar and tongs beside its geometric gift box",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "The warmth of wood meets a gold-tone metal finish in this bakhoor set, with a glass jar and tongs in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
+    "Finish": "Gold",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1333,
+    "h": 889,
+    "box": [
+     0.122,
+     0.0,
+     0.875,
+     0.998
+    ],
+    "bg": "#ececec"
+   },
+   "gallery": [
+    {
+     "w": 1333,
+     "h": 889,
+     "bg": "#ececec"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00056",
+   "ref": "56",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "23",
+   "name": "Bakhoor Set – Copper",
+   "line": "A wooden bakhoor burner with a copper-tone metal ring, a glass storage jar and tongs.",
+   "alt": "Wooden incense burner with a copper-tone ring, a glass jar and tongs beside its geometric gift box",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A wooden burner with a copper-tone metal ring, paired with a glass storage jar and tongs in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
+    "Finish": "Copper",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1333,
+    "h": 889,
+    "box": [
+     0.125,
+     0.0,
+     0.83,
+     0.998
+    ],
+    "bg": "#ececec"
+   },
+   "gallery": [
+    {
+     "w": 1333,
+     "h": 889,
+     "bg": "#ececec"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00057",
+   "ref": "57",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "24",
+   "name": "Bakhoor Set – Smoke",
+   "line": "A wooden bakhoor burner with a smoke-grey metal ring, a glass storage jar and tongs.",
+   "alt": "Wooden incense burner with a smoke-grey ring, a glass jar and tongs beside its geometric gift box",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A wooden burner with a smoke-grey metal ring, paired with a glass storage jar and tongs in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
+    "Finish": "Smoke",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1333,
+    "h": 889,
+    "box": [
+     0.121,
+     0.0,
+     0.844,
+     0.994
+    ],
+    "bg": "#ececec"
+   },
+   "gallery": [
+    {
+     "w": 1333,
+     "h": 889,
+     "bg": "#ececec"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00060",
+   "ref": "60",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "25",
+   "name": "Pour-over Coffee Set",
+   "line": "A pour-over set with a V60 dripper, smoke-grey glass server, white kettle and two glasses.",
+   "alt": "Pour-over coffee set with a glass dripper and server, white kettle and two glasses beside its patterned gift box",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A gift for the slow pour, pairing a V60 dripper and smoke-grey glass server with a white kettle and two glasses."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "V60 dripper, smoke-grey glass server, white kettle, two glasses",
+    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.242,
+     0.102,
+     0.718,
+     1.0
+    ],
+    "bg": "#ececec"
+   },
+   "gallery": [
+    {
+     "w": 1333,
+     "h": 889,
+     "bg": "#ececec"
     }
    ]
   }
