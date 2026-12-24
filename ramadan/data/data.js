@@ -96,7 +96,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Celebrate the elegance of traditional Emirati hospitality with this premium Arabic coffee gift set, beautifully presented in a rich wooden box. The collection features a polished silver-tone dallah, three elegant Arabic coffee cups, a glass jar of coffee beans, and a coordinating candle, thoughtfully arranged within a fitted black interior. Combining traditional charm with contemporary presentation, this sophisticated set makes a memorable corporate gift that honours the UAE's cherished coffee traditions."
+    "The ritual of Arabic coffee, beautifully presented. A silver-tone dallah, three finjan cups, coffee beans and a coordinating candle, nestled in a rich wooden presentation box."
    ],
    "price": 1750,
    "min": 5,
@@ -460,7 +460,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "An elegant expression of Arabian hospitality and heritage, this premium gift collection is presented in a beautifully crafted chest with a warm tan finish and refined metallic detailing. The thoughtfully curated assortment features a traditional gold-tone mabkhara (incense burner), a selection of premium dates, aromatic oud wood pieces, honey, and tea. Nestled within a soft, fitted interior, this distinguished set brings together traditional scents and gourmet delights, making it a memorable gift for celebrations, executive appreciation, and prestigious corporate occasions."
+    "A collection of Arabian hospitality essentials, bringing together fragrant oud, a gold-tone mabkhara, dates, honey and tea in a beautifully appointed keepsake chest."
    ],
    "price": 2350,
    "min": 5,
@@ -974,16 +974,16 @@ window.CADO = {
    "theme": "coffee-tea",
    "chapter": null,
    "no": "18",
-   "name": "Turkish Coffee Stand",
+   "name": "Turkish Coffee Ritual Set",
    "line": "A wood-and-metal stand for brewing Turkish coffee at the table, with the coffee pot and two burners.",
-   "alt": "Turkish coffee stand: walnut base with a black metal grid, and a brass coffee pot with a black handle",
+   "alt": "Turkish coffee set: walnut base with a black metal grid, and a brass coffee pot with a black handle",
    "note": "",
    "category": "Coffee & Tea Gifts",
    "occasions": [
     "Ramadan"
    ],
    "description": [
-    "A wood-and-metal stand for brewing Turkish coffee at the table. Comes with the coffee pot and two burners, in a gift box. Cups are not included."
+    "Make coffee preparation part of the occasion. A contemporary wooden and metal brewing station with a Turkish coffee pot and two burners, presented in a gift box. Cups are not included."
    ],
    "price": 600,
    "min": 50,
