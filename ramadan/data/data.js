@@ -1704,6 +1704,244 @@ window.CADO = {
      "bg": "#ececec"
     }
    ]
+  },
+  {
+   "id": "CAD-00061",
+   "ref": "61",
+   "tier": "for-clients-and-partners",
+   "theme": "art-heritage",
+   "chapter": null,
+   "no": "26",
+   "name": "Equestrian Art Porcelain Tray",
+   "line": "A porcelain tray with equestrian artwork and a 24K gold edge.",
+   "alt": "Rectangular porcelain tray with a horse in full stride on a sunset of orange, pink and blue, with a gold edge",
+   "note": "",
+   "category": "Home Décor & Accessories",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A porcelain tray with a horse in full stride across a sunset of blue, pink and yellow, finished with a 24K gold edge. Made for display or for small everyday items. Hand wash only; not suitable for the microwave or dishwasher."
+   ],
+   "price": 900,
+   "min": 1,
+   "tiers": [
+    {
+     "min": 1,
+     "max": 70,
+     "price": 900
+    }
+   ],
+   "lead": [
+    {
+     "days": "5"
+    }
+   ],
+   "spec": {
+    "Contents": "Porcelain with a 24K gold edge",
+    "Finish": "Multicolour equestrian artwork in blue, purple, pink and warm yellow tones, with a gold edge",
+    "Size": "L 21 × W 15.7 × H 4 cm",
+    "Branding": "Branding on request, on the packaging only",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1019,
+    "h": 680,
+    "box": [
+     0.106,
+     0.053,
+     0.929,
+     1.0
+    ],
+    "bg": "#e4d2c4"
+   },
+   "gallery": [
+    {
+     "w": 562,
+     "h": 374,
+     "bg": "#b87f7e",
+     "detail": "the painted horse"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00062",
+   "ref": "62",
+   "tier": "for-key-relationships",
+   "theme": "art-heritage",
+   "chapter": null,
+   "no": "27",
+   "name": "Equestrian Art Plate Duo",
+   "line": "A large and a small porcelain art plate, each with a 24K gold edge.",
+   "alt": "Large and small round porcelain plates with painted horses and gold edges, side by side",
+   "note": "",
+   "category": "Home Décor & Accessories",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Two porcelain plates with coordinated horse artwork and 24K gold edges, one large and one small. Made for display or for the table. Hand wash only; not suitable for the microwave or dishwasher."
+   ],
+   "price": 1010,
+   "min": 1,
+   "tiers": [
+    {
+     "min": 1,
+     "max": 70,
+     "price": 1010
+    }
+   ],
+   "lead": [
+    {
+     "days": "5"
+    }
+   ],
+   "spec": {
+    "Contents": "One large and one small porcelain plate, each with a 24K gold edge",
+    "Finish": "Multicolour equestrian artwork in blue, purple, pink and warm yellow tones, white centre on the large plate and gold edges",
+    "Size": "Large plate Ø 26.7 cm; small plate Ø 20.5 cm",
+    "Branding": "Branding on request, on the packaging only",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.0,
+     0.083,
+     0.999,
+     0.906
+    ],
+    "bg": "#e5d3c5"
+   },
+   "gallery": [
+    {
+     "w": 1438,
+     "h": 959,
+     "bg": "#e5d3c5"
+    },
+    {
+     "w": 1049,
+     "h": 699,
+     "bg": "#e4d2c4"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00063",
+   "ref": "63",
+   "tier": "for-clients-and-partners",
+   "theme": "art-heritage",
+   "chapter": null,
+   "no": "28",
+   "name": "His & Hers Silk Keyring Duo – Horses",
+   "line": "A flat and a knotted silk keyring with horse artwork, in gold or silver.",
+   "alt": "Two silk keyrings with horse artwork and gold hardware, one flat and one knotted",
+   "note": "",
+   "category": "Bags & Travel Accessories",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Two silk keyrings with horse artwork, one flat and one knotted, made to be given as a pair. Choose gold or silver hardware: the gold pair is printed in blues and pinks, the silver pair in deep rose."
+   ],
+   "price": 340,
+   "min": 10,
+   "tiers": [
+    {
+     "min": 10,
+     "max": 50,
+     "price": 340
+    }
+   ],
+   "lead": [
+    {
+     "days": "7"
+    }
+   ],
+   "spec": {
+    "Contents": "One flat keyring and one knotted keyring in 100% silk twill, with metal hardware",
+    "Finish": "Gold or silver hardware, each with its own colours. The main photo shows gold",
+    "Size": "Flat keyring 5 × 16 cm; knotted keyring 3.5 × 15 cm",
+    "Branding": "Branding on request, on the packaging only",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1066,
+    "box": [
+     0.0,
+     0.0,
+     0.943,
+     0.935
+    ],
+    "bg": "#dad1c7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1066,
+     "bg": "#e3d8ca"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00064",
+   "ref": "64",
+   "tier": "for-clients-and-partners",
+   "theme": "art-heritage",
+   "chapter": null,
+   "no": "29",
+   "name": "His & Hers Silk Keyring Duo – Palm Garden",
+   "line": "A flat and a knotted silk keyring with a palm-inspired pattern, in gold or silver.",
+   "alt": "Two silk keyrings with a green and blue palm-inspired pattern and gold hardware, one flat and one knotted",
+   "note": "",
+   "category": "Bags & Travel Accessories",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Two silk keyrings with a palm-inspired pattern in soft greens and blues, one flat and one knotted, made to be given as a pair. Choose gold or silver hardware; each finish has its own part of the pattern."
+   ],
+   "price": 340,
+   "min": 10,
+   "tiers": [
+    {
+     "min": 10,
+     "max": 50,
+     "price": 340
+    }
+   ],
+   "lead": [
+    {
+     "days": "7"
+    }
+   ],
+   "spec": {
+    "Contents": "One flat keyring and one knotted keyring in 100% silk twill, with metal hardware",
+    "Finish": "Gold or silver hardware, each with its own pattern. The main photo shows gold",
+    "Size": "Flat keyring 5 × 16 cm; knotted keyring 3.5 × 15 cm",
+    "Branding": "Branding on request, on the packaging only",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1066,
+    "box": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "bg": "#e4d9cc"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1066,
+     "bg": "#e1d8cc"
+    }
+   ]
   }
  ]
 };
