@@ -133,7 +133,7 @@ window.CADO = {
      1.0,
      0.858
     ],
-    "bg": "#eff1f6",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -200,7 +200,7 @@ window.CADO = {
      1.0,
      0.858
     ],
-    "bg": "#ebecf1",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -267,7 +267,7 @@ window.CADO = {
      0.972,
      1.0
     ],
-    "bg": "#fdfdfd",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -334,7 +334,7 @@ window.CADO = {
      1.0,
      1.0
     ],
-    "bg": "#e9e8e9",
+    "bg": "#eae9e4",
     "fullFrame": true
    },
    "gallery": [
@@ -401,20 +401,20 @@ window.CADO = {
      1.0,
      1.0
     ],
-    "bg": "#efefee",
+    "bg": "#ebeae5",
     "fullFrame": true
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#e7dfcc",
+     "bg": "#e7decc",
      "detail": "the carved mabkhara in the cream box"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#c8bcab",
+     "bg": "#c7bcab",
      "detail": "the stuffed dates"
     }
    ]
@@ -468,7 +468,7 @@ window.CADO = {
      0.993,
      1.0
     ],
-    "bg": "#fdfdfd",
+    "bg": "#ebeae6",
     "fullFrame": true
    },
    "gallery": [
@@ -535,7 +535,7 @@ window.CADO = {
      1.0,
      1.0
     ],
-    "bg": "#eeedf1",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -602,7 +602,7 @@ window.CADO = {
      1.0,
      1.0
     ],
-    "bg": "#e4e4e2",
+    "bg": "#ebeae6",
     "fullFrame": true
    },
    "gallery": [
@@ -670,20 +670,20 @@ window.CADO = {
      0.847,
      0.931
     ],
-    "bg": "#f5f6f0",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#c1b296",
+     "bg": "#c0b196",
      "detail": "the inlay and the front clasp"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#e2e3de",
+     "bg": "#d8d5d0",
      "detail": "the geometric lid"
     }
    ]
@@ -737,20 +737,20 @@ window.CADO = {
      0.87,
      1.0
     ],
-    "bg": "#f6f6f8",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#dfa993",
+     "bg": "#dca993",
      "detail": "the gold-tone dallah and four finjan cups"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#c2a79b",
+     "bg": "#c1a493",
      "detail": "the three drawers of dates, dried fruit and nuts"
     }
    ]
@@ -804,7 +804,7 @@ window.CADO = {
      0.847,
      0.967
     ],
-    "bg": "#ede4df",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -865,7 +865,7 @@ window.CADO = {
      0.848,
      0.986
     ],
-    "bg": "#e7ded9",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
@@ -993,13 +993,13 @@ window.CADO = {
      0.883,
      0.957
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 888,
      "h": 592,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1052,23 +1052,23 @@ window.CADO = {
      0.796,
      0.965
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1126,
      "h": 750,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     },
     {
      "w": 1200,
      "h": 800,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     },
     {
      "w": 1407,
      "h": 938,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1121,18 +1121,18 @@ window.CADO = {
      0.913,
      0.941
     ],
-    "bg": "#ebebeb"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1240,
      "h": 827,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     },
     {
      "w": 1600,
      "h": 1066,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     },
     {
      "w": 1200,
@@ -1190,18 +1190,18 @@ window.CADO = {
      0.79,
      1.0
     ],
-    "bg": "#ebebeb"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1066,
-     "bg": "#eaeaea"
+     "bg": "#ecebe7"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#ebebeb"
+     "bg": "#ecebe7"
     },
     {
      "w": 1600,
@@ -1259,18 +1259,18 @@ window.CADO = {
      0.877,
      0.971
     ],
-    "bg": "#ececec"
+    "bg": "#ebeae5"
    },
    "gallery": [
     {
      "w": 1200,
      "h": 800,
-     "bg": "#eaeaea"
+     "bg": "#e7e6e1"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#ececec"
+     "bg": "#ebe9e5"
     },
     {
      "w": 900,
@@ -1328,13 +1328,13 @@ window.CADO = {
      0.835,
      0.97
     ],
-    "bg": "#ebebeb"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 774,
      "h": 516,
-     "bg": "#cfd0cc",
+     "bg": "#d0d0cb",
      "detail": "the navy tea station"
     }
    ]
@@ -1388,13 +1388,13 @@ window.CADO = {
      0.774,
      0.969
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 702,
      "h": 468,
-     "bg": "#dbd3d0",
+     "bg": "#ded5ce",
      "detail": "the beige tea station"
     }
    ]
@@ -1514,13 +1514,13 @@ window.CADO = {
      0.905,
      0.957
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 867,
      "h": 578,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1573,13 +1573,13 @@ window.CADO = {
      0.865,
      0.957
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 873,
      "h": 582,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1632,13 +1632,13 @@ window.CADO = {
      0.875,
      0.957
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 869,
      "h": 579,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1690,18 +1690,18 @@ window.CADO = {
      0.699,
      0.965
     ],
-    "bg": "#ececec"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1489,
      "h": 993,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     },
     {
      "w": 1596,
      "h": 1064,
-     "bg": "#ececec"
+     "bg": "#ecebe7"
     }
    ]
   },

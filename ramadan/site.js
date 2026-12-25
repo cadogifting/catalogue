@@ -102,7 +102,7 @@ const artworkBy = p => CFG.artworkBy && (p.lead || []).some(l => Math.max(...(St
 // Ramadan photos all come from the build in one shape (editorial.json "frame"), so the card, its hover
 // and the product page show the same picture in the same frame.
 const fullFramePhoto = p => RAMADAN && !!p.img;
-const PHOTO_VERSION = "20261225-plain";   // raise when a Ramadan photo changes
+const PHOTO_VERSION = "20261225-backgrounds";   // raise when a Ramadan photo changes
 const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${PHOTO_VERSION}` : ""}`;
 /* Ramadan cards and thumbnails load a lighter copy of the same photo (tools/light_photos.py). */
 const cardImg = (id, view = 1) => RAMADAN ? img(id, view).replace("images/", "images/card/").replace(".jpg", ".webp") : img(id, view);
@@ -308,10 +308,10 @@ function cardHTML(p, qty, wide, variants = []){
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${esc(group?.title || p.name)}</a></h3>
-      ${colourChoices(p, variants, true)}
       <p class="card-meta num">${RAMADAN
         ? `<b class="card-price">${price}${hasPrice(p) ? ' <span>per gift</span>' : ""}</b><span class="card-min">${minimumLabel(p)}</span>`
         : `<span class="card-min">Min. ${fmt(minOf(p))}</span><b class="card-price">${price}</b>`}</p>
+      ${colourChoices(p, variants, true)}
       ${est}
     </div>
   </article>`;
