@@ -1453,12 +1453,140 @@ window.CADO = {
    ]
   },
   {
+   "id": "CAD-00058",
+   "ref": "58",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "22",
+   "name": "Fragrance Ritual Set – Aura",
+   "line": "A boxed incense and fragrance set with a wooden burner, dark purple leather trim and an 80 ml home spray.",
+   "alt": "Wooden incense burner with dark purple leather on its patterned gift box, with a home spray, clear storage box, tongs, charcoal and gift card",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A gift for welcoming guests, with a wooden incense burner trimmed in dark purple leather, a clear storage box with a wooden lid and leather handle, an 80 ml home spray, tongs, charcoal and a gift card."
+   ],
+   "price": 545,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 545
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Mango wood, metal and leather (incense burner), wood lid and leather handle (storage box)",
+    "Finish": "Aura (dark purple)",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.159,
+     0.0,
+     0.876,
+     0.967
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#dbd9d5"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00059",
+   "ref": "59",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "23",
+   "name": "Fragrance Ritual Set – Camel Brown",
+   "line": "A boxed incense and fragrance set with a Camel Brown burner and an 80 ml home spray.",
+   "alt": "Wooden incense burner with camel brown leather on its patterned gift box, with a home spray, clear storage box, tongs, charcoal and gift card",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A gift for welcoming guests, with a Camel Brown incense burner, a clear storage box with a wooden lid and leather handle, an 80 ml home spray, tongs, charcoal and a gift card."
+   ],
+   "price": 545,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 545
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Mango wood, metal and leather (incense burner), wood lid and leather handle (storage box)",
+    "Finish": "Camel Brown",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.16,
+     0.0,
+     0.868,
+     0.991
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#dad8d3"
+    }
+   ]
+  },
+  {
    "id": "CAD-00060",
    "ref": "60",
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "22",
+   "no": "24",
    "name": "Pour-over Coffee Set",
    "line": "A pour-over set with a V60 dripper, smoke-grey glass server, white kettle and two glasses.",
    "alt": "Pour-over coffee set with a glass dripper and server, white kettle and two glasses beside its patterned gift box",
@@ -1521,7 +1649,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "23",
+   "no": "25",
    "name": "Equestrian Art Porcelain Tray",
    "line": "A porcelain tray with equestrian artwork and a 24K gold edge.",
    "alt": "Rectangular porcelain tray with a horse in full stride on a sunset of orange, pink and blue, with a gold edge",
@@ -1580,7 +1708,7 @@ window.CADO = {
    "tier": "for-key-relationships",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "24",
+   "no": "26",
    "name": "Equestrian Art Plate Duo",
    "line": "A large and a small porcelain art plate, each with a 24K gold edge.",
    "alt": "Large and small round porcelain plates with painted horses and gold edges, side by side",
@@ -1643,7 +1771,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "25",
+   "no": "27",
    "name": "His & Hers Silk Keyring Duo – Horses",
    "line": "A flat and a knotted silk keyring with horse artwork, in gold or silver.",
    "alt": "Two silk keyrings with horse artwork and gold hardware, one flat and one knotted",
@@ -1701,7 +1829,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "26",
+   "no": "28",
    "name": "His & Hers Silk Keyring Duo – Palm Garden",
    "line": "A flat and a knotted silk keyring with a palm-inspired pattern, in gold or silver.",
    "alt": "Two silk keyrings with a green and blue palm-inspired pattern and gold hardware, one flat and one knotted",
