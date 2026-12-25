@@ -221,14 +221,21 @@ const store = {
 };
 store.drop("cado.request.v1");   // request details an earlier version kept; no longer stored
 store.drop("cado.finder.v1");    // the finder now lives in the shop bar and is not stored
-const item = (q, logo = true, pack = false) => ({q, logo, pack});
-let sel = new Map((store.get(KEY, []) || []).filter(([id, q]) => byId(id) && q > 0).map(([id, q, f = "l"]) => [id, item(q, f.includes("l"), f.includes("p"))]));
+// Both options start unticked, so custom branding is the client's own choice (Yana, 25 December 2026).
+const item = (q, logo = false, pack = false) => ({q, logo, pack});
+let sel = new Map((store.get(KEY, []) || []).filter(([id, q]) => byId(id) && q > 0).map(([id, q, f = ""]) => [id, item(q, f.includes("l"), f.includes("p"))]));
 const flags = it => (it.logo ? "l" : "") + (it.pack ? "p" : "");
 function saveSel(){ store.set(KEY, [...sel].map(([id, it]) => [id, it.q, flags(it)])); updCount(); }
 function updCount(){
   const n = sel.size;
   $("#count").textContent = n;
   $(".bar-sel").setAttribute("aria-label", `Your selection, ${n} ${n === 1 ? "gift" : "gifts"}`);
+}
+// Selections saved before then had branding ticked for every gift without the client choosing it: untick them once.
+const BRANDING_KEY = KEY + ".branding-by-choice";
+if (!store.get(BRANDING_KEY, false)){
+  sel.forEach(it => { it.logo = false; });
+  saveSel(); store.set(BRANDING_KEY, true);
 }
 const shareCode = () => [...sel].map(([id, it]) => `${parseInt(id.slice(4), 10)}x${it.q}${flags(it)}`).join(".");
 const shareUrl = () => `${location.origin}${location.pathname}#/s/${shareCode()}`;
@@ -972,7 +979,7 @@ document.addEventListener("input", e => {
   if (e.target.closest("#request")) rememberRequest(e.target.closest("#request"));
 });
 document.addEventListener("submit", e => { if (e.target.id === "request"){ e.preventDefault(); sendRequest(e.target); } });
-window.addEventListener("storage", e => { if (e.key === KEY){ sel = new Map((store.get(KEY, []) || []).map(([id, q, f = "l"]) => [id, item(q, f.includes("l"), f.includes("p"))])); updCount(); } });
+window.addEventListener("storage", e => { if (e.key === KEY){ sel = new Map((store.get(KEY, []) || []).map(([id, q, f = ""]) => [id, item(q, f.includes("l"), f.includes("p"))])); updCount(); } });
 
 /* Layout follows the screen: rows are rebuilt when the screen crosses a breakpoint, photos refit always. */
 let lastMax = mode().max, resizeTimer;
