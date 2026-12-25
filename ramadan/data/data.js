@@ -34,7 +34,7 @@ window.CADO = {
   {
    "key": "for-every-desk",
    "title": "For every desk",
-   "line": "Dates & sweets for whole teams and iftar tables.",
+   "line": "Dates for whole teams and iftar tables.",
    "below": 300
   },
   {
@@ -688,134 +688,12 @@ window.CADO = {
    ]
   },
   {
-   "id": "CAD-00027",
-   "ref": "27",
-   "tier": "for-every-desk",
-   "theme": "dates-sweets",
-   "chapter": "courtesies",
-   "no": "10",
-   "name": "Nine Dates",
-   "line": "Nine filled and topped dates, each in its own cup.",
-   "alt": "White box of nine dates with gourmet fillings and toppings",
-   "note": "",
-   "category": "Gourmet Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "Nine assorted dates with fillings and toppings, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
-   ],
-   "price": 150,
-   "min": 25,
-   "tiers": [
-    {
-     "min": 25,
-     "max": null,
-     "price": 150
-    }
-   ],
-   "lead": [
-    {
-     "days": "10"
-    }
-   ],
-   "spec": {
-    "Contents": "Nine assorted dates with gourmet fillings and toppings, rigid presentation box with individual paper cups",
-    "Finish": "White presentation box with delicate gold-tone geometric detailing, assorted natural date and nut colours",
-    "Box size": "L 18 × W 18 × H 6 cm",
-    "Presentation": "White hinged presentation box with a gold-tone geometric band and nine individual paper cups",
-    "Branding": "Branding included: your logo and a personalised message card",
-    "Delivery": "Included within the UAE"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1067,
-    "box": [
-     0.251,
-     0.068,
-     0.847,
-     0.967
-    ],
-    "bg": "#ecebe7",
-    "fullFrame": true
-   },
-   "gallery": [
-    {
-     "w": 1600,
-     "h": 1067,
-     "bg": "#a79188",
-     "detail": "the assorted date fillings and toppings"
-    }
-   ]
-  },
-  {
-   "id": "CAD-00029",
-   "ref": "29",
-   "tier": "for-every-desk",
-   "theme": "dates-sweets",
-   "chapter": "courtesies",
-   "no": "11",
-   "name": "Nine Chocolates",
-   "line": "Nine chocolates in different finishes, each in its own cup.",
-   "alt": "White box of nine assorted chocolates",
-   "note": "",
-   "category": "Gourmet Gifts",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "Nine assorted chocolates with different toppings and finishes, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
-   ],
-   "price": 200,
-   "min": 25,
-   "tiers": [
-    {
-     "min": 25,
-     "max": null,
-     "price": 200
-    }
-   ],
-   "lead": [
-    {
-     "days": "10"
-    }
-   ],
-   "spec": {
-    "Contents": "Nine assorted chocolates with decorative toppings and finishes, rigid presentation box with individual paper cups",
-    "Finish": "White presentation box with gold-tone geometric detailing, assorted chocolate finishes",
-    "Box size": "L 18 × W 18 × H 6 cm",
-    "Presentation": "White hinged presentation box with a gold-tone geometric band and nine individual paper cups",
-    "Branding": "Branding included: your logo and a personalised message card",
-    "Delivery": "Included within the UAE"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1067,
-    "box": [
-     0.237,
-     0.067,
-     0.848,
-     0.986
-    ],
-    "bg": "#ecebe7",
-    "fullFrame": true
-   },
-   "gallery": [
-    {
-     "w": 1600,
-     "h": 1067,
-     "bg": "#b4a499",
-     "detail": "the assorted chocolate toppings and finishes"
-    }
-   ]
-  },
-  {
    "id": "CAD-00030",
    "ref": "30",
    "tier": "for-every-desk",
    "theme": "dates-sweets",
    "chapter": "courtesies",
-   "no": "12",
+   "no": "10",
    "name": "UAE Heritage Book Box",
    "line": "Twenty dates inside a book illustrated with the landmarks of the Emirates.",
    "alt": "Book-shaped burgundy and gold box with vintage UAE illustrations",
@@ -882,7 +760,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "13",
+   "no": "11",
    "name": "Bakhoor Set – Sand",
    "line": "Bakhoor burner, storage jar and tongs in Sand.",
    "alt": "Sand leather and walnut incense burner with its full patterned gift box, glass jar and tongs",
@@ -941,7 +819,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "14",
+   "no": "12",
    "name": "Wooden Mabkhara Set",
    "line": "Compact wooden incense burner with storage box and bakhoor tweezers.",
    "alt": "Black metal and wooden incense burner on its patterned gift box, with a small lidded box and tongs",
@@ -1010,7 +888,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "15",
+   "no": "13",
    "name": "Hanging Mabkhara",
    "line": "A hanging wood-and-metal incense burner for fragrancing clothing.",
    "alt": "Hanging incense burner, chain and hook alongside the full patterned gift box",
@@ -1079,7 +957,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "16",
+   "no": "14",
    "name": "Turkish Coffee Ritual Set",
    "line": "A wood-and-metal stand for brewing Turkish coffee at the table, with the coffee pot and two burners.",
    "alt": "Turkish coffee set: walnut base with a black metal grid, and a brass coffee pot with a black handle",
@@ -1148,7 +1026,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "17",
+   "no": "15",
    "name": "Majlis Tea Station – Sky Blue",
    "line": "A sky blue tea station with drawer and electric heater.",
    "alt": "Tea station in sky blue and walnut, with a drawer and a gilded branch",
@@ -1217,7 +1095,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "18",
+   "no": "16",
    "name": "Majlis Tea Station – Navy",
    "line": "A navy tea station with drawer and electric heater.",
    "alt": "Tea station in navy and walnut, with a white teapot, a glass of tea and a gilded branch",
@@ -1277,7 +1155,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "19",
+   "no": "17",
    "name": "Majlis Tea Station – Beige",
    "line": "A beige tea station with drawer and electric heater.",
    "alt": "Tea station in beige and walnut, with a gilded branch, in front of its patterned gift box",
@@ -1337,7 +1215,7 @@ window.CADO = {
    "tier": "for-key-relationships",
    "theme": null,
    "chapter": null,
-   "no": "20",
+   "no": "18",
    "name": "Stargazing Telescope Set – Hestia by Vaonis",
    "line": "Bring the Moon into focus with the Hestia telescope and your own compatible smartphone.",
    "alt": "White Vaonis Hestia telescope with a smartphone mounted, showing the Moon on its screen",
@@ -1403,7 +1281,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "21",
+   "no": "19",
    "name": "Bakhoor Set – Gold",
    "line": "A wooden bakhoor burner with a gold-tone metal ring, a glass storage jar and tongs.",
    "alt": "Wooden incense burner with a gold-tone ring, glass jar and tongs beside its geometric gift box",
@@ -1462,7 +1340,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "22",
+   "no": "20",
    "name": "Bakhoor Set – Copper",
    "line": "A wooden bakhoor burner with a copper-tone metal ring, a glass storage jar and tongs.",
    "alt": "Wooden incense burner with a copper-tone ring, glass jar and tongs beside its geometric gift box",
@@ -1521,7 +1399,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "oud-bakhoor",
    "chapter": null,
-   "no": "23",
+   "no": "21",
    "name": "Bakhoor Set – Smoke",
    "line": "A wooden bakhoor burner with a smoke-grey metal ring, a glass storage jar and tongs.",
    "alt": "Wooden incense burner with a smoke-grey ring, glass jar and tongs beside its geometric gift box",
@@ -1580,7 +1458,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "coffee-tea",
    "chapter": null,
-   "no": "24",
+   "no": "22",
    "name": "Pour-over Coffee Set",
    "line": "A pour-over set with a V60 dripper, smoke-grey glass server, white kettle and two glasses.",
    "alt": "Pour-over coffee set with a glass dripper and server, white kettle and two glasses beside its patterned gift box",
@@ -1643,7 +1521,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "25",
+   "no": "23",
    "name": "Equestrian Art Porcelain Tray",
    "line": "A porcelain tray with equestrian artwork and a 24K gold edge.",
    "alt": "Rectangular porcelain tray with a horse in full stride on a sunset of orange, pink and blue, with a gold edge",
@@ -1702,7 +1580,7 @@ window.CADO = {
    "tier": "for-key-relationships",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "26",
+   "no": "24",
    "name": "Equestrian Art Plate Duo",
    "line": "A large and a small porcelain art plate, each with a 24K gold edge.",
    "alt": "Large and small round porcelain plates with painted horses and gold edges, side by side",
@@ -1765,7 +1643,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "27",
+   "no": "25",
    "name": "His & Hers Silk Keyring Duo – Horses",
    "line": "A flat and a knotted silk keyring with horse artwork, in gold or silver.",
    "alt": "Two silk keyrings with horse artwork and gold hardware, one flat and one knotted",
@@ -1823,7 +1701,7 @@ window.CADO = {
    "tier": "for-clients-and-partners",
    "theme": "art-heritage",
    "chapter": null,
-   "no": "28",
+   "no": "26",
    "name": "His & Hers Silk Keyring Duo – Palm Garden",
    "line": "A flat and a knotted silk keyring with a palm-inspired pattern, in gold or silver.",
    "alt": "Two silk keyrings with a green and blue palm-inspired pattern and gold hardware, one flat and one knotted",
