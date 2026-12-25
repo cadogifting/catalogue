@@ -76,6 +76,10 @@ window.CADO = {
   {
    "key": "keepsake-boxes",
    "title": "Keepsake boxes"
+  },
+  {
+   "key": "art-heritage",
+   "title": "Art & heritage"
   }
  ],
  "chapters": [],
@@ -96,7 +100,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "The ritual of Arabic coffee, beautifully presented. A silver-tone dallah, three finjan cups, coffee beans and a coordinating candle, nestled in a rich wooden presentation box."
+    "A silver-tone dallah, three white finjan cups, a glass jar of coffee beans and a candle sit in a fitted black insert. The wood-grain box has gold-tone hinges and a front clasp."
    ],
    "price": 1750,
    "min": 5,
@@ -113,23 +117,33 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Wooden presentation box, silver-tone dallah, Arabic coffee cups, glass jar, candle",
+    "Contents": "Silver-tone dallah, three white finjan cups, glass jar of coffee beans and candle",
     "Finish": "Dark brown wooden box with silver-tone accessories and a black interior",
     "Box size": "L 42 × W 32 × H 14 cm",
+    "Presentation": "Wooden presentation box with a hinged lid, front clasp and fitted black insert",
     "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
     "w": 1600,
-    "h": 676,
+    "h": 889,
     "box": [
      0.0,
      0.0,
-     0.981,
+     1.0,
      1.0
     ],
-    "bg": "#f5f6f3"
-   }
+    "bg": "#f0f2f6",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 925,
+     "h": 720,
+     "bg": "#48332d",
+     "detail": "the silver-tone dallah in the wooden set"
+    }
+   ]
   },
   {
    "id": "CAD-00008",
@@ -139,7 +153,7 @@ window.CADO = {
    "chapter": "majlis",
    "no": "02",
    "name": "Leather Arabic Coffee Hospitality Set",
-   "line": "The same service in a brown leather case, with white cups and a fitted black interior.",
+   "line": "A silver-tone dallah, three cups, coffee beans and a candle in a brown leather-covered case.",
    "alt": "Brown leather case holding a silver-tone dallah, white cups and a jar of coffee beans",
    "note": "",
    "category": "Traditional & Cultural Gifts",
@@ -148,7 +162,7 @@ window.CADO = {
     "VIP Gifting"
    ],
    "description": [
-    "Celebrate the elegance of traditional Emirati hospitality with this premium Arabic coffee gift set, beautifully presented in a sophisticated brown leather box. The collection features a polished silver-tone dallah, three elegant Arabic coffee cups, a glass jar of coffee beans, and a coordinating candle, thoughtfully arranged within a fitted black interior. Combining traditional charm with a luxurious leather finish, this refined set makes a memorable corporate gift that honours the UAE's cherished coffee traditions."
+    "A silver-tone dallah, three white finjan cups, a glass jar of coffee beans and a candle sit in a brown leather-covered case with a fitted black interior."
    ],
    "price": 2000,
    "min": 5,
@@ -165,7 +179,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Leather-covered presentation box, silver-tone dallah, Arabic coffee cups, glass jar, candle",
+    "Contents": "Silver-tone dallah, three white finjan cups, glass jar of coffee beans and candle",
     "Finish": "Brown leather box with silver-tone accessories, white cups and black interior",
     "Box size": "L 38 × W 28 × H 13 cm",
     "Presentation": "Leather-covered presentation box with fitted black interior",
@@ -174,15 +188,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 676,
+    "h": 889,
     "box": [
      0.0,
      0.0,
-     0.991,
+     1.0,
      1.0
     ],
-    "bg": "#f0f1f3"
-   }
+    "bg": "#ecedf2",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 883,
+     "h": 714,
+     "bg": "#3b251f",
+     "detail": "the silver-tone dallah in the leather-covered set"
+    }
+   ]
   },
   {
    "id": "CAD-00009",
@@ -200,7 +223,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "An exquisite celebration of Emirati hospitality, this luxurious gift set is presented in an elegant mother-of-pearl finish box with refined gold accents. Thoughtfully arranged within a premium black interior, the collection features a glass jar of coffee beans, two beautifully decorated Arabic coffee cups, and a selection of dates and chocolates in a coordinating presentation box. Combining traditional Arabian charm with sophisticated craftsmanship, this distinctive set makes an exceptional corporate gift for special occasions and valued relationships."
+    "An iridescent mother-of-pearl finish and gold-tone corner fittings frame a black fitted interior. Inside are a jar of coffee beans, two decorated finjan cups and a small box of dates and chocolates."
    ],
    "price": 2800,
    "min": 5,
@@ -217,7 +240,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Mother-of-pearl finish presentation box, glass jar, decorated Arabic coffee cups, confectionery presentation box",
+    "Contents": "Glass jar of coffee beans, two decorated finjan cups, dates and chocolates",
     "Finish": "Iridescent pearl-white box with gold accents and black interior",
     "Box size": "L 36 × W 25 × H 10 cm",
     "Presentation": "Mother-of-pearl finish presentation box with fitted black interior",
@@ -226,15 +249,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 676,
+    "h": 889,
     "box": [
-     0.188,
-     0.0,
-     0.872,
-     0.997
+     0.171,
+     0.086,
+     0.899,
+     1.0
     ],
-    "bg": "#fbf8f3"
-   }
+    "bg": "#fdfdfd",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1087,
+     "h": 744,
+     "bg": "#58443c",
+     "detail": "the decorated finjan cups and confectionery"
+    }
+   ]
   },
   {
    "id": "CAD-00010",
@@ -244,7 +276,7 @@ window.CADO = {
    "chapter": "majlis",
    "no": "04",
    "name": "Khoos, Talli & Sadu Gift Box",
-   "line": "Coffee, cups and dates in a box woven with the three traditional crafts of the Emirates.",
+   "line": "Arabic coffee, cups and dates in a wooden box with woven bands inspired by Emirati crafts.",
    "alt": "Wooden box with woven palm and Sadu bands, holding a coffee jar, cups and a tray of dates",
    "note": "",
    "category": "Traditional & Cultural Gifts",
@@ -252,7 +284,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Experience the richness of Emirati heritage with this elegant hospitality gift set, inspired by the traditional crafts of Khoos, Talli, and Sadu. Presented in a beautifully crafted wooden box adorned with woven textures and colourful heritage-inspired detailing, the collection features a selection of premium dates, a jar of Arabic coffee, and traditional Arabic coffee cups. Thoughtfully arranged within a fitted black interior, this distinctive gift combines cultural heritage with refined presentation, making it an ideal choice for celebrations and meaningful corporate gifting."
+    "A wooden box with woven bands inspired by Khoos, Talli and Sadu holds a jar of Arabic coffee, finjan cups and a tray of dates in a fitted black interior."
    ],
    "price": 1050,
    "min": 5,
@@ -269,7 +301,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Wooden presentation box with woven decorative detailing, coffee jar, Arabic coffee cups, dates tray",
+    "Contents": "Jar of Arabic coffee, finjan cups and a tray of dates",
     "Finish": "Dark wood with natural beige weaving, red and black decorative bands, and bronze-brown accessories",
     "Box size": "L 32 × W 24 × H 12 cm",
     "Presentation": "Wooden presentation box with fitted black interior and heritage-inspired woven exterior detailing",
@@ -278,15 +310,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 851,
+    "h": 889,
     "box": [
-     0.177,
+     0.163,
      0.0,
      1.0,
      1.0
     ],
-    "bg": "#f8f8f3"
-   }
+    "bg": "#eeeeee",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1074,
+     "h": 732,
+     "bg": "#624533",
+     "detail": "the finjan cups and woven bands"
+    }
+   ]
   },
   {
    "id": "CAD-00011",
@@ -296,7 +337,7 @@ window.CADO = {
    "chapter": "oud",
    "no": "05",
    "name": "Velvety Heritage Gift Box",
-   "line": "A decorated mabkhara and stuffed dates, in a cream velvet box.",
+   "line": "A decorated mabkhara, oud wood chips and stuffed dates in a cream velvet-finish box.",
    "alt": "Cream velvet box holding a wooden mabkhara, a clear container and a tray of stuffed dates",
    "note": "",
    "category": "Gift Sets",
@@ -304,7 +345,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Discover the warmth of Emirati hospitality with this elegant heritage gift set, presented in a luxurious cream-coloured velvet-finish box. The collection features a beautifully decorated traditional mabkhara (incense burner), a selection of premium stuffed dates, and a transparent container of aromatic oud wood chips. Thoughtfully arranged within a soft, fitted interior, this refined gift brings together traditional fragrances and gourmet delights, making it a distinctive choice for celebrations, corporate gifting, and special occasions."
+    "A cream velvet-finish box holds a decorated mabkhara, a clear container of oud wood chips and a tray of stuffed dates in fitted compartments."
    ],
    "price": 750,
    "min": 10,
@@ -321,7 +362,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Velvet-finish presentation box, decorative mabkhara, transparent container, dates tray",
+    "Contents": "Decorated mabkhara (incense burner), oud wood chips in a clear container and stuffed dates",
     "Finish": "Cream velvet-style box with beige interior and natural wood-tone accessories",
     "Box size": "L 32 × W 24 × H 11 cm",
     "Presentation": "Cream velvet-finish presentation box with fitted compartments",
@@ -330,15 +371,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 851,
+    "h": 889,
     "box": [
      0.0,
-     0.005,
-     0.897,
+     0.007,
+     0.912,
      1.0
     ],
-    "bg": "#f5f5f3"
-   }
+    "bg": "#f0efef",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1069,
+     "h": 822,
+     "bg": "#d7c8b3",
+     "detail": "the carved mabkhara in the cream box"
+    }
+   ]
   },
   {
    "id": "CAD-00012",
@@ -356,7 +406,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Inspired by the artistry of Arabian heritage, this sophisticated gift set is presented in an elegant metallic-finish box adorned with intricate gold-toned decorative patterns. The collection features a selection of premium stuffed dates, a contemporary black and gold mabkhara (incense burner), and a transparent container of aromatic oud wood chips. Beautifully arranged within a natural wood-tone interior, this distinctive gift blends traditional hospitality with refined modern design, making it a memorable choice for celebrations, corporate gifting, and special occasions."
+    "An ornate metallic-finish box holds a black-and-gold mabkhara, a tray of stuffed dates and a clear container of oud wood chips. Gold-tone detailing continues across the lid and front of the box."
    ],
    "price": 750,
    "min": 10,
@@ -373,7 +423,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Metallic-finish presentation box, wooden dates tray, black and gold mabkhara, transparent container",
+    "Contents": "Black-and-gold mabkhara (incense burner), stuffed dates and oud wood chips in a clear container",
     "Finish": "Silver-white and gold decorative exterior, natural wood-tone interior, black and gold accessories",
     "Box size": "L 34 × W 25 × H 12 cm",
     "Presentation": "Decorative metallic-finish presentation box with Arabic-inspired gold detailing",
@@ -382,15 +432,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 851,
+    "h": 889,
     "box": [
-     0.223,
+     0.208,
      0.0,
-     0.962,
+     0.989,
      1.0
     ],
-    "bg": "#fbf8f3"
-   }
+    "bg": "#fdfefd",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 953,
+     "bg": "#997553",
+     "detail": "the black-and-gold mabkhara and oud chips"
+    }
+   ]
   },
   {
    "id": "CAD-00015",
@@ -400,7 +459,7 @@ window.CADO = {
    "chapter": "oud",
    "no": "07",
    "name": "Premium Oud & Incense Set",
-   "line": "Oud wood, a silver-tone khanjar and three crystal bottles, in a leather-style tray.",
+   "line": "Oud wood, a silver-tone ceremonial khanjar and three crystal-style bottles in a leather-style tray.",
    "alt": "Leather-style tray holding oud wood, a silver-tone khanjar and three crystal perfume bottles",
    "note": "",
    "category": "Fragrance & Incense",
@@ -408,7 +467,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "A sophisticated expression of Arabian heritage and fragrance traditions, this premium gift set brings together the beauty of aromatic oud wood and traditional craftsmanship. Presented in a refined brown leather-style tray with a soft, fitted interior, the collection features a generous arrangement of oud wood pieces, an intricately decorated silver-tone Khanjar (traditional ceremonial dagger), and three elegant crystal-style bottles. Combining rich textures, cultural symbolism, and understated luxury, this distinctive set makes an impressive corporate gift for executive appreciation and special occasions."
+    "A dark brown leather-style tray holds oud wood pieces, a silver-tone ceremonial khanjar and three crystal-style bottles in a soft fitted interior."
    ],
    "price": 1900,
    "min": 5,
@@ -425,7 +484,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Brown leather-style presentation tray, soft-lined interior, oud wood pieces, silver-tone Khanjar, three crystal-style bottles",
+    "Contents": "Oud wood pieces, silver-tone ceremonial khanjar and three crystal-style bottles",
     "Finish": "Dark brown leather-style exterior and matching interior, natural brown wood, silver-tone accessories",
     "Box size": "L 48 × W 32 × H 12 cm",
     "Presentation": "Rectangular brown leather-style presentation tray with fitted compartments and a decorative front handle",
@@ -434,15 +493,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 851,
+    "h": 889,
     "box": [
      0.0,
-     0.154,
+     0.155,
      1.0,
      1.0
     ],
-    "bg": "#efeff2"
-   }
+    "bg": "#eeeef1",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 707,
+     "bg": "#554037",
+     "detail": "the oud wood and three crystal-style bottles"
+    }
+   ]
   },
   {
    "id": "CAD-00016",
@@ -460,7 +528,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "A collection of Arabian hospitality essentials, bringing together fragrant oud, a gold-tone mabkhara, dates, honey and tea in a beautifully appointed keepsake chest."
+    "A tan keepsake chest with silver-tone clasps and a side handle holds a gold-tone mabkhara, oud wood, a box of dates, a jar of honey and a tea container in fitted compartments."
    ],
    "price": 2350,
    "min": 5,
@@ -477,7 +545,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Structured presentation chest with soft lining and metal fittings, gold-tone mabkhara, dates box, oud wood pieces, honey jar, tea container",
+    "Contents": "Gold-tone mabkhara (incense burner), oud wood, box of dates, jar of honey and tea container",
     "Finish": "Tan-brown chest with silver-tone hardware, beige interior and gold-tone accessories",
     "Box size": "L 42 × W 32 × H 14 cm",
     "Presentation": "Structured heritage-style chest with hinged lid, fitted compartments, metal corner detailing, front clasps and side handle",
@@ -486,15 +554,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 676,
+    "h": 889,
     "box": [
-     0.287,
+     0.278,
      0.0,
-     0.993,
+     1.0,
      1.0
     ],
-    "bg": "#e4e4e2"
-   }
+    "bg": "#e4e4e2",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 466,
+     "bg": "#907352",
+     "detail": "the dates, oud wood, honey and tea in their fitted compartments"
+    }
+   ]
   },
   {
    "id": "CAD-00023",
@@ -540,15 +617,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 840,
+    "h": 904,
     "box": [
      0.204,
-     0.144,
-     0.786,
-     1.0
+     0.13,
+     0.789,
+     0.932
     ],
-    "bg": "#f1f1ef"
-   }
+    "bg": "#f5f5f0",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1550,
+     "h": 1090,
+     "bg": "#ebebe9",
+     "detail": "the VIP Box's geometric inlay and clasp"
+    }
+   ]
   },
   {
    "id": "CAD-00024",
@@ -567,7 +653,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "A celebration of authentic Arabian hospitality, this luxurious multi-tier gift chest brings together traditional coffee rituals and an exquisite selection of gourmet delights. Beautifully presented in an elegant chest, the collection features a traditional gold-tone Arabic coffee dallah accompanied by four intricately decorated finjan cups. Three pull-out drawers reveal a carefully arranged assortment of premium dates, dried fruits, and mixed nuts, offering a rich variety of flavours. Combining cultural heritage with sophisticated presentation, this exceptional gift is an ideal choice for celebrations, VIP gifting, executive appreciation, and prestigious corporate occasions."
+    "A gold-tone dallah and four decorated finjan cups sit in the fitted top of a hinged chest. Three pull-out drawers with gold-tone knobs hold dates, dried fruit and mixed nuts."
    ],
    "price": 2650,
    "min": 5,
@@ -584,7 +670,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Structured presentation chest, gold-tone Arabic coffee dallah, four decorative finjan cups, fitted gourmet drawers",
+    "Contents": "Gold-tone dallah, four decorated finjan cups, dates, dried fruit and mixed nuts",
     "Finish": "Warm tan-brown exterior with blush-pink interior, gold-tone accessories, and patterned coffee cups",
     "Box size": "L 38 × W 28 × H 28 cm",
     "Presentation": "Premium hinged presentation chest with three pull-out drawers, decorative gold-tone knobs, and a fitted upper compartment",
@@ -593,15 +679,24 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 1201,
+    "h": 904,
     "box": [
+     0.217,
      0.0,
-     0.0,
-     0.782,
+     0.838,
      1.0
     ],
-    "bg": "#f4f5f7"
-   }
+    "bg": "#f5f6f7",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1147,
+     "h": 660,
+     "bg": "#dda28c",
+     "detail": "the gold-tone dallah and four finjan cups"
+    }
+   ]
   },
   {
    "id": "CAD-00027",
@@ -619,7 +714,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "A delightful expression of Arabian hospitality, this elegant gift box features a curated selection of nine premium dates, including an assortment of beautifully presented varieties with gourmet fillings and toppings. Individually arranged in a refined presentation box with customizable decorative detailing, each date offers a distinctive combination of flavour and texture. Perfect for celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines traditional hospitality with a sophisticated gifting experience."
+    "Nine assorted dates with fillings and toppings, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
    ],
    "price": 150,
    "min": 25,
@@ -639,21 +734,30 @@ window.CADO = {
     "Contents": "Nine assorted dates with gourmet fillings and toppings, rigid presentation box with individual paper cups",
     "Finish": "White presentation box with delicate gold-tone geometric detailing, assorted natural date and nut colours",
     "Box size": "L 18 × W 18 × H 6 cm",
-    "Presentation": "Rectangular hinged gift box with nine individual compartments, decorative geometric detailing, and branded interior lid",
+    "Presentation": "White hinged presentation box with a gold-tone geometric band and nine individual paper cups",
     "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
-    "w": 1518,
+    "w": 1520,
     "h": 1600,
     "box": [
-     0.122,
-     0.123,
-     0.99,
-     0.949
+     0.119,
+     0.12,
+     0.994,
+     0.952
     ],
-    "bg": "#ede6e0"
-   }
+    "bg": "#eee5e0",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1014,
+     "h": 768,
+     "bg": "#c0b1ac",
+     "detail": "the assorted date fillings and toppings"
+    }
+   ]
   },
   {
    "id": "CAD-00029",
@@ -671,7 +775,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Indulge in a delightful selection of nine premium chocolates, thoughtfully curated to offer a variety of flavours, textures, and elegant finishes. Beautifully arranged in individual compartments within a refined presentation box featuring customizable decorative detailing. Perfect for celebrations, corporate giveaways, employee appreciation, and special occasions, this charming collection combines gourmet indulgence with elegant presentation."
+    "Nine assorted chocolates with different toppings and finishes, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
    ],
    "price": 200,
    "min": 25,
@@ -691,21 +795,30 @@ window.CADO = {
     "Contents": "Nine assorted chocolates with decorative toppings and finishes, rigid presentation box with individual paper cups",
     "Finish": "White presentation box with gold-tone geometric detailing, assorted chocolate finishes",
     "Box size": "L 18 × W 18 × H 6 cm",
-    "Presentation": "Rectangular hinged gift box with nine individual compartments, decorative geometric detailing, and branded interior lid",
+    "Presentation": "White hinged presentation box with a gold-tone geometric band and nine individual paper cups",
     "Branding": "Branding included: your logo and a personalised message card",
     "Delivery": "Included within the UAE"
    },
    "img": {
-    "w": 1464,
+    "w": 1460,
     "h": 1600,
     "box": [
-     0.093,
-     0.14,
+     0.087,
+     0.137,
      1.0,
      0.988
     ],
-    "bg": "#e8dfdb"
-   }
+    "bg": "#e8ded9",
+    "fullFrame": true
+   },
+   "gallery": [
+    {
+     "w": 1044,
+     "h": 798,
+     "bg": "#c2b3ae",
+     "detail": "the assorted chocolate toppings and finishes"
+    }
+   ]
   },
   {
    "id": "CAD-00030",
@@ -723,7 +836,7 @@ window.CADO = {
     "Corporate Gifting"
    ],
    "description": [
-    "Discover the charm of Emirati heritage with this beautifully crafted book-shaped gift box, inspired by the UAE's rich cultural traditions and iconic landmarks. Featuring vintage-style illustrations and intricate decorative detailing, the elegant presentation opens to reveal a curated selection of 20 premium dates, including assorted varieties with gourmet fillings and toppings. Combining cultural storytelling with traditional Arabian hospitality, this distinctive keepsake makes a memorable gift for celebrations, corporate gifting, employee appreciation, and special occasions."
+    "A book-shaped presentation box with vintage-style illustrations of UAE landmarks opens to reveal twenty assorted dates in individual compartments."
    ],
    "price": 250,
    "min": 25,
@@ -740,7 +853,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Book-shaped rigid presentation box with heritage-inspired printed artwork, assorted premium dates",
+    "Contents": "Twenty assorted dates with fillings and toppings",
     "Finish": "Burgundy and antique-gold exterior with vintage-style UAE illustrations, cream-coloured interior",
     "Box size": "L 28 × W 22 × H 8 cm",
     "Presentation": "Book-style hinged presentation box with illustrated cover and interior panel, featuring 20 individual date compartments",
@@ -749,79 +862,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 799,
+    "h": 806,
     "box": [
      0.0,
      0.0,
      1.0,
      1.0
     ],
-    "bg": "#d1b59f"
-   }
-  },
-  {
-   "id": "CAD-00052",
-   "ref": "52",
-   "tier": "for-key-relationships",
-   "theme": null,
-   "chapter": null,
-   "no": "22",
-   "name": "Stargazing Telescope Set – Hestia by Vaonis",
-   "line": "Bring the Moon into focus with the Hestia telescope and your own compatible smartphone.",
-   "alt": "White Vaonis Hestia telescope with a smartphone mounted, showing the Moon on its screen",
-   "note": "",
-   "category": "Technology & Gadgets",
-   "occasions": [
-    "Ramadan"
-   ],
-   "description": [
-    "See the Moon in detail with a compact telescope that uses your own compatible smartphone. The free Gravity by Vaonis app helps you find the Moon and frame your shot. The Ultimate Pack comes with a tripod, a hard carry case, a solar filter and a sun shade."
-   ],
-   "price": 1490,
-   "min": 10,
-   "tiers": [
-    {
-     "min": 10,
-     "max": null,
-     "price": 1490
-    }
-   ],
-   "lead": [
-    {
-     "days": "9"
-    }
-   ],
-   "spec": {
-    "Contents": "Hestia telescope, tripod, hard carry case, solar filter and sun shade",
-    "Branding": "Branding on request",
-    "Delivery": "Quoted with your order"
-   },
-   "img": {
-    "w": 1600,
-    "h": 1067,
-    "box": [
-     0.283,
-     0.021,
-     0.745,
-     0.957
-    ],
-    "bg": "#ecebe7"
+    "bg": "#d4b8a3",
+    "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1600,
-     "h": 1067,
-     "bg": "#766145"
+     "w": 826,
+     "h": 1002,
+     "bg": "#ccab93",
+     "detail": "the closed book box and its illustrated cover"
     },
     {
-     "w": 1600,
-     "h": 1067,
-     "bg": "#ecebe7"
-    },
-    {
-     "w": 1600,
-     "h": 1067,
-     "bg": "#ecebe7"
+     "w": 1174,
+     "h": 1002,
+     "bg": "#cdac93",
+     "detail": "the open book box and twenty dates"
     }
    ]
   },
@@ -1265,6 +1327,72 @@ window.CADO = {
    }
   },
   {
+   "id": "CAD-00052",
+   "ref": "52",
+   "tier": "for-key-relationships",
+   "theme": null,
+   "chapter": null,
+   "no": "21",
+   "name": "Stargazing Telescope Set – Hestia by Vaonis",
+   "line": "Bring the Moon into focus with the Hestia telescope and your own compatible smartphone.",
+   "alt": "White Vaonis Hestia telescope with a smartphone mounted, showing the Moon on its screen",
+   "note": "",
+   "category": "Technology & Gadgets",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "See the Moon in detail with a compact telescope that uses your own compatible smartphone. The free Gravity by Vaonis app helps you find the Moon and frame your shot. The Ultimate Pack comes with a tripod, a hard carry case, a solar filter and a sun shade."
+   ],
+   "price": 1490,
+   "min": 10,
+   "tiers": [
+    {
+     "min": 10,
+     "max": null,
+     "price": 1490
+    }
+   ],
+   "lead": [
+    {
+     "days": "9"
+    }
+   ],
+   "spec": {
+    "Contents": "Hestia telescope, tripod, hard carry case, solar filter and sun shade",
+    "Branding": "Branding on request",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.283,
+     0.021,
+     0.745,
+     0.957
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#766145"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7"
+    }
+   ]
+  },
+  {
    "id": "CAD-00055",
    "ref": "55",
    "tier": "for-clients-and-partners",
@@ -1474,7 +1602,8 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "V60 dripper, smoke-grey glass server, white kettle, two glasses",
+    "Contents": "Glass (server and drinking glasses). Dripper and kettle materials to be confirmed",
+    "Finish": "Smoke-grey glassware with a matte white kettle",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"

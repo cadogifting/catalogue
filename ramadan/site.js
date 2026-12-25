@@ -95,11 +95,10 @@ const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
 const khatPhotoIds = new Set(["CAD-00038", "CAD-00045", "CAD-00046", "CAD-00047", "CAD-00048", "CAD-00049", "CAD-00050", "CAD-00055", "CAD-00056", "CAD-00057", "CAD-00060"]);
-const photoVersion = id => khatPhotoIds.has(id) ? "khat-full-frame" : id === "CAD-00052" ? "20261224-hestia" : "20261224";
+const fullFramePhoto = p => RAMADAN && (p.img?.fullFrame || khatPhotoIds.has(p.id));
+const photoVersion = id => byId(id)?.img?.fullFrame ? "20261224-full-frame" : khatPhotoIds.has(id) ? "khat-full-frame" : id === "CAD-00052" ? "20261224-hestia" : "20261224";
 const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${photoVersion(id)}` : ""}`;
 const campaign = `${DATA}campaign/`;
-const ramadanArtwork = {"CAD-00010":"woven.jpg", "CAD-00009":"pearl.jpg", "CAD-00008":"leather.jpg"};
-const ramadanCardArtwork = {"CAD-00009":"pearl", "CAD-00008":"leather"};
 const colourGroups = [
   {title:"Bakhoor Set", selected:"CAD-00038", colours:{
     "CAD-00037": ["Brick", "#B96A43"],
@@ -135,14 +134,11 @@ function shape(p){
   return {P, b, lo: clamp(lo, .5, P), hi: clamp(hi, P, 3.2)};
 }
 const prefer = (p, r) => { const s = shape(p); return clamp(r, s.lo, s.hi); };
-function photo(p, attrs = "", crop){
+function photo(p, attrs = ""){
   if (!p.img) return `<span class="no-photo">Photograph to follow</span>`;
-  if (crop === false) return `<img src="${img(p.id)}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
+  if (fullFramePhoto(p)) return `<img src="${img(p.id)}" width="${p.img.w}" height="${p.img.h}" style="object-fit:contain" ${attrs}>`;
   const s = shape(p);
-  return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${(crop || s.b).join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
-}
-function campaignPhoto(p, attrs = ""){
-  return `<img src="${esc(campaign + ramadanArtwork[p.id])}" data-fallback="${esc(img(p.id))}" ${attrs}>`;
+  return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${s.b.join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
 }
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
@@ -278,19 +274,16 @@ function cardHTML(p, qty, wide, variants = []){
   const q = Math.max(qty || 0, minOf(p)), u = unitFor(p, q);
   const est = qty && u ? `<p class="card-est num">${fmt(q)} × ${aed(u)} = <b>${aed(q * u)}</b></p>` : "";
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
-  const artwork = RAMADAN && ramadanCardArtwork[p.id];
   const group = colourGroup(p);
-  const fullFrame = RAMADAN && khatPhotoIds.has(p.id);
+  const fullFrame = fullFramePhoto(p);
   const alternate = RAMADAN && (group || fullFrame || p.id === "CAD-00052") && p.gallery?.[0];
   const attrs = 'alt="" loading="lazy"';
-  // The panoramic shot has a blank strip to the left of the chest.
-  const crop = RAMADAN && p.id === "CAD-00016" ? [.322, 0, .962, 1] : null;
-  const picture = artwork ? campaignPhoto(p, attrs) : photo(p, attrs, fullFrame ? false : crop);
+  const picture = photo(p, attrs);
   const background = fullFrame && p.img?.bg ? ` style="background-color:${esc(p.img.bg)}"` : "";
   const alternateBackground = fullFrame && alternate?.bg ? ` style="background-color:${esc(alternate.bg)}"` : "";
   const hoverPhoto = alternate ? `<span class="card-photo-alt"${alternateBackground}><img src="${img(p.id, 2)}" data-fallback="${img(p.id)}" width="${alternate.w}" height="${alternate.h}" ${attrs}></span>` : "";
   return `<article class="card${wide ? " wide" : ""}"${group ? ` data-colour-qty="${qty || 0}"` : ""}>
-    <a class="ph${artwork ? ` card-photo-${artwork}` : ""}${fullFrame ? " card-photo-original" : ""}${alternate ? " card-photo-lifestyle" : ""}"${background} href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
+    <a class="ph${fullFrame ? " card-photo-original" : ""}${alternate ? " card-photo-lifestyle" : ""}"${background} href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
     ${addDot(p, q)}
     <div class="card-body">
       <h3 class="card-name"><a href="#/p/${p.id}">${esc(group?.title || p.name)}</a></h3>
@@ -353,10 +346,11 @@ function ramadanOpening(c, cov, orderBy){
     return p && hasPrice(p) && leadText(p) ? [p] : [];
   });
   const hero = features[0] || cov;
+  const heroArtwork = hero.id === "CAD-00010" ? `${campaign}woven.jpg` : "";
   const year = c.year || orderBy?.text.match(/\b20\d{2}\b/)?.[0];
   const cards = features.map(p => `<article class="featured-gift">
     <a class="featured-photo" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">
-      <img src="${esc(ramadanArtwork[p.id] ? campaign + ramadanArtwork[p.id] : img(p.id))}" alt="" loading="lazy" data-fallback="${esc(img(p.id))}">
+      ${photo(p, 'alt="" loading="lazy"')}
     </a>
     <div class="featured-info">
       <h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
@@ -371,8 +365,8 @@ function ramadanOpening(c, cov, orderBy){
     </div>
   </article>`).join("");
   return `<section class="ramadan-hero" aria-labelledby="cover-h">
-    <a class="ramadan-hero-photo${ramadanArtwork[hero.id] ? " campaign-photo" : ""}" href="#/p/${hero.id}" aria-label="View ${esc(hero.name)}">
-      <img src="${esc(ramadanArtwork[hero.id] ? campaign + ramadanArtwork[hero.id] : img(hero.id))}" alt="${esc(hero.alt)}" fetchpriority="high" data-fallback="${esc(img(hero.id))}">
+    <a class="ramadan-hero-photo${heroArtwork ? " campaign-photo" : ""}" href="#/p/${hero.id}" aria-label="View ${esc(hero.name)}">
+      <img src="${esc(heroArtwork || img(hero.id))}" alt="${esc(hero.alt)}" fetchpriority="high" data-fallback="${esc(img(hero.id))}">
     </a>
     <div class="wrap ramadan-hero-in">
     <div class="ramadan-hero-copy">
@@ -523,16 +517,15 @@ function sheet(open){
    of the main photo; a photo of another shape sits on the sand colour. */
 function figPhotos(p){
   if (!p.gallery?.length){
-    if (RAMADAN && ramadanArtwork[p.id]) return campaignPhoto(p, `alt="${esc(p.alt)}"`);
     return `<img src="${img(p.id)}" alt="${esc(p.alt)}" width="${p.img.w}" height="${p.img.h}">`;
   }
   const all = [{src: img(p.id), w: p.img.w, h: p.img.h, bg: p.img.bg, alt: p.alt}]
-    .concat(p.gallery.map((g, k) => ({src: img(p.id, k + 2), w: g.w, h: g.h, bg: g.bg, alt: `${p.name}, photo ${k + 2}`})));
+    .concat(p.gallery.map((g, k) => ({src: img(p.id, k + 2), w: g.w, h: g.h, detail: g.detail, alt: g.detail ? `Detail of ${g.detail}` : `${p.name}, photo ${k + 2}`})));
   const n = all.length;
   return `<div class="gal" style="aspect-ratio:${(p.img.w / p.img.h).toFixed(4)}" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}, ${n} in all">
       ${all.map((g, k) => `<img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}"${k ? ' loading="lazy"' : ""}>`).join("")}
     </div>
-    <div class="gal-thumbs">${all.map((g, k) => `<button type="button" data-gal="${k}" aria-label="Show photo ${k + 1} of ${n}"${k ? "" : ' aria-current="true"'}><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>`;
+    <div class="gal-thumbs">${all.map((g, k) => `<button type="button" data-gal="${k}" aria-label="${g.detail ? `Show detail of ${esc(g.detail)}` : `Show photo ${k + 1} of ${n}`}"${k ? "" : ' aria-current="true"'}><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>`;
 }
 const galShow = k => { const g = $(".gal"); if (g) g.scrollTo({left: k * g.clientWidth, behavior: "smooth"}); };
 document.addEventListener("scroll", e => {
@@ -564,7 +557,7 @@ function renderProduct(p){
     <article class="pp">
       <figure class="pp-fig">
         ${p.img ? figPhotos(p) : photo(p)}
-        <figcaption>Images show the standard design, before any custom branding.</figcaption>
+        <figcaption>Images show the standard design, before any custom branding.${p.gallery?.some(g => g.detail) ? " Close-ups are details from the main photograph." : ""}</figcaption>
       </figure>
       <div class="pp-info">
         <p class="pp-no num">${no(p)}${th ? ` · ${esc(th.title)}` : ""}</p>
