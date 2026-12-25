@@ -1753,7 +1753,7 @@ window.CADO = {
      0.929,
      1.0
     ],
-    "bg": "#e4d2c4"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
@@ -1812,18 +1812,18 @@ window.CADO = {
      0.999,
      0.906
     ],
-    "bg": "#e5d3c5"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1438,
      "h": 959,
-     "bg": "#e5d3c5"
+     "bg": "#ecebe7"
     },
     {
      "w": 1049,
      "h": 699,
-     "bg": "#e4d2c4"
+     "bg": "#ecebe7"
     }
    ]
   },
