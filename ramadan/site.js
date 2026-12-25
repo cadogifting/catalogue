@@ -84,12 +84,14 @@ const span = t => t.max ? `${fmt(t.min)} to ${fmt(t.max)} pieces` : `${fmt(t.min
 const pcs = n => `${fmt(n)} ${n === 1 ? "piece" : "pieces"}`;
 // True when the sheet's Branding Options for the gift start with "Branding included".
 const brandingIncluded = p => /^branding included\b/i.test(p.spec?.Branding || "");
-const minimumLabel = p => hasBrandingMinimum(p)
-  ? `${fmt(minOf(p))} for custom branding`
-  : `Min. ${fmt(minOf(p))} ${minOf(p) === 1 ? "gift" : "gifts"}${brandingIncluded(p) ? " · Branding included" : ""}`;
-const minimumNotice = p => hasBrandingMinimum(p)
-  ? `Catalogue pricing applies from ${pcs(minOf(p))}.`
-  : `The minimum for this piece is ${pcs(minOf(p))}.`;
+const gifts = n => `${fmt(n)} ${n === 1 ? "gift" : "gifts"}`;
+// Every minimum has one structure, "Min. 50 gifts · For custom branding": the quantity, then what it means
+// for branding. print.html uses the same words.
+const brandingNote = p => hasBrandingMinimum(p) ? "For custom branding" : brandingIncluded(p) ? "Branding included"
+  : /^branding on request\b/i.test(p.spec?.Branding || "") ? "Branding on request" : "";
+const minimumLabel = p => [`Min. ${gifts(minOf(p))}`, brandingNote(p)].filter(Boolean).join(" · ");
+const minimumText = p => `${gifts(minOf(p))}${hasBrandingMinimum(p) ? " for custom branding" : ""}`;
+const minimumNotice = p => `The minimum is ${minimumText(p)}.`;
 /* Product number: shown on the product page, in the selection and in requests; never on cards. */
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
@@ -561,9 +563,7 @@ function renderProduct(p){
         <p class="lede">${esc(p.line)}</p>
         ${colourChoices(p, colours)}
         <div class="pp-price">${priceHTML(p, true)}</div>
-        <p class="pp-terms num">Per gift, in AED, excluding VAT. ${hasBrandingMinimum(p)
-          ? `${minimumLabel(p)}. ${minimumNotice(p)}`
-          : `Minimum ${pcs(minOf(p))}.${brandingIncluded(p) ? " Branding included." : ""}`}</p>
+        <p class="pp-terms num">Per gift, in AED, excluding VAT.<br>${minimumLabel(p)}</p>
         ${hasBrandingMinimum(p) ? '<p class="pp-terms"><a class="arrow" href="#/bespoke">Enquire about a smaller unbranded order</a></p>' : ""}
         ${p.note ? `<p class="pp-note">${esc(p.note)}</p>` : ""}
         <div class="qty-row">${stepHTML(p.id, it.q, minOf(p))}
@@ -661,7 +661,7 @@ function renderSelection(){
     return `<li class="line">
       <a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${photo(p, 'alt=""')}</a>
       <div><p class="line-name"><a href="#/p/${p.id}">${esc(p.name)}</a></p>
-        <p class="line-meta num">${no(p)} · ${u != null ? `${aed(u)} per gift` : "Price on request"}</p></div>
+        <p class="line-meta num">${no(p)} · ${u != null ? `${aed(u)} per gift` : "Price on request"}<br>${minimumLabel(p)}</p></div>
       <p class="line-total num">${u != null ? aed(u * it.q) : "On request"}</p>
       <div class="line-ctl">${stepHTML(p.id, it.q, minOf(p), true)}<button type="button" class="tbtn" data-rm="${p.id}">Remove</button></div>
       <div class="line-opts">${optsHTML(p.id, it)}</div>
@@ -739,9 +739,7 @@ function minimumsMet(){
   const low = [...sel].filter(([id, it]) => it.q < minOf(byId(id)));
   if (!low.length) return true;
   const p = byId(low[0][0]);
-  toast(hasBrandingMinimum(p)
-    ? `Catalogue pricing for ${esc(p.name)} applies from ${pcs(minOf(p))}.`
-    : `Please raise ${esc(p.name)} to its minimum of ${fmt(minOf(p))}.`);
+  toast(`Please raise ${esc(p.name)} to its minimum of ${minimumText(p)}.`);
   $(`[data-qty-for="${p.id}"]`)?.focus();
   return false;
 }
@@ -849,7 +847,7 @@ function buildPrintSummary(){
   // Printing with the browser's own command (Ctrl+P) cannot be stopped, so a piece below its
   // minimum is marked on the summary itself.
   const rows = [...sel].map(([id, it]) => { const p = byId(id), u = unitFor(p, it.q), low = it.q < minOf(p);
-    return `<tr><td><img src="${img(p.id)}" alt=""></td><td>${no(p)}</td><td>${esc(p.name)}<div class="o">${cap(optText(it))}</div>${low ? `<div class="o warn">Below the minimum of ${fmt(minOf(p))}</div>` : ""}</td><td class="r">${fmt(it.q)}</td><td class="r">${u != null ? aed(u) : "On request"}</td><td class="r">${u != null ? aed(u * it.q) : ""}</td></tr>`; }).join("");
+    return `<tr><td><img src="${img(p.id)}" alt=""></td><td>${no(p)}</td><td>${esc(p.name)}<div class="o">${cap(optText(it))}</div>${low ? `<div class="o warn">Below the minimum of ${minimumText(p)}</div>` : ""}</td><td class="r">${fmt(it.q)}</td><td class="r">${u != null ? aed(u) : "On request"}</td><td class="r">${u != null ? aed(u * it.q) : ""}</td></tr>`; }).join("");
   $("#print-summary").innerHTML = `
     <div class="ps-head"><div><img src="assets/wordmark-coal.svg" alt="CADO"><h1>Selection summary</h1></div>
       <p>Reference ${reqRef}${f.company ? "<br>" + esc(f.company) : ""}${f.name ? "<br>" + esc(f.name) : ""}</p></div>
