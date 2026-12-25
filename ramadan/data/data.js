@@ -1602,7 +1602,7 @@ window.CADO = {
     }
    ],
    "spec": {
-    "Contents": "Glass (server and drinking glasses). Dripper and kettle materials to be confirmed",
+    "Contents": "V60 dripper, smoke-grey glass server, white kettle and two glasses",
     "Finish": "Smoke-grey glassware with a matte white kettle",
     "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
