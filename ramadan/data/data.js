@@ -926,20 +926,20 @@ window.CADO = {
      1.0,
      1.0
     ],
-    "bg": "#d0ae90",
+    "bg": "#ecebe7",
     "fullFrame": true
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#c9a489",
+     "bg": "#e0d4c5",
      "detail": "the open book box and its twenty dates"
     },
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#c69e81",
+     "bg": "#e0c39b",
      "detail": "the illustrated cover"
     }
    ]
@@ -1870,18 +1870,18 @@ window.CADO = {
     "w": 1600,
     "h": 1066,
     "box": [
-     0.0,
-     0.0,
-     0.943,
-     0.935
+     0.026,
+     0.099,
+     0.981,
+     0.906
     ],
-    "bg": "#dad1c7"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1066,
-     "bg": "#e3d8ca"
+     "bg": "#ecebe7"
     }
    ]
   },
@@ -1928,18 +1928,18 @@ window.CADO = {
     "w": 1600,
     "h": 1066,
     "box": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
+     0.026,
+     0.137,
+     0.994,
+     0.868
     ],
-    "bg": "#e4d9cc"
+    "bg": "#ecebe7"
    },
    "gallery": [
     {
      "w": 1600,
      "h": 1066,
-     "bg": "#e1d8cc"
+     "bg": "#ecebe7"
     }
    ]
   }
