@@ -94,6 +94,9 @@ const minimumNotice = p => hasBrandingMinimum(p)
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
+// The slower gifts also say when their artwork must be approved (artworkBy in config.js).
+const artworkBy = p => CFG.artworkBy && (p.lead || []).some(l => Math.max(...(String(l.days).match(/\d+/g) || [0]).map(Number)) >= CFG.artworkBy.leadDays)
+  ? `Artwork approved by ${CFG.artworkBy.date}` : "";
 // Ramadan photos all come from the build in one shape (editorial.json "frame"), so the card, its hover
 // and the product page show the same picture in the same frame.
 const fullFramePhoto = p => RAMADAN && !!p.img;
@@ -389,7 +392,8 @@ let browse = {q: "", people: "", tier: "", occ: "", theme: "", sort: ""};
 function renderHome(c){
   const cov = byId(c.cover.opening) || byId(c.cover.image) || c.products[0];
   const prices = c.products.filter(hasPrice), lo = Math.min(...prices.map(p => p.price)), hi = Math.max(...prices.map(topPrice));
-  const occs = [...new Set(c.products.flatMap(p => p.occasions || []))];
+  // An occasion that every gift shares narrows nothing, so it is not offered; with none left there is no Occasion menu.
+  const occs = [...new Set(c.products.flatMap(p => p.occasions || []))].filter(o => !c.products.every(p => (p.occasions || []).includes(o)));
   const delivIncl = c.products.some(p => /included/i.test(p.spec?.Delivery || ""));
   const orderBy = (c.terms || []).find(t => /order by|orders close|deadline/i.test(t.title + " " + t.text));
   /* The gallery looks: the words on the left, and on the right the gift itself standing on the page
@@ -427,8 +431,8 @@ function renderHome(c){
         <div class="sheet-head"><b>Filters</b><button type="button" class="tbtn" data-sheet-close>Done</button></div>
         <label class="field people"><span>Number of people</span><input class="input num" name="people" type="number" inputmode="numeric" min="1" placeholder="Number of people" value="${esc(browse.people)}"></label>
         ${select("tier", "Budget per gift", [["", "Any budget"]].concat(c.tiers.map(t => [t.key, tierRange(c, t)])), browse.tier)}
-        ${select("occ", "Occasion", [["", "All occasions"]].concat(occs.map(o => [o, occLabel(o)])), browse.occ)}
-        ${select("theme", "Theme", [["", "All themes"]].concat(c.themes.map(t => [t.key, t.title])), browse.theme)}
+        ${occs.length ? select("occ", "Occasion", [["", "All occasions"]].concat(occs.map(o => [o, occLabel(o)])), browse.occ) : ""}
+        ${select("theme", "Theme", [["", "All themes"]].concat(c.themes.filter(t => c.products.some(p => p.theme === t.key)).map(t => [t.key, t.title])), browse.theme)}
         ${select("sort", "Order", [["", "By budget"], ["asc", "Price, low to high"], ["desc", "Price, high to low"]], browse.sort)}
         <button type="button" class="btn wide sheet-show" data-sheet-close>Show gifts</button>
       </div>
@@ -541,7 +545,7 @@ function renderProduct(p){
   const lead = leadText(p);
   const rows = [["Contents", spec.Contents], ["Box size", spec["Box size"]], ["Size", spec.Size],
     ["Finish", spec.Finish], ["Presentation", spec.Presentation], ["Branding", spec.Branding || "Custom branding available"],
-    ["Lead time", lead && {text: lead, small: "Counted from when you confirm your order and artwork."}], ["Delivery", spec.Delivery]].filter(([, v]) => v);
+    ["Lead time", lead && {text: [lead, artworkBy(p)].filter(Boolean).join("\n"), small: "Counted from when you confirm your order and artwork."}], ["Delivery", spec.Delivery]].filter(([, v]) => v);
   const dd = v => typeof v === "object" ? `${esc(v.text).replace(/\n/g, "<br>")}<small>${esc(v.small)}</small>` : esc(v).replace(/\n/g, "<br>");
   const also = groups.filter(card => card.product.tier === p.tier && card.product !== p && !card.variants.includes(p)).slice(0, mode().max);
   app.innerHTML = `<div class="wrap">
@@ -1049,11 +1053,32 @@ function route(){
   if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   requestAnimationFrame(() => fitAll());
 }
-window.addEventListener("hashchange", route);
+/* Back and Forward return to the place on the page the visitor left. Each step in the browser's history
+   gets a number, kept in history.state, and its scroll position is remembered for the visit. A link
+   opens a new step without a number, so it starts where route() puts it. */
+const PLACES = "cado-places-" + COLLECTIONS[0].key;
+let places = {}, step = null;
+try { places = JSON.parse(sessionStorage.getItem(PLACES)) || {}; } catch (e) { /* private browsing: remembered until the page closes */ }
+const savePlace = () => {
+  if (step == null) return;
+  places[step] = window.scrollY;
+  try { sessionStorage.setItem(PLACES, JSON.stringify(places)); } catch (e) { /* as above */ }
+};
+function arrive(){
+  const known = history.state?.step, y = known != null ? places[known] : null;
+  step = known ?? Object.keys(places).reduce((a, k) => Math.max(a, +k), 0) + 1;
+  if (known == null) history.replaceState({step}, "");
+  route();
+  if (y != null){ window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); }
+  savePlace();
+}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("hashchange", () => { savePlace(); arrive(); });
+window.addEventListener("pagehide", savePlace);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sheet-open")) sheet(false); });
 $("#preview-tag").hidden = !CFG.preview;
 $("#foot-mail").href = `mailto:${EMAIL}`; $("#foot-mail").textContent = EMAIL;
 if (CFG.pdf){ const a = $("#foot-pdf"); a.href = CFG.pdf; a.hidden = false; }
 updCount();
-route();
+arrive();
 })();

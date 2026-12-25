@@ -9,7 +9,7 @@
     // Requests are addressed here, and only here.
     email: "info@cadogifting.com",
 
-    // Google Apps Script web app URL that writes to the "CADO Requests" sheet on CADO's Workspace.
+    // Google Apps Script web app URL that writes to the "Catalogue requests" tab of the sales pipeline file.
     // Authorised by Yana on 22 December 2026 (yana@cadogifting.com, Execute as me, access Anyone).
     // Requests are posted here first; if it fails, "Send request" opens an email to the address above.
     requestEndpoint: "https://script.google.com/macros/s/AKfycbzalwdkoq_X6yFZ6iITI8OdW1QbtarRVCS12eAbmqbrAbbqIiR4NP2eBXrrVAT6WAZ9vQ/exec",
@@ -34,6 +34,11 @@
       "CAD-00055": 50, "CAD-00056": 50, "CAD-00057": 50,
       "CAD-00058": 50, "CAD-00059": 50, "CAD-00060": 50
     },
+
+    // Ramadan gifts that take this many working days or more also show when their artwork must be approved,
+    // on the product page and in the PDF (Yana, 25 December 2026). Move the date with "Order by" in the
+    // sheet's Catalogue Settings: 21 working days from 5 January 2027 is 3 February.
+    artworkBy: collection !== "ramadan" ? null : {leadDays: 21, date: "5 January 2027"},
 
     // "How we work", shown before the closing section of the page and as the PDF's last page but one.
     // Wording from Yana, 24 December 2026. Name no client here.

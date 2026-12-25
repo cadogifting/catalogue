@@ -97,7 +97,7 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A silver-tone dallah, three white finjan cups, a glass jar of coffee beans and a candle sit in a fitted black insert. The wood-grain box has gold-tone hinges and a front clasp."
@@ -164,8 +164,7 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "Corporate Gifting",
-    "VIP Gifting"
+    "Ramadan"
    ],
    "description": [
     "A silver-tone dallah, three white finjan cups, a glass jar of coffee beans and a candle sit in a brown leather-covered case with a fitted black interior."
@@ -232,7 +231,7 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "An iridescent mother-of-pearl finish and gold-tone corner fittings frame a black fitted interior. Inside are a jar of coffee beans, two decorated finjan cups and a small box of dates and chocolates."
@@ -299,7 +298,7 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A wooden box with woven bands inspired by Khoos, Talli and Sadu holds a jar of Arabic coffee, finjan cups and a tray of dates in a fitted black interior."
@@ -366,7 +365,7 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A cream velvet-finish box holds a decorated mabkhara, a clear container of oud wood chips and a tray of stuffed dates in fitted compartments."
@@ -433,7 +432,7 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "An ornate metallic-finish box holds a black-and-gold mabkhara, a tray of stuffed dates and a clear container of oud wood chips. Gold-tone detailing continues across the lid and front of the box."
@@ -500,7 +499,7 @@ window.CADO = {
    "note": "",
    "category": "Fragrance & Incense",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A dark brown leather-style tray holds oud wood pieces, a silver-tone ceremonial khanjar and three crystal-style bottles in a soft fitted interior."
@@ -567,7 +566,7 @@ window.CADO = {
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A tan keepsake chest with silver-tone clasps and a side handle holds a gold-tone mabkhara, oud wood, a box of dates, a jar of honey and a tea container in fitted compartments."
@@ -629,13 +628,12 @@ window.CADO = {
    "chapter": "heirlooms",
    "no": "09",
    "name": "VIP Box",
-   "line": "A keepsake box in gold, ivory and black geometry. Filled to your brief.",
+   "line": "A keepsake box in gold, ivory and black geometry. The price is for the box; fillings are quoted separately.",
    "alt": "Ornate dark box covered in gold and ivory geometric inlay, with a metal clasp",
    "note": "",
    "category": "Gift Sets",
    "occasions": [
-    "VIP Gifting",
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "An exquisite expression of traditional Arabian artistry, this luxurious VIP keepsake box showcases intricate geometric patterns in elegant gold and ivory tones, beautifully framed by a contrasting dark finish. Its richly decorated lid and sides reflect the beauty of heritage-inspired craftsmanship, while a refined metal clasp completes the distinguished design. Combining timeless elegance with exceptional visual detail, this statement piece makes a prestigious gift for VIP recipients, executive recognition, and distinguished corporate celebrations.",
@@ -703,8 +701,7 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "VIP Gifting",
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A gold-tone dallah and four decorated finjan cups sit in the fitted top of a hinged chest. Three pull-out drawers with gold-tone knobs hold dates, dried fruit and mixed nuts."
@@ -771,7 +768,7 @@ window.CADO = {
    "note": "",
    "category": "Gourmet Gifts",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "Nine assorted dates with fillings and toppings, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
@@ -832,7 +829,7 @@ window.CADO = {
    "note": "",
    "category": "Gourmet Gifts",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "Nine assorted chocolates with different toppings and finishes, each in its own paper cup. The white hinged box has a gold-tone geometric band inside the lid."
@@ -893,7 +890,7 @@ window.CADO = {
    "note": "",
    "category": "Traditional & Cultural Gifts",
    "occasions": [
-    "Corporate Gifting"
+    "Ramadan"
    ],
    "description": [
     "A book-shaped presentation box with vintage-style illustrations of UAE landmarks opens to reveal twenty assorted dates in individual compartments."
@@ -983,7 +980,7 @@ window.CADO = {
     "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
     "Finish": "Sand",
     "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1042,7 +1039,7 @@ window.CADO = {
     "Contents": "Natural wood, metal",
     "Finish": "Natural wood with black and matte gold accents",
     "Box size": "L 18.2 × W 33.5 × H 12.6 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
     "Delivery": "Quoted with your order"
    },
@@ -1111,7 +1108,7 @@ window.CADO = {
     "Contents": "Natural wood, metal burner, chain and protective cover",
     "Finish": "Natural wood with silver-tone metal detailing",
     "Box size": "L 30 × W 21.8 × H 10 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert; Laser engraving on the incense burner",
     "Delivery": "Quoted with your order"
    },
@@ -1180,7 +1177,7 @@ window.CADO = {
     "Contents": "Wooden base with black metal grid, coffee pot, two burners",
     "Finish": "Natural wood with black metal grid",
     "Box size": "L 46.3 × W 15.8 × H 10.2 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1249,7 +1246,7 @@ window.CADO = {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
     "Finish": "Sky Blue",
     "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1318,7 +1315,7 @@ window.CADO = {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
     "Finish": "Navy",
     "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1378,7 +1375,7 @@ window.CADO = {
     "Contents": "Walnut wood, metal, acrylic drawer, leather handle",
     "Finish": "Beige",
     "Box size": "L 55 × W 26 × H 50 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert Custom ribbon / colour",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert; custom ribbon / colour",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1504,7 +1501,7 @@ window.CADO = {
     "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
     "Finish": "Gold",
     "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1563,7 +1560,7 @@ window.CADO = {
     "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
     "Finish": "Copper",
     "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1622,7 +1619,7 @@ window.CADO = {
     "Contents": "Wooden burner with metal bowl and ring, glass jar, tongs",
     "Finish": "Smoke",
     "Box size": "L 28 × W 18 × H 14 cm",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
@@ -1680,7 +1677,7 @@ window.CADO = {
    "spec": {
     "Contents": "V60 dripper, smoke-grey glass server, white kettle and two glasses",
     "Finish": "Smoke-grey glassware with a matte white kettle",
-    "Presentation": "Presentation gift box Custom sleeve or outer packaging Branded greeting card / insert",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
     "Branding": "Gift-box logo printing; Branded greeting card / insert",
     "Delivery": "Quoted with your order"
    },
