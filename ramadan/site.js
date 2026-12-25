@@ -99,6 +99,8 @@ const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.m
 const fullFramePhoto = p => RAMADAN && !!p.img;
 const PHOTO_VERSION = "20261225-plain";   // raise when a Ramadan photo changes
 const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${PHOTO_VERSION}` : ""}`;
+/* Ramadan cards and thumbnails load a lighter copy of the same photo (tools/light_photos.py). */
+const cardImg = (id, view = 1) => RAMADAN ? img(id, view).replace("images/", "images/card/").replace(".jpg", ".webp") : img(id, view);
 const campaign = `${DATA}campaign/`;
 const colourGroups = [
   {title:"Bakhoor Set", selected:"CAD-00038", colours:{
@@ -142,9 +144,10 @@ function shape(p){
 const prefer = (p, r) => { const s = shape(p); return clamp(r, s.lo, s.hi); };
 function photo(p, attrs = ""){
   if (!p.img) return `<span class="no-photo">Photograph to follow</span>`;
-  if (fullFramePhoto(p)) return `<img src="${img(p.id)}" width="${p.img.w}" height="${p.img.h}" style="object-fit:contain" ${attrs}>`;
+  if (RAMADAN) attrs += ` data-fallback="${img(p.id)}"`;
+  if (fullFramePhoto(p)) return `<img src="${cardImg(p.id)}" width="${p.img.w}" height="${p.img.h}" style="object-fit:contain" ${attrs}>`;
   const s = shape(p);
-  return `<img src="${img(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${s.b.join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
+  return `<img src="${cardImg(p.id)}" data-p="${s.P.toFixed(4)}" data-box="${s.b.join(",")}" data-bg="${p.img.bg || ""}" width="${p.img.w}" height="${p.img.h}" ${attrs}>`;
 }
 /* Crop a photo to its frame: keep the box round the piece whole, and centre it where possible. */
 function fit(im){
@@ -287,7 +290,7 @@ function cardHTML(p, qty, wide, variants = []){
   const picture = photo(p, attrs);
   const background = fullFrame && p.img?.bg ? ` style="background-color:${esc(p.img.bg)}"` : "";
   const alternateBackground = fullFrame && alternate?.bg ? ` style="background-color:${esc(alternate.bg)}"` : "";
-  const hoverPhoto = alternate ? `<span class="card-photo-alt"${alternateBackground}><img src="${img(p.id, 2)}" data-fallback="${img(p.id)}" width="${alternate.w}" height="${alternate.h}" ${attrs}></span>` : "";
+  const hoverPhoto = alternate ? `<span class="card-photo-alt"${alternateBackground}><img src="${cardImg(p.id, 2)}" data-fallback="${img(p.id, 2)}" width="${alternate.w}" height="${alternate.h}" fetchpriority="low" ${attrs}></span>` : "";
   return `<article class="card${wide ? " wide" : ""}"${group ? ` data-colour-qty="${qty || 0}"` : ""}>
     <a class="ph${fullFrame ? " card-photo-original" : ""}${alternate ? " card-photo-lifestyle" : ""}"${background} href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${picture}${hoverPhoto}</a>
     ${addDot(p, q)}
@@ -350,7 +353,7 @@ function ramadanOpening(c, cov, orderBy){
   const year = c.year || orderBy?.text.match(/\b20\d{2}\b/)?.[0];
   return `<section class="ramadan-hero" aria-labelledby="cover-h">
     <div class="ramadan-hero-photo campaign-photo">
-      <img src="${campaign}woven.jpg" alt="" fetchpriority="high" data-fallback="${esc(img(cov.id))}">
+      <img src="${campaign}woven-2000.webp" srcset="${[1200, 2000, 2800].map(w => `${campaign}woven-${w}.webp ${w}w`).join(", ")}" sizes="(max-width:700px) 140vw, 105vw" alt="" fetchpriority="high" data-fallback="${esc(img(cov.id))}">
     </div>
     <div class="wrap ramadan-hero-in">
     <div class="ramadan-hero-copy">
@@ -500,7 +503,7 @@ function figPhotos(p){
   return `<div class="gal" style="aspect-ratio:${(p.img.w / p.img.h).toFixed(4)}" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}, ${n} in all">
       ${all.map((g, k) => `<img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}"${k ? ' loading="lazy"' : ""}>`).join("")}
     </div>
-    <div class="gal-thumbs">${all.map((g, k) => `<button type="button" data-gal="${k}" aria-label="${g.detail ? `Show detail of ${esc(g.detail)}` : `Show photo ${k + 1} of ${n}`}"${k ? "" : ' aria-current="true"'}><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>`;
+    <div class="gal-thumbs">${all.map((g, k) => `<button type="button" data-gal="${k}" aria-label="${g.detail ? `Show detail of ${esc(g.detail)}` : `Show photo ${k + 1} of ${n}`}"${k ? "" : ' aria-current="true"'}><img src="${cardImg(p.id, k + 1)}" data-fallback="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>`;
 }
 /* Clicking a card opens the product page on the picture the card was showing: the hover picture when
    the pointer is on it, otherwise the main one. Changing colour keeps the same view. */
@@ -986,6 +989,7 @@ document.addEventListener("error", e => {
   if (!e.target.matches?.("img[data-fallback]")) return;
   const image = e.target, fallback = image.dataset.fallback;
   delete image.dataset.fallback;
+  image.removeAttribute("srcset");
   image.closest(".campaign-photo")?.classList.remove("campaign-photo");
   if (image.getAttribute("src") !== fallback) image.src = fallback;
 }, true);
