@@ -112,6 +112,11 @@ const colourGroups = [
   {title:"Fragrance Ritual Set", selected:"CAD-00058", colours:{
     "CAD-00058": ["Aura", "#D5BC98"],
     "CAD-00059": ["Camel Brown", "#A67850"]
+  }},
+  {title:"Majlis Tea Station", selected:"CAD-00048", colours:{
+    "CAD-00048": ["Sky Blue", "#93B4B8"],
+    "CAD-00049": ["Navy", "#26304F"],
+    "CAD-00050": ["Beige", "#C9B5A1"]
   }}
 ];
 const colourGroup = p => RAMADAN && colourGroups.find(group => Object.hasOwn(group.colours, p?.id));
