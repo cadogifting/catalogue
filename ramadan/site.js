@@ -94,10 +94,11 @@ const minimumNotice = p => hasBrandingMinimum(p)
 const no = p => `Prod. # ${p.ref}`;
 /* Lead time from the sheet's Delivery Time (working days), per quantity tier where they differ. */
 const leadText = p => (p.lead || []).map(l => `About ${l.days} working days${l.min != null ? ` for ${span(l)}` : ""}`).join("\n");
-const khatPhotoIds = new Set(["CAD-00038", "CAD-00045", "CAD-00046", "CAD-00047", "CAD-00048", "CAD-00049", "CAD-00050", "CAD-00055", "CAD-00056", "CAD-00057", "CAD-00060"]);
-const fullFramePhoto = p => RAMADAN && (p.img?.fullFrame || khatPhotoIds.has(p.id));
-const photoVersion = id => byId(id)?.img?.fullFrame ? "20261224-full-frame" : khatPhotoIds.has(id) ? "khat-full-frame" : id === "CAD-00052" ? "20261224-hestia" : "20261224";
-const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${photoVersion(id)}` : ""}`;
+// Ramadan photos all come from the build in one shape (editorial.json "frame"), so the card, its hover
+// and the product page show the same picture in the same frame.
+const fullFramePhoto = p => RAMADAN && !!p.img;
+const PHOTO_VERSION = "20261225-plain";   // raise when a Ramadan photo changes
+const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${PHOTO_VERSION}` : ""}`;
 const campaign = `${DATA}campaign/`;
 const colourGroups = [
   {title:"Bakhoor Set", selected:"CAD-00038", colours:{
@@ -190,7 +191,7 @@ function cardGroups(list){
 }
 function gridHTML(cards, qty){
   const n = cards.length, cols = mode().max;
-  const wide = cols > 1 && n > 1 && n % cols === 1
+  const wide = !RAMADAN && cols > 1 && n > 1 && n % cols === 1
     ? cards.reduce((a, b) => shape(b.product).lo > shape(a.product).lo ? b : a)
     : null;
   return `<div class="grid" style="--cols:${cols}">${cards.map(card => cardHTML(card.product, qty, card === wide, card.variants)).join("")}</div>`;
@@ -281,7 +282,7 @@ function cardHTML(p, qty, wide, variants = []){
   const price = !hasPrice(p) ? "Price on request" : qty ? aed(u) : `${p.tiers.length > 1 ? "From " : ""}${aed(p.price)}`;
   const group = colourGroup(p);
   const fullFrame = fullFramePhoto(p);
-  const alternate = RAMADAN && (group || fullFrame || p.id === "CAD-00052") && p.gallery?.[0];
+  const alternate = RAMADAN && p.gallery?.[0];
   const attrs = 'alt="" loading="lazy"';
   const picture = photo(p, attrs);
   const background = fullFrame && p.img?.bg ? ` style="background-color:${esc(p.img.bg)}"` : "";
@@ -346,33 +347,11 @@ const howWeWork = () => CFG.howWeWork?.length ? `<section class="wrap how" id="h
 const bespokeLink = '<a class="arrow" href="#/bespoke">Discuss a bespoke gift</a>';
 
 function ramadanOpening(c, cov, orderBy){
-  const features = (CFG.ramadanFeatures || []).flatMap(id => {
-    const p = c.products.find(gift => gift.id === id);
-    return p && hasPrice(p) && leadText(p) ? [p] : [];
-  });
-  const hero = features[0] || cov;
-  const heroArtwork = hero.id === "CAD-00010" ? `${campaign}woven.jpg` : "";
   const year = c.year || orderBy?.text.match(/\b20\d{2}\b/)?.[0];
-  const cards = features.map(p => `<article class="featured-gift">
-    <a class="featured-photo" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">
-      ${photo(p, 'alt="" loading="lazy"')}
-    </a>
-    <div class="featured-info">
-      <h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
-      <p>${esc(p.line)}</p>
-      <p class="featured-price">${p.tiers.length > 1 ? "From " : ""}${aed(p.price)} <span>per gift, excluding VAT</span></p>
-      <dl class="featured-details">
-        <dt>${hasBrandingMinimum(p) ? "Custom branding minimum" : "Minimum order"}</dt><dd>${pcs(minOf(p))}</dd>
-        <dt>Lead time</dt><dd>${esc(leadText(p))}</dd>
-        <dt>Branding</dt><dd>${esc(p.spec?.Branding || "Custom branding available")}</dd>
-      </dl>
-      <a class="arrow" href="#/p/${p.id}" aria-label="View ${esc(p.name)}">View gift</a>
-    </div>
-  </article>`).join("");
   return `<section class="ramadan-hero" aria-labelledby="cover-h">
-    <a class="ramadan-hero-photo${heroArtwork ? " campaign-photo" : ""}" href="#/p/${hero.id}" aria-label="View ${esc(hero.name)}">
-      <img src="${esc(heroArtwork || img(hero.id))}" alt="${esc(hero.alt)}" fetchpriority="high" data-fallback="${esc(img(hero.id))}">
-    </a>
+    <div class="ramadan-hero-photo campaign-photo">
+      <img src="${campaign}woven.jpg" alt="" fetchpriority="high" data-fallback="${esc(img(cov.id))}">
+    </div>
     <div class="wrap ramadan-hero-in">
     <div class="ramadan-hero-copy">
       <p class="ramadan-kicker">Corporate gifting · Ramadan${year ? ` ${esc(year)}` : ""}</p>
@@ -380,20 +359,11 @@ function ramadanOpening(c, cov, orderBy){
       <p>Gifts inspired by Emirati hospitality.</p>
       ${orderBy ? `<p class="ramadan-deadline">${esc(orderBy.text)}</p>` : ""}
       <div class="ramadan-actions">
-        <a class="btn" href="#/c/${c.key}/${cards ? "featured" : "collection"}">Explore the gifts</a>
+        <a class="btn" href="#/c/${c.key}/collection">Explore the gifts</a>
         ${bespokeLink}
       </div>
     </div>
   </div></section>
-  ${cards ? `<section class="wrap featured" id="featured" aria-labelledby="featured-h">
-    <div class="featured-head">
-      <div><h2 id="featured-h">For the first pour at iftar.</h2>
-      <p>Coffee to pour for a guest. Dates to pass around the table.</p></div>
-      <a class="arrow" href="#/c/${c.key}/collection">Browse the full collection</a>
-    </div>
-    <div class="featured-grid">${cards}</div>
-    <p class="featured-note">Lead times start when you confirm your order and artwork. CADO confirms availability, branding and delivery in your quote.</p>
-  </section>` : ""}
   <section class="wrap ramadan-bespoke" aria-labelledby="ramadan-bespoke-h">
     <div><h2 id="ramadan-bespoke-h">Make it personal.</h2>
     <p>Tell us who you’re gifting, your quantity, budget and delivery date. We’ll help you choose a gift and discuss the logo and message you’d like to include.</p>
@@ -532,6 +502,13 @@ function figPhotos(p){
     </div>
     <div class="gal-thumbs">${all.map((g, k) => `<button type="button" data-gal="${k}" aria-label="${g.detail ? `Show detail of ${esc(g.detail)}` : `Show photo ${k + 1} of ${n}`}"${k ? "" : ' aria-current="true"'}><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div>`;
 }
+/* Clicking a card opens the product page on the picture the card was showing: the hover picture when
+   the pointer is on it, otherwise the main one. Changing colour keeps the same view. */
+let openView = 0;
+function galOpen(k){
+  const g = $(".gal"); if (!g || !k) return;
+  g.scrollLeft = Math.min(k, g.children.length - 1) * g.clientWidth;
+}
 const galShow = k => { const g = $(".gal"); if (g) g.scrollTo({left: k * g.clientWidth, behavior: "smooth"}); };
 document.addEventListener("scroll", e => {
   if (!e.target.classList?.contains("gal")) return;
@@ -590,6 +567,7 @@ function renderProduct(p){
     ${also.length ? `<section class="also"><h2>Also ${t ? esc(t.title.charAt(0).toLowerCase() + t.title.slice(1)) : "in this collection"}</h2>${gridHTML(also)}</section>` : ""}
   </div>`;
   updPPTotal();
+  galOpen(openView); openView = 0;
   requestAnimationFrame(() => fitAll(app));
 }
 function updPPTotal(){
@@ -890,6 +868,8 @@ function refreshAddButtons(){
 document.addEventListener("click", async e => {
   const gb = e.target.closest("[data-gal]");
   if (gb){ galShow(+gb.dataset.gal); return; }
+  const alt = e.target.closest(".card-photo-lifestyle") && $(".card-photo-alt", e.target.closest(".card"));
+  openView = alt && getComputedStyle(alt).display !== "none" && alt.matches(".ph:hover > *") ? 1 : 0;
   const swatch = e.target.closest("[data-colour]");
   if (swatch){
     if (swatch.getAttribute("aria-pressed") === "true") return;
@@ -1027,7 +1007,8 @@ function route(){
     const p = byId(m[1]);
     const group = colourGroup(p);
     const switchingColour = group && colourGroup(byId($(".pp [data-add]")?.dataset.add)) === group;
-    const y = switchingColour ? window.scrollY : 0;
+    const y = switchingColour ? window.scrollY : 0, gal = $(".gal");
+    if (switchingColour && gal) openView = Math.round(gal.scrollLeft / gal.clientWidth);
     const focusColour = switchingColour && document.activeElement?.closest(".colour-choice");
     if (group) group.selected = p.id;
     document.body.dataset.route = "product"; homeKey = null; renderNav(p._c); renderProduct(p);

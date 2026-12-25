@@ -126,22 +126,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
      0.0,
      0.0,
      1.0,
-     1.0
+     0.858
     ],
-    "bg": "#f0f2f6",
+    "bg": "#eff1f6",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 925,
-     "h": 720,
-     "bg": "#48332d",
-     "detail": "the silver-tone dallah in the wooden set"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#70544a",
+     "detail": "the silver-tone dallah, coffee beans, candle and cups"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#765f51",
+     "detail": "the engraved wooden lid"
     }
    ]
   },
@@ -188,22 +194,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
      0.0,
      0.0,
      1.0,
-     1.0
+     0.858
     ],
-    "bg": "#ecedf2",
+    "bg": "#ebecf1",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 883,
-     "h": 714,
-     "bg": "#3b251f",
-     "detail": "the silver-tone dallah in the leather-covered set"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#614640",
+     "detail": "the silver-tone dallah, coffee beans, candle and cups"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#58453e",
+     "detail": "the leather-covered lid and its stitching"
     }
    ]
   },
@@ -249,11 +261,11 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
-     0.171,
-     0.086,
-     0.899,
+     0.09,
+     0.034,
+     0.972,
      1.0
     ],
     "bg": "#fdfdfd",
@@ -261,10 +273,16 @@ window.CADO = {
    },
    "gallery": [
     {
-     "w": 1087,
-     "h": 744,
-     "bg": "#58443c",
-     "detail": "the decorated finjan cups and confectionery"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#191919",
+     "detail": "the decorated finjan cups, dates and chocolates"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#171616",
+     "detail": "the coffee bean jar and finjan cups"
     }
    ]
   },
@@ -310,22 +328,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
-     0.163,
+     0.0,
      0.0,
      1.0,
      1.0
     ],
-    "bg": "#eeeeee",
+    "bg": "#e9e8e9",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1074,
-     "h": 732,
-     "bg": "#624533",
-     "detail": "the finjan cups and woven bands"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#53372b",
+     "detail": "the jar of Arabic coffee and the finjan cups"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#6a4a37",
+     "detail": "the tray of dates"
     }
    ]
   },
@@ -371,22 +395,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
      0.0,
-     0.007,
-     0.912,
+     0.071,
+     1.0,
      1.0
     ],
-    "bg": "#f0efef",
+    "bg": "#efefee",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1069,
-     "h": 822,
-     "bg": "#d7c8b3",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#e7dfcc",
      "detail": "the carved mabkhara in the cream box"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#c8bcab",
+     "detail": "the stuffed dates"
     }
    ]
   },
@@ -432,22 +462,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
-     0.208,
+     0.049,
      0.0,
-     0.989,
+     0.993,
      1.0
     ],
-    "bg": "#fdfefd",
+    "bg": "#fdfdfd",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1200,
-     "h": 953,
-     "bg": "#997553",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#916c4b",
      "detail": "the black-and-gold mabkhara and oud chips"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#856344",
+     "detail": "the walnut-stuffed dates"
     }
    ]
   },
@@ -493,22 +529,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
      0.0,
-     0.155,
+     0.29,
      1.0,
      1.0
     ],
-    "bg": "#eeeef1",
+    "bg": "#eeedf1",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1200,
-     "h": 707,
-     "bg": "#554037",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#4e372f",
      "detail": "the oud wood and three crystal-style bottles"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#4c3731",
+     "detail": "the silver-tone ceremonial khanjar"
     }
    ]
   },
@@ -554,9 +596,9 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 889,
+    "h": 1067,
     "box": [
-     0.278,
+     0.132,
      0.0,
      1.0,
      1.0
@@ -566,10 +608,16 @@ window.CADO = {
    },
    "gallery": [
     {
-     "w": 1200,
-     "h": 466,
-     "bg": "#907352",
-     "detail": "the dates, oud wood, honey and tea in their fitted compartments"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#896c4d",
+     "detail": "the mabkhara, dates, oud wood, honey and tea in their fitted compartments"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#896741",
+     "detail": "the oud wood and honey"
     }
    ]
   },
@@ -617,22 +665,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 904,
+    "h": 1067,
     "box": [
-     0.204,
-     0.13,
-     0.789,
-     0.932
+     0.155,
+     0.129,
+     0.847,
+     0.931
     ],
-    "bg": "#f5f5f0",
+    "bg": "#f5f6f0",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1550,
-     "h": 1090,
-     "bg": "#ebebe9",
-     "detail": "the VIP Box's geometric inlay and clasp"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#c1b296",
+     "detail": "the inlay and the front clasp"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#e2e3de",
+     "detail": "the geometric lid"
     }
    ]
   },
@@ -679,22 +733,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 904,
+    "h": 1067,
     "box": [
-     0.217,
+     0.128,
      0.0,
-     0.838,
+     0.87,
      1.0
     ],
-    "bg": "#f5f6f7",
+    "bg": "#f6f6f8",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1147,
-     "h": 660,
-     "bg": "#dda28c",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#dfa993",
      "detail": "the gold-tone dallah and four finjan cups"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#c2a79b",
+     "detail": "the three drawers of dates, dried fruit and nuts"
     }
    ]
   },
@@ -739,22 +799,22 @@ window.CADO = {
     "Delivery": "Included within the UAE"
    },
    "img": {
-    "w": 1520,
-    "h": 1600,
+    "w": 1600,
+    "h": 1067,
     "box": [
-     0.119,
-     0.12,
-     0.994,
-     0.952
+     0.251,
+     0.068,
+     0.847,
+     0.967
     ],
-    "bg": "#eee5e0",
+    "bg": "#ede4df",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1014,
-     "h": 768,
-     "bg": "#c0b1ac",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#a79188",
      "detail": "the assorted date fillings and toppings"
     }
    ]
@@ -800,22 +860,22 @@ window.CADO = {
     "Delivery": "Included within the UAE"
    },
    "img": {
-    "w": 1460,
-    "h": 1600,
+    "w": 1600,
+    "h": 1067,
     "box": [
-     0.087,
-     0.137,
-     1.0,
-     0.988
+     0.237,
+     0.067,
+     0.848,
+     0.986
     ],
-    "bg": "#e8ded9",
+    "bg": "#e7ded9",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 1044,
-     "h": 798,
-     "bg": "#c2b3ae",
+     "w": 1600,
+     "h": 1067,
+     "bg": "#b4a499",
      "detail": "the assorted chocolate toppings and finishes"
     }
    ]
@@ -862,28 +922,28 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 806,
+    "h": 1067,
     "box": [
      0.0,
      0.0,
      1.0,
      1.0
     ],
-    "bg": "#d4b8a3",
+    "bg": "#d0ae90",
     "fullFrame": true
    },
    "gallery": [
     {
-     "w": 826,
-     "h": 1002,
-     "bg": "#ccab93",
-     "detail": "the closed book box and its illustrated cover"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#c9a489",
+     "detail": "the open book box and its twenty dates"
     },
     {
-     "w": 1174,
-     "h": 1002,
-     "bg": "#cdac93",
-     "detail": "the open book box and twenty dates"
+     "w": 1600,
+     "h": 1067,
+     "bg": "#c69e81",
+     "detail": "the illustrated cover"
     }
    ]
   },
@@ -928,20 +988,20 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1333,
-    "h": 1333,
+    "w": 1460,
+    "h": 973,
     "box": [
-     0.124,
-     0.279,
-     0.852,
-     0.954
+     0.217,
+     0.037,
+     0.883,
+     0.957
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 888,
+     "h": 592,
      "bg": "#ececec"
     }
    ]
@@ -988,29 +1048,29 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 1600,
+    "h": 1066,
     "box": [
-     0.163,
-     0.099,
-     0.855,
-     0.906
+     0.264,
+     0.037,
+     0.796,
+     0.965
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1200,
-     "h": 1200,
+     "w": 1126,
+     "h": 750,
      "bg": "#ececec"
     },
     {
      "w": 1200,
-     "h": 1200,
+     "h": 800,
      "bg": "#ececec"
     },
     {
-     "w": 1200,
-     "h": 1200,
+     "w": 1407,
+     "h": 938,
      "bg": "#ececec"
     }
    ]
@@ -1057,30 +1117,30 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 1600,
+    "h": 1067,
     "box": [
-     0.0,
-     0.119,
-     1.0,
-     0.878
+     0.102,
+     0.034,
+     0.913,
+     0.941
     ],
-    "bg": "#ececec"
+    "bg": "#ebebeb"
    },
    "gallery": [
     {
-     "w": 1200,
-     "h": 1200,
+     "w": 1240,
+     "h": 827,
+     "bg": "#ececec"
+    },
+    {
+     "w": 1600,
+     "h": 1066,
      "bg": "#ececec"
     },
     {
      "w": 1200,
-     "h": 1200,
-     "bg": "#ececec"
-    },
-    {
-     "w": 1200,
-     "h": 1200,
-     "bg": "#796451"
+     "h": 800,
+     "bg": "#58483a"
     }
    ]
   },
@@ -1126,30 +1186,30 @@ window.CADO = {
    },
    "img": {
     "w": 1600,
-    "h": 1600,
+    "h": 1067,
     "box": [
-     0.11,
-     0.042,
-     0.947,
-     0.986
+     0.222,
+     0.038,
+     0.79,
+     1.0
     ],
     "bg": "#ebebeb"
    },
    "gallery": [
     {
      "w": 1600,
-     "h": 1600,
+     "h": 1066,
+     "bg": "#eaeaea"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
      "bg": "#ebebeb"
     },
     {
      "w": 1600,
-     "h": 1600,
-     "bg": "#9a7154"
-    },
-    {
-     "w": 1600,
-     "h": 1600,
-     "bg": "#ebebeb"
+     "h": 1067,
+     "bg": "#7e6151"
     }
    ]
   },
@@ -1194,31 +1254,31 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1200,
-    "h": 1200,
+    "w": 1588,
+    "h": 1058,
     "box": [
-     0.0,
-     0.233,
-     0.963,
-     0.927
+     0.138,
+     0.211,
+     0.877,
+     0.971
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
      "w": 1200,
-     "h": 1200,
+     "h": 800,
+     "bg": "#eaeaea"
+    },
+    {
+     "w": 1600,
+     "h": 1067,
      "bg": "#ececec"
     },
     {
      "w": 900,
-     "h": 1600,
-     "bg": "#7d773d"
-    },
-    {
-     "w": 1200,
-     "h": 1200,
-     "bg": "#ebebeb"
+     "h": 600,
+     "bg": "#7d674e"
     }
    ]
   },
@@ -1263,16 +1323,24 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1200,
-    "h": 1200,
+    "w": 1600,
+    "h": 1067,
     "box": [
-     0.034,
-     0.193,
-     0.994,
-     0.969
+     0.177,
+     0.21,
+     0.835,
+     0.97
     ],
     "bg": "#ebebeb"
-   }
+   },
+   "gallery": [
+    {
+     "w": 774,
+     "h": 516,
+     "bg": "#cfd0cc",
+     "detail": "the navy tea station"
+    }
+   ]
   },
   {
    "id": "CAD-00050",
@@ -1315,16 +1383,24 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1200,
-    "h": 1200,
+    "w": 1600,
+    "h": 1067,
     "box": [
-     0.092,
-     0.076,
-     0.853,
-     0.947
+     0.228,
+     0.032,
+     0.774,
+     0.969
     ],
     "bg": "#ececec"
-   }
+   },
+   "gallery": [
+    {
+     "w": 702,
+     "h": 468,
+     "bg": "#dbd3d0",
+     "detail": "the beige tea station"
+    }
+   ]
   },
   {
    "id": "CAD-00052",
@@ -1378,7 +1454,7 @@ window.CADO = {
     {
      "w": 1600,
      "h": 1067,
-     "bg": "#766145"
+     "bg": "#776145"
     },
     {
      "w": 1600,
@@ -1433,20 +1509,20 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1333,
-    "h": 1333,
+    "w": 1451,
+    "h": 967,
     "box": [
-     0.122,
-     0.284,
-     0.875,
-     0.953
+     0.213,
+     0.037,
+     0.905,
+     0.957
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 867,
+     "h": 578,
      "bg": "#ececec"
     }
    ]
@@ -1492,20 +1568,20 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1333,
-    "h": 1333,
+    "w": 1448,
+    "h": 965,
     "box": [
-     0.125,
-     0.287,
-     0.83,
-     0.953
+     0.215,
+     0.037,
+     0.865,
+     0.957
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 873,
+     "h": 582,
      "bg": "#ececec"
     }
    ]
@@ -1551,20 +1627,20 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1333,
-    "h": 1333,
+    "w": 1451,
+    "h": 967,
     "box": [
-     0.121,
-     0.287,
-     0.844,
-     0.953
+     0.215,
+     0.041,
+     0.875,
+     0.957
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 869,
+     "h": 579,
      "bg": "#ececec"
     }
    ]
@@ -1609,25 +1685,25 @@ window.CADO = {
     "Delivery": "Quoted with your order"
    },
    "img": {
-    "w": 1333,
-    "h": 1333,
+    "w": 1600,
+    "h": 1067,
     "box": [
-     0.166,
-     0.241,
-     0.809,
-     0.972
+     0.243,
+     0.1,
+     0.699,
+     0.965
     ],
     "bg": "#ececec"
    },
    "gallery": [
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 1489,
+     "h": 993,
      "bg": "#ececec"
     },
     {
-     "w": 1333,
-     "h": 1333,
+     "w": 1596,
+     "h": 1064,
      "bg": "#ececec"
     }
    ]

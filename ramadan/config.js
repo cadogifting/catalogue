@@ -26,10 +26,6 @@
     // The cover at the top of a collection: "dark" (coal) or "light" (creme with coal type).
     cover: "light",
 
-    // The featured Ramadan gifts, in editorial order. The first gift opens the collection.
-    // Recheck availability and lead times before publishing a seasonal update.
-    ramadanFeatures: ["CAD-00010", "CAD-00009"],
-
     // The confirmed custom branding quantities for these Ramadan gifts.
     ramadanBrandingMinimums: {
       "CAD-00037": 50, "CAD-00038": 50, "CAD-00039": 50, "CAD-00040": 50,
