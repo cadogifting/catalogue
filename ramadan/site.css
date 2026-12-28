@@ -539,7 +539,21 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .ramadan-bespoke .btn{margin-top:20px}
 .ramadan-bespoke figure{margin:0}
 .ramadan-bespoke figure img{width:100%;height:auto}
-.ramadan-bespoke figcaption{margin-top:7px;font-size:13px;color:var(--ink-2)}
+/* Outline of the three boxes in bespoke-ramadan-hamper.webp. Keep the source photograph intact. */
+.bespoke-hamper{position:relative;aspect-ratio:1.42;filter:drop-shadow(0 5px 8px rgba(36,36,36,.13))}
+.ramadan-bespoke .bespoke-hamper img{
+  position:absolute;top:-25%;left:-10%;width:125%;max-width:none;
+  clip-path:polygon(
+    21.13% 24.79%, 22.13% 24.12%, 24.38% 23.95%, 62.63% 23.79%,
+    62.63% 33.67%, 64.00% 34.17%, 63.38% 34.67%, 62.88% 35.34%,
+    63.63% 36.01%, 62.63% 36.52%, 62.63% 46.23%, 70.50% 46.06%,
+    83.50% 74.71%, 80.38% 84.59%, 39.25% 89.78%, 37.00% 83.92%,
+    12.75% 83.08%, 12.63% 82.08%, 12.13% 70.35%, 12.25% 69.68%,
+    17.88% 65.49%, 16.38% 65.33%, 15.50% 64.66%, 19.13% 64.66%,
+    21.13% 63.99%
+  )
+}
+.ramadan-bespoke figcaption{margin-top:7px;font-size:13px;color:var(--ink-2);text-align:center}
 .how{padding-block:clamp(32px,5vw,68px);margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--sand-2)}
 .how h2{font:600 clamp(32px,3.25vw,52px)/1.07 var(--font);letter-spacing:-.045em;margin:0 0 clamp(22px,3vw,40px)}
 .how dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(20px,4vw,56px);margin:0}

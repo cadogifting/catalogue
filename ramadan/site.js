@@ -383,7 +383,7 @@ function ramadanOpening(c, cov, orderBy){
     <div><h2 id="ramadan-bespoke-h">Make it personal.</h2>
     <p>Tell us who you’re gifting, your quantity, budget and delivery date. We’ll help you choose a gift and discuss the logo and message you’d like to include.</p>
     <a class="btn" href="#/bespoke">Share your gifting brief</a></div>
-    <figure><img src="${esc(campaign)}bespoke-ramadan-hamper.webp" alt="Open navy Ramadan hamper with its contents and ribbon-tied gift box" width="1440" height="1076" loading="lazy">
+    <figure><div class="bespoke-hamper"><img src="${esc(campaign)}bespoke-ramadan-hamper.webp" alt="Open navy Ramadan hamper with its contents and ribbon-tied gift box" width="1440" height="1076" loading="lazy"></div>
     <figcaption>An example of bespoke Ramadan packaging.</figcaption></figure>
   </section>`;
 }
