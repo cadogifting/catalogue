@@ -34,7 +34,7 @@ window.CADO = {
   {
    "key": "for-every-desk",
    "title": "For every desk",
-   "line": "Dates for whole teams and iftar tables.",
+   "line": "Small gifts for whole teams and iftar tables.",
    "below": 300
   },
   {
@@ -1880,6 +1880,111 @@ window.CADO = {
      "bg": "#ecebe7"
     }
    ]
+  },
+  {
+   "id": "CAD-00065",
+   "ref": "65",
+   "tier": "for-every-desk",
+   "theme": null,
+   "chapter": null,
+   "no": "29",
+   "name": "Everyday Catchall Tray",
+   "line": "A square tray with stitched edges and gold-tone studs, for keys, watches and cufflinks.",
+   "alt": "Cream catchall tray with gold-tone studs, beside its white and green gift box",
+   "note": "",
+   "category": "Home Décor & Accessories",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A square tray with raised corners, stitched edges and gold-tone studs, for the small things that gather on a desk or bedside table. Its design and colour can be made to your brief. The watch, cufflinks and ring in the photo are not included."
+   ],
+   "price": 265,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 0,
+     "max": null,
+     "price": 265
+    }
+   ],
+   "lead": [
+    {
+     "days": "10"
+    }
+   ],
+   "spec": {
+    "Contents": "One catchall tray",
+    "Finish": "Cream with gold-tone studs. Other colours on request",
+    "Presentation": "Gift box with your printed design; single-colour satin ribbon",
+    "Branding": "Branding included: your design printed on the gift box; tray design and colour can be customised",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 886,
+    "h": 591,
+    "box": [
+     0.134,
+     0.095,
+     0.951,
+     0.905
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1254,
+     "h": 836,
+     "bg": "#bca18e"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00066",
+   "ref": "66",
+   "tier": "for-every-desk",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "30",
+   "name": "Faceted Glass Mabkhara",
+   "line": "A faceted clear glass mabkhara with a gold-tone insert.",
+   "alt": "Faceted clear glass mabkhara with a gold-tone insert, in front of its white gift box",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A clear glass mabkhara with a faceted surface that catches the light and a gold-tone insert for bakhoor. Presented in a gift box printed with your design."
+   ],
+   "price": 255,
+   "min": 100,
+   "tiers": [
+    {
+     "min": 0,
+     "max": null,
+     "price": 255
+    }
+   ],
+   "lead": [],
+   "spec": {
+    "Contents": "One glass mabkhara with a gold-tone insert",
+    "Finish": "Clear glass with a gold-tone insert",
+    "Presentation": "Gift box with your printed design; single-colour satin ribbon",
+    "Branding": "Branding included: your design printed on the gift box",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 1150,
+    "h": 767,
+    "box": [
+     0.184,
+     0.257,
+     0.476,
+     0.916
+    ],
+    "bg": "#ecebe7"
+   }
   }
  ]
 };
