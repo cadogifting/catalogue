@@ -11,8 +11,8 @@ window.CADO = {
     "text": "50% when you confirm your order, 50% on delivery."
    },
    {
-    "title": "Order by",
-    "text": "Orders close on 5 January 2027."
+    "title": "Order dates",
+    "text": "Order by 5 January 2027 for the full collection. Orders until 15 January are subject to availability and confirmation."
    }
   ],
   "theme": "ivory"

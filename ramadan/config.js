@@ -36,8 +36,9 @@
     },
 
     // Ramadan gifts that take this many working days or more also show when their artwork must be approved,
-    // on the product page and in the PDF (Yana, 25 December 2026). Move the date with "Order by" in the
-    // sheet's Catalogue Settings: 21 working days from 5 January 2027 is 3 February.
+    // on the product page and in the PDF (Yana, 25 December 2026). It goes with the first of the
+    // two "Order dates" in the sheet's Catalogue Settings: 21 working days from 5 January 2027 is 3 February,
+    // from 15 January it would be 15 February.
     artworkBy: collection !== "ramadan" ? null : {leadDays: 21, date: "5 January 2027"},
 
     // "How we work", shown before the closing section of the page and as the PDF's last page but one.
