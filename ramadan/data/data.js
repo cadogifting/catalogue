@@ -1958,7 +1958,7 @@ window.CADO = {
     "A clear glass mabkhara with a faceted surface that catches the light and a gold-tone insert for bakhoor. Presented in a gift box printed with your design."
    ],
    "price": 255,
-   "min": 25,
+   "min": 100,
    "tiers": [
     {
      "min": 0,
