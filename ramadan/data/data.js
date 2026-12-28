@@ -1900,7 +1900,7 @@ window.CADO = {
     "A square tray with raised corners, stitched edges and gold-tone studs, for the small things that gather on a desk or bedside table. Its design and colour can be made to your brief. The watch, cufflinks and ring in the photo are not included."
    ],
    "price": 265,
-   "min": 50,
+   "min": 25,
    "tiers": [
     {
      "min": 0,
@@ -1958,7 +1958,7 @@ window.CADO = {
     "A clear glass mabkhara with a faceted surface that catches the light and a gold-tone insert for bakhoor. Presented in a gift box printed with your design."
    ],
    "price": 255,
-   "min": 100,
+   "min": 25,
    "tiers": [
     {
      "min": 0,
