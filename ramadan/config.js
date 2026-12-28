@@ -32,7 +32,9 @@
       "CAD-00045": 50, "CAD-00046": 50, "CAD-00047": 50, "CAD-00048": 50,
       "CAD-00049": 50, "CAD-00050": 50, "CAD-00051": 50,
       "CAD-00055": 50, "CAD-00056": 50, "CAD-00057": 50,
-      "CAD-00058": 50, "CAD-00059": 50, "CAD-00060": 50
+      "CAD-00058": 50, "CAD-00059": 50, "CAD-00060": 50,
+      "CAD-00068": 50, "CAD-00069": 50, "CAD-00070": 50,
+      "CAD-00071": 50, "CAD-00072": 50, "CAD-00073": 50
     },
 
     // Ramadan gifts that take this many working days or more also show when their artwork must be approved,

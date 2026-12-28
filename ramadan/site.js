@@ -102,7 +102,7 @@ const artworkBy = p => CFG.artworkBy && (p.lead || []).some(l => Math.max(...(St
 // Ramadan photos all come from the build in one shape (editorial.json "frame"), so the card, its hover
 // and the product page show the same picture in the same frame.
 const fullFramePhoto = p => RAMADAN && !!p.img;
-const PHOTO_VERSION = "20261225-fragrance-set";   // raise when a Ramadan photo changes
+const PHOTO_VERSION = "20261228-khat-gifts";   // raise when a Ramadan photo changes
 const img = (id, view = 1) => `${DATA}images/${id}${view === 1 ? "" : `-${view}`}.jpg${RAMADAN ? `?v=${PHOTO_VERSION}` : ""}`;
 /* Ramadan cards and thumbnails load a lighter copy of the same photo (tools/light_photos.py). */
 const cardImg = (id, view = 1) => RAMADAN ? img(id, view).replace("images/", "images/card/").replace(".jpg", ".webp") : img(id, view);
@@ -115,7 +115,10 @@ const colourGroups = [
     "CAD-00040": ["Olive", "#626947"],
     "CAD-00055": ["Gold", "#BA984D"],
     "CAD-00056": ["Copper", "#AD725C"],
-    "CAD-00057": ["Smoke", "#67615E"]
+    "CAD-00057": ["Smoke", "#67615E"],
+    "CAD-00068": ["Royal Blue", "#0262D7"],
+    "CAD-00069": ["Mustard", "#F7A302"],
+    "CAD-00070": ["Raspberry", "#FC2B2C"]
   }},
   {title:"Fragrance Ritual Set", selected:"CAD-00058", colours:{
     "CAD-00058": ["Aura (dark purple)", "#4C4260"],

@@ -1985,6 +1985,382 @@ window.CADO = {
     ],
     "bg": "#ecebe7"
    }
+  },
+  {
+   "id": "CAD-00068",
+   "ref": "68",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "31",
+   "name": "Bakhoor Set – Royal Blue",
+   "line": "Bakhoor burner, storage jar and tongs in Royal Blue.",
+   "alt": "Wooden bakhoor burner with royal blue leather on its patterned gift box, with a matching glass jar and tongs",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A bakhoor gift set in Royal Blue, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
+    "Finish": "Royal Blue",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1454,
+    "h": 969,
+    "box": [
+     0.215,
+     0.041,
+     0.875,
+     0.961
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7",
+     "detail": "the burner and its royal blue leather"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00069",
+   "ref": "69",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "32",
+   "name": "Bakhoor Set – Mustard",
+   "line": "Bakhoor burner, storage jar and tongs in Mustard.",
+   "alt": "Wooden bakhoor burner with mustard leather on its patterned gift box, with a matching glass jar and tongs",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A bakhoor gift set in Mustard, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
+    "Finish": "Mustard",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1463,
+    "h": 975,
+    "box": [
+     0.222,
+     0.041,
+     0.796,
+     0.961
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7",
+     "detail": "the burner and its mustard leather"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00070",
+   "ref": "70",
+   "tier": "for-clients-and-partners",
+   "theme": "oud-bakhoor",
+   "chapter": null,
+   "no": "33",
+   "name": "Bakhoor Set – Raspberry",
+   "line": "Bakhoor burner, storage jar and tongs in Raspberry.",
+   "alt": "Wooden bakhoor burner with raspberry red leather on its patterned gift box, with a matching glass jar and tongs",
+   "note": "",
+   "category": "Fragrance & Incense",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A bakhoor gift set in Raspberry, with a wooden burner, metal bowl, leather trim, glass storage jar and tongs, presented in a patterned gift box."
+   ],
+   "price": 405,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 405
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Wooden body, metal bowl and tongs, leather trim, glass jar",
+    "Finish": "Raspberry",
+    "Box size": "L 28 × W 18 × H 14 cm",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1454,
+    "h": 969,
+    "box": [
+     0.215,
+     0.041,
+     0.873,
+     0.961
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#ecebe7",
+     "detail": "the burner and its raspberry leather"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00071",
+   "ref": "71",
+   "tier": "for-every-desk",
+   "theme": "arabic-coffee",
+   "chapter": null,
+   "no": "34",
+   "name": "Petal Coffee Cup Set",
+   "line": "Six cream Arabic coffee cups with a petal-fold rim.",
+   "alt": "Six cream coffee cups with folded, petal-like rims, on and beside a clear glass block",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Six coffee cups in soft cream, each with a rim that folds over itself like a petal. A quiet, modern shape for serving Arabic coffee."
+   ],
+   "price": 285,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 285
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Six fine ceramic Arabic coffee cups",
+    "Finish": "Cream",
+    "Presentation": "Presentation gift box; custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1066,
+    "box": [
+     0.043,
+     0.032,
+     1.0,
+     0.977
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1066,
+     "bg": "#ecebe7",
+     "detail": "the six cups, stacked"
+    },
+    {
+     "w": 1600,
+     "h": 1066,
+     "bg": "#ecebe7",
+     "detail": "the patterned gift box"
+    },
+    {
+     "w": 1460,
+     "h": 973,
+     "bg": "#806855",
+     "detail": "a cup of Arabic coffee being offered"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00072",
+   "ref": "72",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "35",
+   "name": "Petal Tea Glass Set",
+   "line": "Six clear tea glasses with cream petal-fold saucers.",
+   "alt": "Six clear tea glasses, three filled with tea, with six cream saucers",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Six clear tea glasses with six cream saucers, each saucer folded at the edge like a petal. Made for tea after iftar."
+   ],
+   "price": 395,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 395
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Six tea glasses and six saucers",
+    "Finish": "Clear glass with cream saucers",
+    "Size": "Saucers 11.5 cm across",
+    "Presentation": "Custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1225,
+    "h": 817,
+    "box": [
+     0.16,
+     0.133,
+     0.955,
+     0.872
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 840,
+     "h": 560,
+     "bg": "#ecebe7",
+     "detail": "the tea glasses on their saucers"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00073",
+   "ref": "73",
+   "tier": "for-clients-and-partners",
+   "theme": "coffee-tea",
+   "chapter": null,
+   "no": "36",
+   "name": "Walnut Tea Glass Set",
+   "line": "Six clear tea glasses with handmade walnut saucers.",
+   "alt": "Clear tea glass on a carved walnut saucer shaped like an open flower",
+   "note": "",
+   "category": "Coffee & Tea Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Six clear tea glasses made in Turkey, each with its own handmade walnut saucer shaped like an open flower. The teapot and tray in the photo are not included."
+   ],
+   "price": 465,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 465
+    }
+   ],
+   "lead": [
+    {
+     "days": "21"
+    }
+   ],
+   "spec": {
+    "Contents": "Six tea glasses and six handmade walnut saucers",
+    "Finish": "Clear glass and walnut",
+    "Presentation": "Custom sleeve or outer packaging; branded greeting card / insert",
+    "Branding": "Gift-box logo printing; Branded greeting card / insert",
+    "Delivery": "Quoted with your order"
+   },
+   "img": {
+    "w": 1468,
+    "h": 979,
+    "box": [
+     0.218,
+     0.393,
+     0.82,
+     0.96
+    ],
+    "bg": "#ebeae6"
+   },
+   "gallery": [
+    {
+     "w": 1200,
+     "h": 800,
+     "bg": "#3e2c20",
+     "detail": "tea being poured at the table"
+    },
+    {
+     "w": 768,
+     "h": 512,
+     "bg": "#e1e0dc",
+     "detail": "the carved walnut saucer"
+    }
+   ]
   }
  ]
 };
