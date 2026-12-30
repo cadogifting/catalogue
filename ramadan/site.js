@@ -11,6 +11,9 @@
 "use strict";
 const CFG = window.CADO_CONFIG || {}, D = window.CADO, DATA = CFG.data || "data/";
 const EMAIL = CFG.email || "info@cadogifting.com";
+/* One number for calls and WhatsApp (config.js): the number itself calls, the word opens a chat. */
+const PHONE = CFG.phone || "", DIGITS = PHONE.replace(/\D/g, "");
+const phoneHTML = !PHONE ? "" : `<a class="num" href="tel:+${DIGITS}" aria-label="Call CADO on ${PHONE}">${PHONE}</a> <a href="https://wa.me/${DIGITS}" target="_blank" rel="noopener" aria-label="Message CADO on WhatsApp">WhatsApp</a>`;
 const app = document.getElementById("app");
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -457,6 +460,7 @@ function renderHome(c){
     <div class="closing-acts">
       <a class="btn" href="#/selection">View your selection</a>
       ${CFG.pdf ? `<a class="arrow" href="${esc(CFG.pdf)}" target="_blank" rel="noopener">The collection as a PDF</a>` : ""}
+      ${PHONE ? `<div class="talk"><span>Call or message us</span><p>${phoneHTML}</p></div>` : ""}
     </div>
   </div></section>`;
   renderBrowse(c);
@@ -643,6 +647,7 @@ function renderRequestForm(brief, enabled){
       </div>
     </details>
     <p class="req-small">${CFG.preview ? "Preview only. Your details stay on this page." : brief ? "CADO will reply by email to discuss your brief." : "Your order is confirmed after you approve a quotation."}</p>
+    ${PHONE ? `<div class="talk"><span>Prefer to talk?</span><p>${phoneHTML}</p></div>` : ""}
   </form>`;
 }
 
@@ -857,7 +862,7 @@ function buildPrintSummary(){
     <table class="ps-table num"><thead><tr><th></th><th>Prod. #</th><th>Piece</th><th class="r">Qty</th><th class="r">Per gift</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="ps-total num"><span>Indicative total, excluding VAT</span><b>${aed(selTotal())}</b></div>
     <p class="ps-note">Prices are per gift, in AED, excluding VAT, and indicative until CADO sends a quotation. The quotation adds delivery, and any branding or packaging not already included. Images show the standard design, before any custom branding.</p>
-    <div class="ps-foot"><span>CADO · ${esc(EMAIL)}</span><span>${esc(shareUrl())}</span></div>`;
+    <div class="ps-foot"><span>CADO · ${esc(EMAIL)}${PHONE ? ` · ${esc(PHONE)} (phone and WhatsApp)` : ""}</span><span>${esc(shareUrl())}</span></div>`;
 }
 window.addEventListener("beforeprint", () => {
   const on = document.body.dataset.route === "selection" && sel.size > 0;
@@ -1079,6 +1084,7 @@ window.addEventListener("pagehide", savePlace);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sheet-open")) sheet(false); });
 $("#preview-tag").hidden = !CFG.preview;
 $("#foot-mail").href = `mailto:${EMAIL}`; $("#foot-mail").textContent = EMAIL;
+if (PHONE){ const t = $("#foot-tel"); t.innerHTML = phoneHTML; t.hidden = false; }
 if (CFG.pdf){ const a = $("#foot-pdf"); a.href = CFG.pdf; a.hidden = false; }
 updCount();
 arrive();

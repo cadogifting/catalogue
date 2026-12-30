@@ -9,6 +9,10 @@
     // Requests are addressed here, and only here.
     email: "info@cadogifting.com",
 
+    // One number for calls and WhatsApp, as clients read it (Yana, 30 December 2026). The call and
+    // WhatsApp links are made from its digits. Empty hides it everywhere, on the page and in the PDF.
+    phone: "+971 50 554 9770",
+
     // Google Apps Script web app URL that writes to the "Catalogue requests" tab of the sales pipeline file.
     // Authorised by Yana on 22 December 2026 (yana@cadogifting.com, Execute as me, access Anyone).
     // Requests are posted here first; if it fails, "Send request" opens an email to the address above.
