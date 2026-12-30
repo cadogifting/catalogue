@@ -56,6 +56,12 @@ const CLIENT = (() => {
   const q = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w-]/g, "").slice(0, 40);
   try { if (q) sessionStorage.setItem("cado.ref", q); return q || sessionStorage.getItem("cado.ref") || ""; } catch (e) { return q; }
 })();
+/* CADO's own visits stay out of the numbers: opening ?ref=team once stops Umami counting that browser
+   (Umami's own "umami.disabled" switch), and ?ref=team-off starts it again. */
+try {
+  if (CLIENT === "team") localStorage.setItem("umami.disabled", "1");
+  if (CLIENT === "team-off") localStorage.removeItem("umami.disabled");
+} catch (e) { /* storage blocked: the visit is counted */ }
 function track(name, data = {}){
   try {
     const d = {collection: COLLECTIONS[0].key, ...(CLIENT ? {client: CLIENT} : {}), ...data};
@@ -904,6 +910,8 @@ document.addEventListener("click", async e => {
     return;
   }
   if (e.target.closest('a[href$=".pdf"]')) track("pdf-opened");
+  const talk = e.target.closest('a[href^="tel:"], a[href^="https://wa.me/"]');
+  if (talk) track(talk.protocol === "tel:" ? "phone-tapped" : "message-tapped");
   if (e.target.closest("[data-scroll-shop]")){ e.preventDefault(); $("#collection")?.scrollIntoView({behavior: "smooth"}); return; }
   const add = e.target.closest("[data-add]");
   if (add){
