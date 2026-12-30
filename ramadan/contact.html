@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact CADO</title>
+<link rel="icon" href="assets/monogram-coal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="font.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f4ee;color:#242424;font:400 16px/1.6 var(--font);text-align:center}
+main{padding:32px 24px}
+h1{margin:36px 0 24px;font-size:22px;font-weight:400}
+a{display:block;min-width:240px;box-sizing:border-box;margin:12px auto;padding:14px 24px;border:1px solid #242424;color:#242424;text-decoration:none}
+a.main{background:#242424;color:#f7f4ee}
+</style>
+</head>
+<body>
+<main>
+<img src="assets/wordmark-coal.svg" alt="CADO" width="108" height="20">
+<h1>Speak to CADO</h1>
+<div id="links"></div>
+</main>
+<!-- The WhatsApp link in CADO's emails comes here first: contact.html?to=chat&ref=<code>. The tap is counted
+     under the client's code, as on the catalogue, then the chat opens by itself. The buttons are for a
+     browser that does not open it. The phone number in the emails is a direct link and is not counted. -->
+<script src="config.js"></script>
+<script>
+(function () {
+  var CFG = window.CADO_CONFIG || {}, AN = CFG.analytics || {};
+  var phone = CFG.phone || "", digits = phone.replace(/\D/g, ""), chat = "https://wa.me/" + digits, gone = false;
+  var client = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w-]/g, "").slice(0, 40);
+  function button(href, text, main) {
+    var a = document.createElement("a");
+    a.href = href; a.textContent = text; if (main) a.className = "main";
+    return a;
+  }
+  document.getElementById("links").append(button(chat, "Message us on WhatsApp", true), button("tel:+" + digits, "Call " + phone));
+  function go() { if (!gone) { gone = true; location.replace(chat); } }
+  setTimeout(go, 1500);   // the chat opens even when the counter is slow or blocked
+  if (!AN.umami || CFG.preview) return go();
+  var s = document.createElement("script");
+  s.src = AN.umamiScript || "https://cloud.umami.is/script.js";
+  s.dataset.websiteId = AN.umami;
+  s.dataset.autoTrack = "false";   // not a catalogue visit: only the tap is counted
+  s.onerror = go;
+  s.onload = function () {
+    try {
+      var data = {collection: CFG.collection, from: "email"};
+      if (client) data.client = client;
+      Promise.resolve(window.umami.track("message-tapped", data)).then(go, go);
+    } catch (e) { go(); }
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
