@@ -473,18 +473,14 @@ function renderHome(c){
 }
 
 /* Search, number of people, budget, occasion, theme and order */
-function matches(p, q){
-  if (!q) return true;
-  const n = q.match(/^(?:prod(?:uct)?\.?\s*(?:#|no\.?|number)?\s*|no\.?\s*|#\s*)?(?:cad-?)?0*(\d{1,5})$/i);
-  if (n) return parseInt(p.ref, 10) === parseInt(n[1], 10);
-  const hay = fold([p.name, p.line, p.category, ...(p.description || []), p.spec?.Contents, p.spec?.Finish, p.spec?.Presentation, themeOf(p)?.title, p.id, no(p)].join(" "));
-  return fold(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
-}
+// The words a client may use, and what they mean, are in search.js. Without it, a search reads the names only.
+const find = (c, q) => window.CADO_SEARCH ? window.CADO_SEARCH.find(c.products, q, c.key)
+  : {hits: c.products.filter(p => fold([p.name, p.line, p.id].join(" ")).includes(fold(q))), closest: false, people: 0, budget: 0};
 function renderBrowse(c){
   const box = $("#tiers"); if (!box) return;
-  const q = browse.q.trim(), people = parseInt(browse.people, 10) || 0;
+  const q = browse.q.trim(), found = find(c, q), people = parseInt(browse.people, 10) || found.people;
   const filtered = !!(q || people || browse.tier || browse.occ || browse.theme);
-  const base = c.products.filter(p => matches(p, q) && (!browse.tier || p.tier === browse.tier) && (!browse.occ || (p.occasions || []).includes(browse.occ)) && (!browse.theme || p.theme === browse.theme));
+  const base = found.hits.filter(p => (!browse.tier || p.tier === browse.tier) && (!browse.occ || (p.occasions || []).includes(browse.occ)) && (!browse.theme || p.theme === browse.theme));
   const shown = base.filter(p => !people || minOf(p) <= people);
   const dir = browse.sort === "desc" ? -1 : 1, tiers = browse.sort === "desc" ? [...c.tiers].reverse() : c.tiers;
   let displayed = 0, larger = 0;
@@ -500,11 +496,14 @@ function renderBrowse(c){
   }).join("");
   box.innerHTML = parts || `<div class="wrap none"><p>Nothing matches ${q ? `“${esc(q)}”` : "this choice"}.</p><div class="acts"><button type="button" class="tbtn" data-clear-browse>Show the whole collection</button>${RAMADAN ? bespokeLink : ""}</div></div>`;
   const t = c.tiers.find(x => x.key === browse.tier), th = c.themes.find(x => x.key === browse.theme);
-  const what = [q ? `“${q}”` : "", people ? `for ${fmt(people)} people` : "", t ? tierRange(c, t) : "", browse.occ ? occLabel(browse.occ) : "", th ? th.title : ""].filter(Boolean);
+  const what = [q ? `“${q}”` : "", found.budget ? `up to ${aed(found.budget)}` : "", people ? `for ${fmt(people)} people` : "", t ? tierRange(c, t) : "", browse.occ ? occLabel(browse.occ) : "", th ? th.title : ""].filter(Boolean);
   const quantityNote = RAMADAN && base.some(hasBrandingMinimum)
     ? `Catalogue pricing for ${word(larger)} more ${larger === 1 ? "gift" : "gifts"} starts at a higher quantity.`
     : `${cap(word(larger))} more ${larger === 1 ? "needs" : "need"} a larger order.`;
-  $("#tools-sum").innerHTML = filtered
+  $("#tools-sum").dataset.closest = found.closest ? "1" : "";
+  $("#tools-sum").innerHTML = found.closest && displayed
+    ? `<p>No exact match for ${esc(what.join(", "))}. <b class="num">${cap(word(displayed))} ${displayed === 1 ? "gift comes" : "gifts come"}</b> closest.</p><button type="button" class="tbtn" data-clear-browse>Clear</button>`
+    : filtered
     ? `<p><b class="num">${displayed ? cap(word(displayed)) : "No"} ${displayed === 1 ? "gift" : "gifts"}</b>: ${esc(what.join(", "))}.${larger ? ` ${quantityNote}` : ""}${people ? " Totals are shown on each piece." : ""}</p><button type="button" class="tbtn" data-clear-browse>Clear</button>`
     : "";
   const active = [people, browse.tier, browse.occ, browse.theme, browse.sort].filter(Boolean).length;
@@ -992,7 +991,10 @@ document.addEventListener("input", e => {
   if (e.target.closest("#tools") && (e.target.name === "q" || e.target.name === "people")){
     clearTimeout(searchTimer); const name = e.target.name, val = e.target.value;
     searchTimer = setTimeout(() => { browse[name] = val; renderBrowse(currentCollection()); }, 160);
-    if (name === "q"){ clearTimeout(trackTimer); if (val.trim().length > 2) trackTimer = setTimeout(() => track("searched", {q: val.trim().toLowerCase().slice(0, 60), found: $$("#tiers .card").length}), 1500); }
+    if (name === "q"){ clearTimeout(trackTimer); if (val.trim().length > 2) trackTimer = setTimeout(() => {
+      const n = $$("#tiers .card").length, closest = !!$("#tools-sum")?.dataset.closest;   // found: gifts that match everything typed
+      track("searched", {q: val.trim().toLowerCase().slice(0, 60), found: closest ? 0 : n, ...(closest ? {closest: n} : {})});
+    }, 1500); }
   }
   if (e.target.closest("#request")) rememberRequest(e.target.closest("#request"));
 });
