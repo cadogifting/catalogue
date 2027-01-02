@@ -2479,6 +2479,124 @@ window.CADO = {
      "detail": "the open box and its wrapped chocolates"
     }
    ]
+  },
+  {
+   "id": "CAD-00076",
+   "ref": "76",
+   "tier": "for-clients-and-partners",
+   "theme": "dates-sweets",
+   "chapter": null,
+   "no": "39",
+   "name": "Desert Night Ramadan Calendar",
+   "line": "A black and gold calendar with a dark chocolate date for every evening of Ramadan.",
+   "alt": "Round black calendar with gold stars, a white moon, palms and a sailing boat, its drawers open around the edge",
+   "note": "",
+   "category": "Gourmet Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A round calendar that counts the evenings of Ramadan, with a drawer to open at every sunset and a dark chocolate date inside. The lid shows gold stars over mountains, palms and a sailing boat, with a full moon at the centre above a hidden compartment of chocolates to share. Order by 5 January so it can arrive before the month begins."
+   ],
+   "price": 366,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 366
+    }
+   ],
+   "lead": [
+    {
+     "days": "15"
+    }
+   ],
+   "spec": {
+    "Contents": "A dark chocolate date for each evening, chocolates in the centre compartment",
+    "Finish": "Black with gold, white and copper-tone artwork",
+    "Presentation": "Round calendar box with drawers",
+    "Branding": "Branding on request",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 1740,
+    "h": 1160,
+    "box": [
+     0.172,
+     0.008,
+     0.828,
+     0.982
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1500,
+     "h": 1000,
+     "bg": "#eae9e7",
+     "detail": "the drawers and their dates"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00077",
+   "ref": "77",
+   "tier": "for-clients-and-partners",
+   "theme": "dates-sweets",
+   "chapter": null,
+   "no": "40",
+   "name": "Star Map Ramadan Calendar",
+   "line": "A cream star-map calendar with a dark chocolate date for every evening of Ramadan.",
+   "alt": "Round cream calendar with an ink-drawn night sky and gold-tone stars, its drawers open around the edge",
+   "note": "",
+   "category": "Gourmet Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "A round calendar that counts the evenings of Ramadan, with a drawer to open at every sunset and a dark chocolate date inside. The cream lid is drawn in ink like an old star map, with gold-tone details, around a hidden compartment of chocolates to share. Order by 5 January so it can arrive before the month begins."
+   ],
+   "price": 366,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 366
+    }
+   ],
+   "lead": [
+    {
+     "days": "15"
+    }
+   ],
+   "spec": {
+    "Contents": "A dark chocolate date for each evening, chocolates in the centre compartment",
+    "Finish": "Cream with black line artwork and gold-tone details",
+    "Presentation": "Round calendar box with drawers",
+    "Branding": "Branding on request",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 1740,
+    "h": 1160,
+    "box": [
+     0.181,
+     0.024,
+     0.824,
+     0.981
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1500,
+     "h": 1000,
+     "bg": "#585759",
+     "detail": "the drawers and their dates"
+    }
+   ]
   }
  ]
 };
