@@ -2361,6 +2361,124 @@ window.CADO = {
      "detail": "the carved walnut saucer"
     }
    ]
+  },
+  {
+   "id": "CAD-00074",
+   "ref": "74",
+   "tier": "for-every-desk",
+   "theme": "dates-sweets",
+   "chapter": null,
+   "no": "37",
+   "name": "Emerald Tile Date Box",
+   "line": "Thirty-two dark chocolate dates in seven recipes, in a green tile-patterned box.",
+   "alt": "Long black box with a band of green, white and yellow tile pattern",
+   "note": "",
+   "category": "Gourmet Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Thirty-two Khalas dates in dark chocolate, presented in a black box with a green tile pattern. Seven recipes: pure dark chocolate, coconut, pistachio, candied orange and cinnamon, pumpkin seed, almond with coffee and cardamom, and caramelised cocoa nibs."
+   ],
+   "price": 177,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 177
+    }
+   ],
+   "lead": [
+    {
+     "days": "15"
+    }
+   ],
+   "spec": {
+    "Contents": "32 filled and plain dates in dark chocolate, presentation box",
+    "Finish": "Black box with a green, white and yellow tile pattern",
+    "Presentation": "Presentation gift box",
+    "Branding": "Branding on request",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1067,
+    "box": [
+     0.035,
+     0.058,
+     0.962,
+     0.928
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1600,
+     "h": 1067,
+     "bg": "#d5d7d1",
+     "detail": "two of the dates, one cut open"
+    }
+   ]
+  },
+  {
+   "id": "CAD-00075",
+   "ref": "75",
+   "tier": "for-every-desk",
+   "theme": "dates-sweets",
+   "chapter": null,
+   "no": "38",
+   "name": "Palm Weave Chocolate Box",
+   "line": "Forty bite-size chocolates in a palm-weave box with a ribbon and Ramadan tag.",
+   "alt": "Long cream box with a black palm-weave pattern, a black ribbon and a round Ramadan Mubarak tag",
+   "note": "",
+   "category": "Gourmet Gifts",
+   "occasions": [
+    "Ramadan"
+   ],
+   "description": [
+    "Forty bite-size chocolates in a long box with a palm-weave design and gold-tone details, tied with a black ribbon and a Ramadan Mubarak tag. The recipes include milk chocolate, almond and Emirati honeycomb, caramelised pistachio, dark chocolate with rose, and single-origin dark chocolate from Uganda."
+   ],
+   "price": 104,
+   "min": 50,
+   "tiers": [
+    {
+     "min": 50,
+     "max": null,
+     "price": 104
+    }
+   ],
+   "lead": [
+    {
+     "days": "15"
+    }
+   ],
+   "spec": {
+    "Contents": "40 individually wrapped chocolates, presentation box with ribbon and tag",
+    "Finish": "Cream and black weave pattern with gold-tone details",
+    "Presentation": "Presentation gift box with ribbon",
+    "Branding": "Branding on request",
+    "Delivery": "Included within the UAE"
+   },
+   "img": {
+    "w": 1600,
+    "h": 1066,
+    "box": [
+     0.035,
+     0.142,
+     0.965,
+     0.852
+    ],
+    "bg": "#ecebe7"
+   },
+   "gallery": [
+    {
+     "w": 1500,
+     "h": 1000,
+     "bg": "#151731",
+     "detail": "the open box and its wrapped chocolates"
+    }
+   ]
   }
  ]
 };
